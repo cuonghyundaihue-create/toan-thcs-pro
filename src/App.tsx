@@ -1,0 +1,336 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  BarChart3,
+  BookOpen,
+  ClipboardCheck,
+  Dumbbell,
+  Flame,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Settings,
+  Trophy
+} from "lucide-react";
+import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus } from "./types";
+import { loadDatabase, loginUser, registerUser, saveDatabase } from "./services/storage";
+import { computeLevel, evaluateStudent } from "./engine/analytics";
+import { AuthPage } from "./pages/AuthPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { CurriculumPage } from "./pages/CurriculumPage";
+import { PracticePage } from "./pages/PracticePage";
+import { ExamPage } from "./pages/ExamPage";
+import { EvaluationPage } from "./pages/EvaluationPage";
+import { LeaderboardPage } from "./pages/LeaderboardPage";
+import { SettingsPage } from "./pages/SettingsPage";
+import { UpdateBanner } from "./components/UpdateBanner";
+
+type NavTab = "dashboard" | "curriculum" | "practice" | "exam" | "evaluation" | "leaderboard" | "settings";
+
+export const App: React.FC = () => {
+  const [db, setDb] = useState<DatabaseState | null>(null);
+  const [tab, setTab] = useState<NavTab>("dashboard");
+  const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
+  const [appVersion, setAppVersion] = useState("1.0.0");
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
+    status: "idle",
+    message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
+  });
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  useEffect(() => {
+    loadDatabase().then(setDb);
+    if (window.mathApp?.getVersion) {
+      window.mathApp.getVersion().then(setAppVersion).catch(() => {});
+    }
+    if (window.mathApp?.onUpdateStatus) {
+      const unsub = window.mathApp.onUpdateStatus((payload) => {
+        setUpdateStatus(payload as unknown as UpdateStatus);
+        setBannerDismissed(false);
+      });
+      return unsub;
+    }
+  }, []);
+
+  const currentUser = useMemo(() => {
+    if (!db || !db.activeUserId) return null;
+    return db.users.find((u) => u.id === db.activeUserId) || null;
+  }, [db]);
+
+  const evaluation = useMemo(() => {
+    if (!db || !currentUser) return null;
+    return evaluateStudent(currentUser, db.submissions, currentUser.grade);
+  }, [db, currentUser]);
+
+  if (!db) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 font-semibold">
+        Đang khởi động Toán THCS Pro...
+      </div>
+    );
+  }
+
+  const handleLogin = async (username: string, password: string): Promise<string | null> => {
+    const res = await loginUser(db, username, password);
+    if (!res.ok) return res.error;
+    setDb(res.db);
+    setTab("dashboard");
+    return null;
+  };
+
+  const handleRegister = async (data: {
+    fullName: string;
+    username: string;
+    password: string;
+    grade: Grade;
+    dailyGoalMinutes: number;
+  }): Promise<string | null> => {
+    const res = await registerUser(db, data);
+    if (!res.ok) return res.error;
+    setDb(res.db);
+    setTab("dashboard");
+    return null;
+  };
+
+  const handleLogout = async () => {
+    const next = { ...db, activeUserId: null };
+    setDb(next);
+    await saveDatabase(next);
+  };
+
+  if (!currentUser || !evaluation) {
+    return <AuthPage onLogin={handleLogin} onRegister={handleRegister} />;
+  }
+
+  const navigate = (nextTab: string, payload?: { grade?: Grade; chapterId?: string; drilldown?: string }) => {
+    setNavPayload(payload || {});
+    setTab(nextTab as NavTab);
+  };
+
+  const handleCompleteLesson = async (chapterId: string) => {
+    if (currentUser.completedChapterIds.includes(chapterId)) return;
+    const updatedUsers = db.users.map((u) =>
+      u.id === currentUser.id
+        ? {
+            ...u,
+            completedChapterIds: [...u.completedChapterIds, chapterId],
+            xp: u.xp + 30,
+            weeklyXp: u.weeklyXp + 30,
+            monthlyXp: u.monthlyXp + 30
+          }
+        : u
+    );
+    const next = { ...db, users: updatedUsers };
+    setDb(next);
+    await saveDatabase(next);
+  };
+
+  const handleRecordSubmission = async (sub: SubmissionRecord) => {
+    const hasHandwriting = sub.attempts.some((a) => a.handwritingImages && a.handwritingImages.length > 0);
+    const nextSubs = [sub, ...db.submissions];
+    const userExamCount = nextSubs.filter((s) => s.userId === currentUser.id && s.mode === "exam").length;
+
+    const updatedUsers = db.users.map((u) => {
+      if (u.id !== currentUser.id) return u;
+      const nextBadges = new Set(u.badges);
+      if (userExamCount >= 3) nextBadges.add("exam-master");
+      if (hasHandwriting) nextBadges.add("handwriting-pro");
+      return {
+        ...u,
+        xp: u.xp + sub.xpEarned,
+        weeklyXp: u.weeklyXp + sub.xpEarned,
+        monthlyXp: u.monthlyXp + sub.xpEarned,
+        totalStudySeconds: u.totalStudySeconds + sub.durationSeconds,
+        badges: Array.from(nextBadges)
+      };
+    });
+
+    const next: DatabaseState = { ...db, users: updatedUsers, submissions: nextSubs };
+    setDb(next);
+    await saveDatabase(next);
+  };
+
+  const handleUpdateProfile = async (patch: { fullName: string; grade: Grade; dailyGoalMinutes: number }) => {
+    const next: DatabaseState = {
+      ...db,
+      users: db.users.map((u) => (u.id === currentUser.id ? { ...u, ...patch } : u))
+    };
+    setDb(next);
+    await saveDatabase(next);
+  };
+
+  const handleUpdateSettings = async (settings: AppSettings) => {
+    const next: DatabaseState = { ...db, settings };
+    setDb(next);
+    await saveDatabase(next);
+  };
+
+  const handleCheckUpdates = async () => {
+    if (window.mathApp?.checkForUpdates) {
+      await window.mathApp.checkForUpdates();
+    } else {
+      setUpdateStatus({
+        status: "up-to-date",
+        version: appVersion,
+        message: `Bạn đang dùng phiên bản mới nhất v${appVersion} (Bản xem trước web).`
+      });
+    }
+  };
+
+  const handleInstallUpdate = () => {
+    window.mathApp?.installUpdateNow?.();
+  };
+
+  const lvl = computeLevel(currentUser.xp);
+
+  const navItems: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
+    { id: "curriculum", label: "Lộ trình Lớp 6–9", icon: BookOpen },
+    { id: "practice", label: "Kho bài tập", icon: Dumbbell },
+    { id: "exam", label: "Kiểm tra & Viết tay", icon: ClipboardCheck },
+    { id: "evaluation", label: "Đánh giá năng lực", icon: BarChart3 },
+    { id: "leaderboard", label: "Bảng xếp hạng", icon: Trophy },
+    { id: "settings", label: "Hồ sơ & Cập nhật", icon: Settings }
+  ];
+
+  return (
+    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 sticky top-0 h-screen">
+        <div>
+          <div className="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-base font-extrabold tracking-tight text-slate-900 leading-none">Toán THCS Pro</div>
+              <div className="text-[11px] font-bold text-indigo-600 mt-1">v{appVersion} • Lớp 6–9</div>
+            </div>
+          </div>
+
+          <nav className="p-3 space-y-1">
+            {navItems.map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => navigate(item.id)}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
+                    active
+                      ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  <item.icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Profile Card */}
+        <div className="p-4 border-t border-slate-100 space-y-3">
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
+            <div className="flex items-center gap-2.5">
+              <div
+                className="w-9 h-9 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0"
+                style={{ backgroundColor: currentUser.avatarColor }}
+              >
+                {currentUser.fullName.charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold text-slate-900 truncate">{currentUser.fullName}</div>
+                <div className="text-[11px] text-slate-500">
+                  Lớp {currentUser.grade} • Cấp {lvl.level}
+                </div>
+              </div>
+            </div>
+            <div className="mt-2.5 flex items-center justify-between text-[11px] font-bold">
+              <span className="text-indigo-700">{currentUser.xp} XP</span>
+              <span className="text-amber-600 inline-flex items-center gap-0.5">
+                <Flame className="w-3.5 h-3.5 fill-amber-500" /> {currentUser.streakDays} ngày
+              </span>
+            </div>
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition"
+          >
+            <LogOut className="w-3.5 h-3.5" /> Đăng xuất / Đổi tài khoản
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 p-6 lg:p-8 overflow-y-auto">
+        <div className="max-w-6xl mx-auto">
+          {tab === "dashboard" && (
+            <DashboardPage user={currentUser} evaluation={evaluation} onNavigate={navigate} />
+          )}
+          {tab === "curriculum" && (
+            <CurriculumPage
+              key={`cur-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "list"}`}
+              user={currentUser}
+              initialGrade={navPayload.grade}
+              initialChapterId={navPayload.chapterId}
+              onCompleteLesson={handleCompleteLesson}
+              onStartPractice={(grade, chapterId) => navigate("practice", { grade, chapterId })}
+              onStartChapterExam={(grade, chapterId) => navigate("exam", { grade, chapterId })}
+            />
+          )}
+          {tab === "practice" && (
+            <PracticePage
+              key={`prac-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "all"}`}
+              user={currentUser}
+              initialGrade={navPayload.grade}
+              initialChapterId={navPayload.chapterId}
+              onRecordSubmission={handleRecordSubmission}
+            />
+          )}
+          {tab === "exam" && (
+            <ExamPage
+              key={`exam-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "any"}`}
+              user={currentUser}
+              initialGrade={navPayload.grade}
+              initialChapterId={navPayload.chapterId}
+              onRecordSubmission={handleRecordSubmission}
+            />
+          )}
+          {tab === "evaluation" && (
+            <EvaluationPage
+              user={currentUser}
+              evaluation={evaluation}
+              submissions={db.submissions}
+              initialDrilldown={navPayload.drilldown}
+              onPracticeWeakness={(grade, chapterId) => navigate("practice", { grade, chapterId })}
+            />
+          )}
+          {tab === "leaderboard" && (
+            <LeaderboardPage users={db.users} submissions={db.submissions} currentUser={currentUser} />
+          )}
+          {tab === "settings" && (
+            <SettingsPage
+              user={currentUser}
+              settings={db.settings}
+              appVersion={appVersion}
+              updateStatus={updateStatus}
+              onUpdateProfile={handleUpdateProfile}
+              onUpdateSettings={handleUpdateSettings}
+              onCheckUpdates={handleCheckUpdates}
+              onInstallUpdate={handleInstallUpdate}
+            />
+          )}
+        </div>
+      </main>
+
+      {!bannerDismissed && (
+        <UpdateBanner
+          status={updateStatus}
+          onInstallNow={handleInstallUpdate}
+          onDismiss={() => setBannerDismissed(true)}
+        />
+      )}
+    </div>
+  );
+};

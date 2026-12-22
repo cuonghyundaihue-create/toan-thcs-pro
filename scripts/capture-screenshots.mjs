@@ -1,0 +1,101 @@
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import path from "node:path";
+
+const PORT = 4179;
+const URL = `http://127.0.0.1:${PORT}`;
+const OUT_DIR = path.resolve("/workspace/toan-cap-2-windows/screenshots");
+
+const server = spawn("npx", ["vite", "preview", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], {
+  cwd: "/workspace/toan-cap-2-windows",
+  stdio: "pipe"
+});
+
+async function waitForServer(url, timeoutMs = 15000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error("Preview server timed out");
+}
+
+try {
+  await waitForServer(URL);
+  const browser = await chromium.launch({
+    executablePath: "/usr/bin/google-chrome",
+    headless: true,
+    args: ["--no-sandbox", "--disable-gpu"]
+  });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+
+  const consoleErrors = [];
+  page.on("pageerror", (err) => consoleErrors.push(err.message));
+
+  await page.goto(URL, { waitUntil: "networkidle" });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: path.join(OUT_DIR, "01-login.png") });
+
+  // Login with demo button
+  await page.getByRole("button", { name: "Vào học ngay" }).click();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: path.join(OUT_DIR, "02-dashboard.png") });
+
+  // Curriculum -> Open Chapter 1 lesson detail
+  await page.getByRole("button", { name: "Lộ trình Lớp 6–9" }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: "Học lý thuyết" }).first().click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "03-curriculum.png") });
+
+  // Practice -> Filter to Handwriting to show Canvas!
+  await page.getByRole("button", { name: "Kho bài tập" }).click();
+  await page.waitForTimeout(400);
+  await page.locator("select").nth(3).selectOption("handwriting");
+  await page.waitForTimeout(500);
+  // Draw a small stroke on the canvas to verify drawing works
+  const canvas = page.locator("canvas").first();
+  const box = await canvas.boundingBox();
+  if (box) {
+    await page.mouse.move(box.x + 80, box.y + 80);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 180, box.y + 120, { steps: 8 });
+    await page.mouse.move(box.x + 260, box.y + 90, { steps: 8 });
+    await page.mouse.up();
+  }
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(OUT_DIR, "04-practice-handwriting.png") });
+
+  // Exam -> Start 15m exam to verify timer & navigator
+  await page.getByRole("button", { name: "Kiểm tra & Viết tay" }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: "Bắt đầu làm bài ngay" }).first().click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "05-exam.png") });
+
+  // Evaluation
+  await page.getByRole("button", { name: "Đánh giá năng lực" }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "06-evaluation.png") });
+
+  // Leaderboard
+  await page.getByRole("button", { name: "Bảng xếp hạng" }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "07-leaderboard.png") });
+
+  // Settings & Auto-update
+  await page.getByRole("button", { name: "Hồ sơ & Cập nhật" }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "08-settings-update.png") });
+
+  await browser.close();
+  console.log("SCREENSHOTS_CAPTURED: 8");
+  console.log("PAGE_ERRORS:", consoleErrors.length, consoleErrors);
+  if (consoleErrors.length > 0) process.exitCode = 1;
+} finally {
+  server.kill("SIGTERM");
+}

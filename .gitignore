@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-electron/
+releases/
+*.exe
+*.blockmap
+.DS_Store
+*.log

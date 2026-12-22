@@ -1,0 +1,227 @@
+export type Grade = 6 | 7 | 8 | 9;
+
+export type Difficulty = 1 | 2 | 3 | 4; // 1: Nhận biết, 2: Thông hiểu, 3: Vận dụng, 4: Vận dụng cao
+
+export type QuestionType = "mcq" | "short_answer" | "essay" | "handwriting";
+
+export type ExamKind = "chapter_15" | "periodic_15" | "midterm_45" | "final_60";
+
+export type MasteryStatus = "not_started" | "practicing" | "proficient" | "mastered";
+
+export interface RubricCriterion {
+  id: string;
+  label: string;
+  points: number;
+  keywords?: string[];
+}
+
+export interface Question {
+  id: string;
+  grade: Grade;
+  chapterId: string;
+  chapterTitle: string;
+  difficulty: Difficulty;
+  type: QuestionType;
+  prompt: string; // Supports KaTeX $...$ and $$...$$
+  options?: string[]; // For mcq (4 choices)
+  correctOptionIndex?: number; // 0..3
+  acceptedAnswers?: string[]; // For short_answer / final answer check
+  expectedNumeric?: number; // For numeric/fraction equivalence
+  hint?: string;
+  solutionSteps: string[];
+  finalAnswerDisplay: string;
+  rubric?: RubricCriterion[];
+  diagramId?: string;
+  maxPoints: number;
+  isGenerated?: boolean;
+}
+
+export interface WorkedExample {
+  title: string;
+  problem: string;
+  steps: string[];
+  answer: string;
+}
+
+export interface Chapter {
+  id: string;
+  grade: Grade;
+  order: number;
+  title: string;
+  subtitle: string;
+  strand: "Số & Đại số" | "Hình học & Đo lường" | "Thống kê & Xác suất";
+  estimatedMinutes: number;
+  summaryPoints: string[];
+  keyFormulas: { name: string; latex: string; note?: string }[];
+  diagramId?: string;
+  workedExamples: WorkedExample[];
+}
+
+export interface QuestionAttempt {
+  questionId: string;
+  grade: Grade;
+  chapterId: string;
+  chapterTitle: string;
+  difficulty: Difficulty;
+  type: QuestionType;
+  prompt: string;
+  userAnswerText?: string;
+  selectedOptionIndex?: number;
+  handwritingImages?: string[]; // PNG data URLs
+  checkedRubricIds?: string[];
+  score: number;
+  maxScore: number;
+  isCorrect: boolean;
+  feedback: string;
+  finalAnswerDisplay: string;
+  solutionSteps: string[];
+  timestamp: string;
+}
+
+export interface SubmissionRecord {
+  id: string;
+  userId: string;
+  mode: "practice" | "exam";
+  examKind?: ExamKind;
+  title: string;
+  grade: Grade;
+  chapterId?: string;
+  startedAt: string;
+  submittedAt: string;
+  durationSeconds: number;
+  score10: number; // Scaled 0..10
+  totalPoints: number;
+  maxPoints: number;
+  correctCount: number;
+  totalQuestions: number;
+  xpEarned: number;
+  attempts: QuestionAttempt[];
+}
+
+export interface UserProfile {
+  id: string;
+  username: string;
+  fullName: string;
+  passwordHash: string;
+  passwordSalt: string;
+  grade: Grade;
+  dailyGoalMinutes: number;
+  avatarColor: string;
+  createdAt: string;
+  lastActiveDate: string; // YYYY-MM-DD
+  streakDays: number;
+  xp: number;
+  weeklyXp: number;
+  monthlyXp: number;
+  completedChapterIds: string[];
+  totalStudySeconds: number;
+  badges: string[];
+}
+
+export interface AppSettings {
+  autoUpdateEnabled: boolean;
+  aiVisionProvider: "none" | "openai" | "gemini";
+  aiVisionApiKey: string;
+  soundEffects: boolean;
+}
+
+export interface DatabaseState {
+  version: number;
+  users: UserProfile[];
+  submissions: SubmissionRecord[];
+  activeUserId: string | null;
+  settings: AppSettings;
+}
+
+export interface ChapterMastery {
+  chapterId: string;
+  chapterTitle: string;
+  grade: Grade;
+  strand: Chapter["strand"];
+  attemptsCount: number;
+  correctCount: number;
+  accuracy: number; // 0..100
+  avgScore10: number;
+  status: MasteryStatus;
+  lessonCompleted: boolean;
+}
+
+export interface DifficultyStat {
+  difficulty: Difficulty;
+  label: string;
+  attempts: number;
+  correct: number;
+  accuracy: number;
+}
+
+export interface StudentEvaluation {
+  totalSubmissions: number;
+  totalExams: number;
+  totalQuestionsAnswered: number;
+  totalCorrect: number;
+  overallAccuracy: number;
+  averageScore10: number;
+  totalStudyMinutes: number;
+  chapterMasteries: ChapterMastery[];
+  difficultyStats: DifficultyStat[];
+  strengths: { chapterId: string; title: string; accuracy: number; note: string }[];
+  weaknesses: { chapterId: string; title: string; accuracy: number; note: string }[];
+  overallComment: string;
+  recommendedChapterId: string | null;
+}
+
+export interface LeaderboardEntry {
+  id: string;
+  fullName: string;
+  username: string;
+  grade: Grade;
+  avatarColor: string;
+  xp: number;
+  weeklyXp: number;
+  monthlyXp: number;
+  level: number;
+  streakDays: number;
+  avgScore10: number;
+  isCurrentUser: boolean;
+  isLocalAccount: boolean;
+  rank: number;
+}
+
+export interface UpdateStatus {
+  status: "idle" | "checking" | "available" | "downloading" | "downloaded" | "up-to-date" | "error";
+  version?: string;
+  percent?: number;
+  message: string;
+  releaseNotes?: string;
+}
+
+export const DIFFICULTY_LABELS: Record<Difficulty, { name: string; short: string; color: string }> = {
+  1: { name: "Nhận biết (Dễ)", short: "Nhận biết", color: "emerald" },
+  2: { name: "Thông hiểu (Trung bình)", short: "Thông hiểu", color: "sky" },
+  3: { name: "Vận dụng (Khó)", short: "Vận dụng", color: "amber" },
+  4: { name: "Vận dụng cao (Rất khó)", short: "Vận dụng cao", color: "rose" }
+};
+
+export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
+  mcq: "Trắc nghiệm",
+  short_answer: "Điền đáp án",
+  essay: "Tự luận",
+  handwriting: "Bài viết tay"
+};
+
+declare global {
+  interface Window {
+    mathApp?: {
+      isElectron: boolean;
+      readDb: () => Promise<string | null>;
+      writeDb: (raw: string) => Promise<boolean>;
+      hashPassword: (password: string, salt?: string) => Promise<{ hash: string; salt: string }>;
+      verifyPassword: (password: string, hash: string, salt: string) => Promise<boolean>;
+      saveHandwriting: (id: string, dataUrl: string) => Promise<string>;
+      getVersion: () => Promise<string>;
+      checkForUpdates: () => Promise<{ ok: boolean; error?: string; mode?: string }>;
+      installUpdateNow: () => Promise<void>;
+      onUpdateStatus: (callback: (payload: Record<string, unknown>) => void) => () => void;
+    };
+  }
+}

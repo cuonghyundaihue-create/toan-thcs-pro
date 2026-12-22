@@ -1,0 +1,22 @@
+import { contextBridge, ipcRenderer } from "electron";
+
+contextBridge.exposeInMainWorld("mathApp", {
+  isElectron: true,
+  readDb: (): Promise<string | null> => ipcRenderer.invoke("db:read"),
+  writeDb: (raw: string): Promise<boolean> => ipcRenderer.invoke("db:write", raw),
+  hashPassword: (password: string, salt?: string): Promise<{ hash: string; salt: string }> =>
+    ipcRenderer.invoke("auth:hash", password, salt),
+  verifyPassword: (password: string, hash: string, salt: string): Promise<boolean> =>
+    ipcRenderer.invoke("auth:verify", password, hash, salt),
+  saveHandwriting: (id: string, dataUrl: string): Promise<string> =>
+    ipcRenderer.invoke("handwriting:save", id, dataUrl),
+  getVersion: (): Promise<string> => ipcRenderer.invoke("app:getVersion"),
+  checkForUpdates: (): Promise<{ ok: boolean; error?: string; mode?: string }> =>
+    ipcRenderer.invoke("updater:check"),
+  installUpdateNow: (): Promise<void> => ipcRenderer.invoke("updater:install"),
+  onUpdateStatus: (callback: (payload: Record<string, unknown>) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, payload: Record<string, unknown>) => callback(payload);
+    ipcRenderer.on("update-status", handler);
+    return () => ipcRenderer.removeListener("update-status", handler);
+  }
+});
