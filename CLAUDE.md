@@ -1,0 +1,47 @@
+# Toán THCS Pro — Hướng dẫn bàn giao cho Claude Code
+
+## Tổng quan dự án
+- **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
+- **Phiên bản hiện tại:** `v1.0.1` (đã phát hành trên GitHub Releases).
+- **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
+- **Ngôn ngữ giao diện:** Tiếng Việt 100%.
+- **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.
+
+## Kiến trúc công nghệ
+- **Desktop:** Electron 33 (`electron/main.ts`, `electron/preload.ts`), đóng gói bộ cài Windows 1 chạm NSIS x64 bằng `electron-builder`.
+- **Frontend:** React 18 + Vite 6 + TypeScript + Tailwind CSS + KaTeX (công thức toán) + Lucide Icons.
+- **Tự động cập nhật ngầm (Silent Auto-Update):** `electron-updater` với `autoDownload = true`, `autoInstallOnAppQuit = true`, cấu hình `publish` trỏ thẳng về GitHub Releases `cuonghyundaihue-create/toan-thcs-pro` (`latest.yml` + `.blockmap`).
+- **Lưu trữ & Bảo mật:** Offline-first trong thư mục `userData` của Electron; mật khẩu băm `PBKDF2-SHA512`.
+
+## Cấu trúc thư mục chính
+- `electron/` — Main process, Preload, xác thực, lưu trữ cục bộ, `electron-updater`.
+- `src/data/curriculum.ts` — Giáo trình 20 chương Lớp 6–9 (GDPT 2018).
+- `src/data/questionBank.ts` — 120+ câu hỏi biên soạn sẵn (4 mức độ: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao).
+- `src/engine/generator.ts` — Bộ sinh bài tập tham số hóa không trùng lặp.
+- `src/engine/grader.ts` — Chấm điểm trắc nghiệm, điền đáp án (tương đương phân số/thập phân), tự luận & rubric viết tay.
+- `src/engine/analytics.ts` — Phân tích năng lực học sinh ("có tổng là có chi tiết") & Sổ tay ôn tập câu sai.
+- `src/components/` — `MathText` (KaTeX), `GeometryDiagram` (SVG), `HandwritingCanvas` (vở ô ly/kẻ ngang + tải ảnh), `EssayEditor` (thanh ký hiệu toán), `UpdateBanner`.
+- `src/pages/` — 8 màn hình chính: Đăng nhập, Tổng quan, Lộ trình, Kho bài tập (kèm Gợi ý 3 tầng), Sổ tay câu sai, Kiểm tra định kỳ (15p/45p/60p), Đánh giá năng lực, Bảng xếp hạng, Hồ sơ & Cập nhật.
+- `tests/` — Unit tests (`vitest`).
+- `spec.md` — Đặc tả đầy đủ tính năng & kiến trúc.
+- `DAILY_RELEASE_GUIDE.md` — Quy trình phát hành phiên bản mới.
+
+## Lệnh làm việc chuẩn
+```bash
+npm install          # Cài thư viện
+npm run dev          # Chạy giao diện dev (Vite)
+npm run typecheck    # Kiểm tra TypeScript (bắt buộc 0 lỗi)
+npm test             # Chạy Vitest (bắt buộc pass 100%, sai số = 0)
+npm run build        # Build Vite + Electron main/preload
+npm run build:win    # Đóng gói file cài đặt Windows NSIS (.exe + .blockmap + latest.yml)
+```
+
+## Quy tắc bắt buộc khi phát hành bản mới
+1. **Giữ nguyên `appId` (`vn.toanthcs.pro`)** và cấu hình `publish` (`cuonghyundaihue-create/toan-thcs-pro`) trong `package.json` để các máy Windows đang cài bản cũ tự động cập nhật được.
+2. **Tăng `version`** trong `package.json` (ví dụ `1.0.1` → `1.0.2`), cập nhật `build.directories.output` (`releases/v1.0.2`) và cập nhật Changelog trong `src/pages/SettingsPage.tsx`.
+3. **Kiểm định trước khi phát hành:** `npm run typecheck && npm test && npm run build` phải đạt 0 lỗi; kiểm tra giao diện không vỡ layout; đối chiếu mọi số liệu tổng = chi tiết 100%.
+4. **Phát hành GitHub Release:** Đẩy commit lên `main` rồi tạo Release tag `vX.Y.Z` đính kèm đủ 3 tệp:
+   - `Toan-THCS-Pro-Setup-X.Y.Z.exe`
+   - `Toan-THCS-Pro-Setup-X.Y.Z.exe.blockmap`
+   - `latest.yml`
+   (Ví dụ: `gh release create v1.0.2 releases/v1.0.2/Toan-THCS-Pro-Setup-1.0.2.exe releases/v1.0.2/Toan-THCS-Pro-Setup-1.0.2.exe.blockmap releases/v1.0.2/latest.yml --title "Toán THCS Pro v1.0.2"`).
