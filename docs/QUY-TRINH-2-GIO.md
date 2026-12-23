@@ -12,10 +12,12 @@ Giữ mỗi lượt thật gọn: một cải tiến nhỏ, lấy từ danh sác
 5. **Kiểm tra trên máy làm việc:** `npm run typecheck`, `npm test`, `npm run build`, rồi `node scripts/capture-screenshots.mjs` và xem ảnh các màn hình đã đổi.
 6. **Mở pull request vào `main`.** GitHub đóng gói trên Windows, cài đè lên bản đang phát hành và mở thử.
 7. **Gộp khi mọi kiểm tra đều xanh.** Việc gộp khiến GitHub tự phát hành. Xác nhận Release có đủ 3 tệp.
-8. **Cập nhật `docs/Y-TUONG.md`:** bỏ ý đã làm, thêm ý mới.
+8. **Cập nhật `docs/Y-TUONG.md`** (bỏ ý đã làm, thêm ý mới) và thêm một dòng vào nhật ký trong `docs/THANG-DIEM-150.md`: dung lượng đo bằng `node scripts/do-moc.mjs`, điểm thật kèm bằng chứng. Làm việc này ngay trong pull request của bản đó.
 
 ## Không được đổi
 - `appId`, `name`, `productName` và `publish` trong `package.json`: đổi là máy đang dùng mất cập nhật hoặc mất dữ liệu.
+- Mã bài, mã câu đã phát hành: không đổi, không dùng lại cho nội dung khác.
+- Đổi cấu trúc dữ liệu lưu thì tăng số phiên bản dữ liệu và vẫn đọc được bản cũ; gặp trường lạ thì giữ nguyên.
 - Không bỏ qua, tắt hay nới test để cho qua.
 
 ## Chuẩn bị gộp Toán, Lý, Hóa
