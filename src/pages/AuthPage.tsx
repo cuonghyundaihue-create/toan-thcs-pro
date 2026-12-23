@@ -61,7 +61,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLogin, onRegister }) => {
 
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide mb-6">
-              <Sparkles className="w-4 h-4 text-amber-300" /> PHIÊN BẢN WINDOWS v1.0.0 • TỰ ĐỘNG CẬP NHẬT
+              <Sparkles className="w-4 h-4 text-amber-300" /> PHIÊN BẢN WINDOWS v1.0.1 • TỰ ĐỘNG CẬP NHẬT
             </div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-2xl bg-white text-indigo-700 flex items-center justify-center shadow-lg">

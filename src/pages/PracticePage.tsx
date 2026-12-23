@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import {
   CheckCircle2,
   ChevronRight,
-  HelpCircle,
   RefreshCw,
   Send,
   Sparkles,
@@ -12,6 +11,7 @@ import {
   DIFFICULTY_LABELS,
   Difficulty,
   Grade,
+  HintTier,
   QUESTION_TYPE_LABELS,
   Question,
   QuestionAttempt,
@@ -19,14 +19,16 @@ import {
   SubmissionRecord,
   UserProfile
 } from "../types";
-import { getChaptersByGrade } from "../data/curriculum";
+import { getChapterById, getChaptersByGrade } from "../data/curriculum";
 import { getQuestionsByFilter } from "../data/questionBank";
 import { generateQuestion } from "../engine/generator";
 import { gradeQuestion } from "../engine/grader";
+import { buildProgressiveHints, computePracticeXp } from "../engine/hints";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
+import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
 
 interface PracticePageProps {
   user: UserProfile;
@@ -66,16 +68,23 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   const [answerText, setAnswerText] = useState("");
   const [handwritingImgs, setHandwritingImgs] = useState<string[]>([]);
   const [checkedRubric, setCheckedRubric] = useState<string[]>([]);
-  const [showHint, setShowHint] = useState(false);
+  const [hintTier, setHintTier] = useState<HintTier>(0);
   const [result, setResult] = useState<QuestionAttempt | null>(null);
+  const [resultXp, setResultXp] = useState<{ xpEarned: number; label: string } | null>(null);
+
+  const progressiveHints = useMemo(() => {
+    if (!currentQ) return [];
+    return buildProgressiveHints(currentQ, getChapterById(currentQ.chapterId));
+  }, [currentQ]);
 
   const resetInputs = () => {
     setSelectedOpt(undefined);
     setAnswerText("");
     setHandwritingImgs([]);
     setCheckedRubric([]);
-    setShowHint(false);
+    setHintTier(0);
     setResult(null);
+    setResultXp(null);
   };
 
   const handleGenerateFresh = () => {
@@ -99,16 +108,23 @@ export const PracticePage: React.FC<PracticePageProps> = ({
 
   const handleSubmit = () => {
     if (!currentQ) return;
-    const attempt = gradeQuestion(currentQ, {
+    const rawAttempt = gradeQuestion(currentQ, {
       selectedOptionIndex: selectedOpt,
       userAnswerText: answerText,
       handwritingImages: handwritingImgs,
       checkedRubricIds: checkedRubric
     });
+    const attempt: QuestionAttempt = { ...rawAttempt, hintTierUsed: hintTier };
+    const xpInfo = computePracticeXp({
+      difficulty: currentQ.difficulty,
+      isCorrect: attempt.isCorrect,
+      hintTierUsed: hintTier
+    });
     setResult(attempt);
+    setResultXp({ xpEarned: xpInfo.xpEarned, label: xpInfo.label });
 
     const score10 = attempt.maxScore > 0 ? Number(((attempt.score / attempt.maxScore) * 10).toFixed(1)) : 0;
-    const xpEarned = attempt.isCorrect ? 20 + currentQ.difficulty * 8 : 5;
+    const xpEarned = xpInfo.xpEarned;
     const sub: SubmissionRecord = {
       id: `prac-${Date.now()}`,
       userId: user.id,
@@ -271,13 +287,9 @@ export const PracticePage: React.FC<PracticePageProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowHint((h) => !h)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800"
-            >
-              <HelpCircle className="w-4 h-4" /> {showHint ? "Ẩn gợi ý" : "Xem gợi ý"}
-            </button>
+            <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+              Gợi ý đã mở: {hintTier}/3 tầng
+            </span>
           </div>
 
           <div className="text-base font-semibold text-slate-900 leading-relaxed">
@@ -286,11 +298,12 @@ export const PracticePage: React.FC<PracticePageProps> = ({
 
           {currentQ.diagramId && <GeometryDiagram diagramId={currentQ.diagramId} className="max-w-md" />}
 
-          {showHint && currentQ.hint && (
-            <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900">
-              <strong>Gợi ý:</strong> <MathText text={currentQ.hint} />
-            </div>
-          )}
+          <ProgressiveHintPanel
+            hints={progressiveHints}
+            revealedTier={hintTier}
+            disabled={Boolean(result)}
+            onRevealNext={() => setHintTier((t) => Math.min(3, t + 1) as HintTier)}
+          />
 
           {/* Answer Area by Type */}
           {currentQ.type === "mcq" && currentQ.options && (
@@ -455,7 +468,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
                   </span>
                 </div>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-indigo-700 border border-indigo-100">
-                  +{result.isCorrect ? 20 + currentQ.difficulty * 8 : 5} XP
+                  +{resultXp?.xpEarned ?? (result.isCorrect ? 20 + currentQ.difficulty * 8 : 5)} XP{resultXp?.label ? ` • ${resultXp.label}` : ""}
                 </span>
               </div>
               <p className="text-xs text-slate-700">

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
+  BookMarked,
   BookOpen,
   ClipboardCheck,
   Dumbbell,
@@ -14,23 +15,25 @@ import {
 import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus } from "./types";
 import { loadDatabase, loginUser, registerUser, saveDatabase } from "./services/storage";
 import { computeLevel, evaluateStudent } from "./engine/analytics";
+import { buildMistakeNotebook } from "./engine/mistakes";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { CurriculumPage } from "./pages/CurriculumPage";
 import { PracticePage } from "./pages/PracticePage";
+import { MistakeNotebookPage } from "./pages/MistakeNotebookPage";
 import { ExamPage } from "./pages/ExamPage";
 import { EvaluationPage } from "./pages/EvaluationPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { UpdateBanner } from "./components/UpdateBanner";
 
-type NavTab = "dashboard" | "curriculum" | "practice" | "exam" | "evaluation" | "leaderboard" | "settings";
+type NavTab = "dashboard" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings";
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.0");
+  const [appVersion, setAppVersion] = useState("1.0.1");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -59,6 +62,11 @@ export const App: React.FC = () => {
   const evaluation = useMemo(() => {
     if (!db || !currentUser) return null;
     return evaluateStudent(currentUser, db.submissions, currentUser.grade);
+  }, [db, currentUser]);
+
+  const mistakeNotebook = useMemo(() => {
+    if (!db || !currentUser) return null;
+    return buildMistakeNotebook(currentUser.id, db.submissions);
   }, [db, currentUser]);
 
   if (!db) {
@@ -97,7 +105,7 @@ export const App: React.FC = () => {
     await saveDatabase(next);
   };
 
-  if (!currentUser || !evaluation) {
+  if (!currentUser || !evaluation || !mistakeNotebook) {
     return <AuthPage onLogin={handleLogin} onRegister={handleRegister} />;
   }
 
@@ -134,6 +142,9 @@ export const App: React.FC = () => {
       const nextBadges = new Set(u.badges);
       if (userExamCount >= 3) nextBadges.add("exam-master");
       if (hasHandwriting) nextBadges.add("handwriting-pro");
+      if (sub.attempts.some((a) => a.isMistakeReview && a.isCorrect && (a.hintTierUsed ?? 0) <= 1)) {
+        nextBadges.add("mistake-crusher");
+      }
       return {
         ...u,
         xp: u.xp + sub.xpEarned,
@@ -182,10 +193,11 @@ export const App: React.FC = () => {
 
   const lvl = computeLevel(currentUser.xp);
 
-  const navItems: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  const navItems: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
     { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
     { id: "curriculum", label: "Lộ trình Lớp 6–9", icon: BookOpen },
     { id: "practice", label: "Kho bài tập", icon: Dumbbell },
+    { id: "mistakes", label: "Sổ tay câu sai", icon: BookMarked, badge: mistakeNotebook.activeMistakes.length },
     { id: "exam", label: "Kiểm tra & Viết tay", icon: ClipboardCheck },
     { id: "evaluation", label: "Đánh giá năng lực", icon: BarChart3 },
     { id: "leaderboard", label: "Bảng xếp hạng", icon: Trophy },
@@ -221,7 +233,16 @@ export const App: React.FC = () => {
                   }`}
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
+                  <span className="flex-1 text-left truncate">{item.label}</span>
+                  {item.badge !== undefined && item.badge > 0 && (
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                        active ? "bg-white/20 text-white" : "bg-rose-100 text-rose-700"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -266,7 +287,12 @@ export const App: React.FC = () => {
       <main className="flex-1 min-w-0 p-6 lg:p-8 overflow-y-auto">
         <div className="max-w-6xl mx-auto">
           {tab === "dashboard" && (
-            <DashboardPage user={currentUser} evaluation={evaluation} onNavigate={navigate} />
+            <DashboardPage
+              user={currentUser}
+              evaluation={evaluation}
+              activeMistakeCount={mistakeNotebook.activeMistakes.length}
+              onNavigate={navigate}
+            />
           )}
           {tab === "curriculum" && (
             <CurriculumPage
@@ -277,6 +303,14 @@ export const App: React.FC = () => {
               onCompleteLesson={handleCompleteLesson}
               onStartPractice={(grade, chapterId) => navigate("practice", { grade, chapterId })}
               onStartChapterExam={(grade, chapterId) => navigate("exam", { grade, chapterId })}
+            />
+          )}
+          {tab === "mistakes" && (
+            <MistakeNotebookPage
+              user={currentUser}
+              notebook={mistakeNotebook}
+              onRecordSubmission={handleRecordSubmission}
+              onPracticeChapter={(grade, chapterId) => navigate("practice", { grade, chapterId })}
             />
           )}
           {tab === "practice" && (

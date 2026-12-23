@@ -142,11 +142,11 @@ function buildSeedSubmissions(userId: string): SubmissionRecord[] {
       startedAt: new Date(now - day).toISOString(),
       submittedAt: new Date(now - day + 780000).toISOString(),
       durationSeconds: 780,
-      score10: 6.7,
+      score10: 5.0,
       totalPoints: 2,
-      maxPoints: 3,
+      maxPoints: 4,
       correctCount: 2,
-      totalQuestions: 3,
+      totalQuestions: 4,
       xpEarned: 85,
       attempts: [
         {
@@ -199,6 +199,23 @@ function buildSeedSubmissions(userId: string): SubmissionRecord[] {
           finalAnswerDisplay: "$9\\text{ cm}$",
           solutionSteps: ["$MN = \\frac{1}{2} BC = 9\\text{ cm}$."],
           timestamp: new Date(now - day).toISOString()
+        },
+        {
+          questionId: "q-g8c3-3",
+          grade: 8,
+          chapterId: "g8-c3",
+          chapterTitle: "Hàm số bậc nhất & Phương trình bậc nhất",
+          difficulty: 2,
+          type: "mcq",
+          prompt: "Đường thẳng $y = 2x + 1$ song song với đường thẳng nào sau đây?",
+          selectedOptionIndex: 0,
+          score: 0,
+          maxScore: 1,
+          isCorrect: false,
+          feedback: "Chưa đúng. Hai đường thẳng song song khi cùng hệ số góc a = 2 và b ≠ 1.",
+          finalAnswerDisplay: "$y = 2x - 7$",
+          solutionSteps: ["Hai đường thẳng song song khi $a = a' = 2$ và $b \\neq b'$ ($1 \\neq -7$)."],
+          timestamp: new Date(now - day + 60000).toISOString()
         }
       ]
     }

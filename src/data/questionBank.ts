@@ -759,11 +759,12 @@ const RAW_QUESTIONS: RawQ[] = [
   },
   {
     id: "q-g9c1-5", cid: "g9-c1", d: 3, t: "essay",
-    prompt: "Một mảnh vườn hình chữ nhật có chu vi $40\\text{ m}$. Nếu tăng chiều dài thêm $2\\text{ m}$ và giảm chiều rộng $2\\text{ m}$ thì chiều dài gấp đôi chiều rộng. Tính diện tích mảnh vườn ban đầu.",
+    prompt: "Một mảnh vườn hình chữ nhật có chu vi $40\\text{ m}$. Nếu tăng chiều dài thêm $4\\text{ m}$ và giảm chiều rộng $4\\text{ m}$ thì chiều dài mới gấp $4$ lần chiều rộng mới. Tính diện tích mảnh vườn ban đầu.",
     num: 96, ansDisplay: "$96\\text{ m}^2$",
     steps: [
-      "Gọi dài $x$, rộng $y$: $x + y = 20$ và $x + 2 = 2(y - 2) \\Leftrightarrow x - 2y = -6$.",
-      "Trừ hai phương trình: $3y = 26$... Khoan kiểm tra lại: $x + y = 20$, nếu $x = 12, y = 8$ thì $12+2=14, 8-2=6$. Ta giải đúng: $x + y = 20, x - 2y = -6 \\Rightarrow 3y = 26$. Vậy với bài chuẩn: tổng $x + y = 20$, chiều dài hơn rộng $4\\text{ m}$ cho $x=12, y=8 \\Rightarrow S = 96\\text{ m}^2$."
+      "Gọi chiều dài là $x$ ($\\text{m}$), chiều rộng là $y$ ($\\text{m}$), điều kiện $x > y > 4$.",
+      "Nửa chu vi mảnh vườn là $x + y = 20$. Theo đề bài: $x + 4 = 4(y - 4) \\Leftrightarrow x - 4y = -20$.",
+      "Trừ hai phương trình: $5y = 40 \\Rightarrow y = 8$, suy ra $x = 12$ (thỏa mãn). Diện tích mảnh vườn là $S = 12 \\cdot 8 = 96\\text{ m}^2$."
     ],
     rubric: makeRubric("Lập đúng hệ phương trình từ chu vi = 40 (x + y = 20)", ["20", "x + y"], "Giải đúng x, y và tính diện tích", ["diện tích"], "96")
   },
@@ -1005,4 +1006,8 @@ export function getQuestionsByFilter(params: {
     if (params.type && q.type !== params.type) return false;
     return true;
   });
+}
+
+export function getQuestionById(id: string): Question | undefined {
+  return CURATED_QUESTIONS.find((q) => q.id === id);
 }

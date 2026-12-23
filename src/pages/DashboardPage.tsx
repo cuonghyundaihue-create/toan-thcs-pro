@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Award,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
@@ -17,10 +18,11 @@ import { computeLevel } from "../engine/analytics";
 interface DashboardPageProps {
   user: UserProfile;
   evaluation: StudentEvaluation;
+  activeMistakeCount?: number;
   onNavigate: (tab: string, payload?: { grade?: Grade; chapterId?: string; drilldown?: string }) => void;
 }
 
-export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, onNavigate }) => {
+export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, activeMistakeCount = 0, onNavigate }) => {
   const lvl = computeLevel(user.xp);
   const goalPct = Math.min(100, Math.round((evaluation.totalStudyMinutes / Math.max(1, user.dailyGoalMinutes)) * 100));
 
@@ -53,6 +55,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, 
               >
                 <ClipboardCheck className="w-4 h-4" /> Làm bài kiểm tra 15 phút
               </button>
+              {activeMistakeCount > 0 && (
+                <button
+                  onClick={() => onNavigate("mistakes")}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 border border-rose-300/40 text-white font-bold text-sm shadow-sm transition"
+                >
+                  <BookMarked className="w-4 h-4" /> Ôn Sổ tay câu sai ({activeMistakeCount})
+                </button>
+              )}
             </div>
           </div>
 

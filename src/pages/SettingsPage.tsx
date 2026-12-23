@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.1 (23/12/2026):</strong> Ra mắt <strong>La bàn tư duy — Gợi ý từng bước 3 tầng</strong> (công thức cốt lõi → bước biến đổi đầu → dàn ý giải chi tiết, giữ 90%/70%/40% XP minh bạch) và <strong>Sổ tay ôn tập câu sai thông minh</strong> (tự động gom câu sai, ưu tiên câu hay sai lặp lại, ôn lại tập trung để gỡ khỏi sổ tay và nhận thưởng +15 XP Khắc phục). Hiệu đính chuẩn xác tuyệt đối bài toán thực tế hệ phương trình Lớp 9.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.0 (22/12/2026):</strong> Ra mắt Toán THCS Pro cho Windows — Đầy đủ 20 chuyên đề Lớp 6–9 (GDPT 2018), 120+ câu hỏi biên soạn & Bộ sinh bài tập không trùng lặp, công thức KaTeX, bảng viết tay vở ô ly/kẻ ngang + tải ảnh bài giải, kiểm tra định kỳ 15p/45p/60p, đánh giá năng lực chi tiết & Bảng xếp hạng XP/Streak.
           </div>
         </div>

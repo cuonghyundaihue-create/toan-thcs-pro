@@ -8,6 +8,51 @@ export type ExamKind = "chapter_15" | "periodic_15" | "midterm_45" | "final_60";
 
 export type MasteryStatus = "not_started" | "practicing" | "proficient" | "mastered";
 
+export type HintTier = 0 | 1 | 2 | 3;
+
+export interface ProgressiveHint {
+  tier: 1 | 2 | 3;
+  title: string;
+  badge: string;
+  xpRetainPct: number;
+  content: string;
+}
+
+export type MistakeStatus = "active" | "resolved";
+export type MistakePriority = "high" | "normal";
+
+export interface MistakeItem {
+  questionId: string;
+  grade: Grade;
+  chapterId: string;
+  chapterTitle: string;
+  difficulty: Difficulty;
+  type: QuestionType;
+  prompt: string;
+  finalAnswerDisplay: string;
+  solutionSteps: string[];
+  wrongCount: number;
+  correctCountAfterWrong: number;
+  status: MistakeStatus;
+  priority: MistakePriority;
+  lastWrongAt: string;
+  lastAttemptAt: string;
+  lastUserAnswer?: string;
+  nextReviewAt: string;
+  dueNow: boolean;
+  reviewIntervalDays: number;
+}
+
+export interface MistakeNotebookSummary {
+  activeMistakes: MistakeItem[];
+  resolvedMistakes: MistakeItem[];
+  totalTracked: number;
+  resolvedCount: number;
+  dueNowCount: number;
+  resolutionRate: number; // 0..100
+  byChapter: { chapterId: string; chapterTitle: string; grade: Grade; activeCount: number }[];
+}
+
 export interface RubricCriterion {
   id: string;
   label: string;
@@ -75,6 +120,8 @@ export interface QuestionAttempt {
   feedback: string;
   finalAnswerDisplay: string;
   solutionSteps: string[];
+  hintTierUsed?: HintTier;
+  isMistakeReview?: boolean;
   timestamp: string;
 }
 

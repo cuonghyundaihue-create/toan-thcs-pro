@@ -68,7 +68,18 @@ try {
     await page.mouse.up();
   }
   await page.waitForTimeout(300);
+  // Test Progressive Hints Tier 1 click
+  const hintBtn = page.getByRole("button", { name: "Mở Gợi ý Tầng 1" });
+  if (await hintBtn.isVisible().catch(() => false)) {
+    await hintBtn.click();
+    await page.waitForTimeout(250);
+  }
   await page.screenshot({ path: path.join(OUT_DIR, "04-practice-handwriting.png") });
+
+  // Mistake Notebook (v1.0.1)
+  await page.getByRole("button", { name: /Sổ tay câu sai/ }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "09-mistake-notebook.png") });
 
   // Exam -> Start 15m exam to verify timer & navigator
   await page.getByRole("button", { name: "Kiểm tra & Viết tay" }).click();
@@ -93,7 +104,7 @@ try {
   await page.screenshot({ path: path.join(OUT_DIR, "08-settings-update.png") });
 
   await browser.close();
-  console.log("SCREENSHOTS_CAPTURED: 8");
+  console.log("SCREENSHOTS_CAPTURED: 9");
   console.log("PAGE_ERRORS:", consoleErrors.length, consoleErrors);
   if (consoleErrors.length > 0) process.exitCode = 1;
 } finally {
