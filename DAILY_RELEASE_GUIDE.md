@@ -1,5 +1,7 @@
 # Quy trình Nghiên cứu & Phát hành bản mới hằng ngày — Toán THCS Pro
 
+> **Quy trình hiện hành:** xem [docs/QUY-TRINH-2-GIO.md](docs/QUY-TRINH-2-GIO.md). GitHub Actions tự đóng gói và phát hành khi `main` có version mới. Phần dưới là cách làm thủ công trên môi trường cũ.
+
 ## 1. Kênh phát hành chính thức
 - Repo GitHub: https://github.com/cuonghyundaihue-create/toan-thcs-pro
 - Releases: https://github.com/cuonghyundaihue-create/toan-thcs-pro/releases
