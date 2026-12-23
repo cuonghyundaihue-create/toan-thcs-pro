@@ -3,6 +3,7 @@ import {
   BarChart3,
   BookMarked,
   BookOpen,
+  CalendarCheck,
   ClipboardCheck,
   Dumbbell,
   Flame,
@@ -12,12 +13,13 @@ import {
   Settings,
   Trophy
 } from "lucide-react";
-import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus } from "./types";
-import { loadDatabase, loginUser, registerUser, saveDatabase } from "./services/storage";
+import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus, UserProfile } from "./types";
+import { bumpStreak, loadDatabase, loginUser, registerUser, rolloverXp, saveDatabase, todayStr } from "./services/storage";
 import { computeLevel, evaluateStudent } from "./engine/analytics";
 import { buildMistakeNotebook } from "./engine/mistakes";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { DailyPage } from "./pages/DailyPage";
 import { CurriculumPage } from "./pages/CurriculumPage";
 import { PracticePage } from "./pages/PracticePage";
 import { MistakeNotebookPage } from "./pages/MistakeNotebookPage";
@@ -27,13 +29,13 @@ import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { UpdateBanner } from "./components/UpdateBanner";
 
-type NavTab = "dashboard" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings";
+type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings";
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.1");
+  const [appVersion, setAppVersion] = useState("1.0.2");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -116,17 +118,17 @@ export const App: React.FC = () => {
 
   const handleCompleteLesson = async (chapterId: string) => {
     if (currentUser.completedChapterIds.includes(chapterId)) return;
-    const updatedUsers = db.users.map((u) =>
-      u.id === currentUser.id
-        ? {
-            ...u,
-            completedChapterIds: [...u.completedChapterIds, chapterId],
-            xp: u.xp + 30,
-            weeklyXp: u.weeklyXp + 30,
-            monthlyXp: u.monthlyXp + 30
-          }
-        : u
-    );
+    const updatedUsers = db.users.map((u) => {
+      if (u.id !== currentUser.id) return u;
+      const cur = bumpStreak(rolloverXp(u, db.submissions));
+      return {
+        ...cur,
+        completedChapterIds: [...cur.completedChapterIds, chapterId],
+        xp: cur.xp + 30,
+        weeklyXp: cur.weeklyXp + 30,
+        monthlyXp: cur.monthlyXp + 30
+      };
+    });
     const next = { ...db, users: updatedUsers };
     setDb(next);
     await saveDatabase(next);
@@ -145,12 +147,14 @@ export const App: React.FC = () => {
       if (sub.attempts.some((a) => a.isMistakeReview && a.isCorrect && (a.hintTierUsed ?? 0) <= 1)) {
         nextBadges.add("mistake-crusher");
       }
+      // App có thể mở qua nửa đêm, nên sang ngày / tuần mới phải tính lại trước khi cộng
+      const cur = bumpStreak(rolloverXp(u, db.submissions));
       return {
-        ...u,
-        xp: u.xp + sub.xpEarned,
-        weeklyXp: u.weeklyXp + sub.xpEarned,
-        monthlyXp: u.monthlyXp + sub.xpEarned,
-        totalStudySeconds: u.totalStudySeconds + sub.durationSeconds,
+        ...cur,
+        xp: cur.xp + sub.xpEarned,
+        weeklyXp: cur.weeklyXp + sub.xpEarned,
+        monthlyXp: cur.monthlyXp + sub.xpEarned,
+        totalStudySeconds: cur.totalStudySeconds + sub.durationSeconds,
         badges: Array.from(nextBadges)
       };
     });
@@ -160,7 +164,7 @@ export const App: React.FC = () => {
     await saveDatabase(next);
   };
 
-  const handleUpdateProfile = async (patch: { fullName: string; grade: Grade; dailyGoalMinutes: number }) => {
+  const handleUpdateProfile = async (patch: Partial<UserProfile>) => {
     const next: DatabaseState = {
       ...db,
       users: db.users.map((u) => (u.id === currentUser.id ? { ...u, ...patch } : u))
@@ -195,6 +199,7 @@ export const App: React.FC = () => {
 
   const navItems: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
     { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
+    { id: "daily", label: "Bài học hôm nay", icon: CalendarCheck },
     { id: "curriculum", label: "Lộ trình Lớp 6–9", icon: BookOpen },
     { id: "practice", label: "Kho bài tập", icon: Dumbbell },
     { id: "mistakes", label: "Sổ tay câu sai", icon: BookMarked, badge: mistakeNotebook.activeMistakes.length },
@@ -292,6 +297,18 @@ export const App: React.FC = () => {
               evaluation={evaluation}
               activeMistakeCount={mistakeNotebook.activeMistakes.length}
               onNavigate={navigate}
+            />
+          )}
+          {tab === "daily" && (
+            <DailyPage
+              key={`daily-${currentUser.id}-${currentUser.grade}`}
+              user={currentUser}
+              submissions={db.submissions}
+              dueMistakeCount={mistakeNotebook.dueNowCount}
+              onRecordSubmission={handleRecordSubmission}
+              onSetFocusChapter={(focusChapterId) => handleUpdateProfile({ focusChapterId })}
+              onFinish={() => handleUpdateProfile({ lastDailyDate: todayStr() })}
+              onOpenMistakes={() => navigate("mistakes")}
             />
           )}
           {tab === "curriculum" && (

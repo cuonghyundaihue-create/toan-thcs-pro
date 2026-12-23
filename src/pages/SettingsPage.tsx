@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.2 (23/12/2026):</strong> Thêm <strong>Bài học hôm nay</strong>: 8 câu ngắn chọn riêng cho từng học sinh, gồm câu từng sai đã đến ngày ôn, câu của các chương đã học và câu của chương đang học. Câu sai được làm lại ngay cuối bài rồi nhắc lại sau 1, 3, 7, 14 và 30 ngày. Sửa số phút học hôm nay, XP tuần, XP tháng và chuỗi ngày cho đúng. Nhận đáp số viết kiểu 10.000. Không chấm khi chưa trả lời. Ghi rõ "Bạn ảo" trên bảng xếp hạng.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.1 (23/12/2026):</strong> Ra mắt <strong>La bàn tư duy — Gợi ý từng bước 3 tầng</strong> (công thức cốt lõi → bước biến đổi đầu → dàn ý giải chi tiết, giữ 90%/70%/40% XP minh bạch) và <strong>Sổ tay ôn tập câu sai thông minh</strong> (tự động gom câu sai, ưu tiên câu hay sai lặp lại, ôn lại tập trung để gỡ khỏi sổ tay và nhận thưởng +15 XP Khắc phục). Hiệu đính chuẩn xác tuyệt đối bài toán thực tế hệ phương trình Lớp 9.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">

@@ -2,7 +2,7 @@
 
 ## Tổng quan dự án
 - **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
-- **Phiên bản hiện tại:** `v1.0.1` (đã phát hành trên GitHub Releases).
+- **Phiên bản hiện tại:** `v1.0.2` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
 - **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
 - **Ngôn ngữ giao diện:** Tiếng Việt 100%.
 - **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.
@@ -19,11 +19,13 @@
 - `src/data/questionBank.ts` — 120+ câu hỏi biên soạn sẵn (4 mức độ: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao).
 - `src/engine/generator.ts` — Bộ sinh bài tập tham số hóa không trùng lặp.
 - `src/engine/grader.ts` — Chấm điểm trắc nghiệm, điền đáp án (tương đương phân số/thập phân), tự luận & rubric viết tay.
+- `src/engine/daily.ts` — Bộ máy "Bài học hôm nay" (ôn câu sai đến hạn, xen kẽ chương, chọn mức vừa sức). Không chứa kiến thức riêng môn Toán; nội dung đi qua `ContentSource`, bản cho Toán ở `src/data/mathContent.ts`.
 - `src/engine/analytics.ts` — Phân tích năng lực học sinh ("có tổng là có chi tiết") & Sổ tay ôn tập câu sai.
 - `src/components/` — `MathText` (KaTeX), `GeometryDiagram` (SVG), `HandwritingCanvas` (vở ô ly/kẻ ngang + tải ảnh), `EssayEditor` (thanh ký hiệu toán), `UpdateBanner`.
 - `src/pages/` — 8 màn hình chính: Đăng nhập, Tổng quan, Lộ trình, Kho bài tập (kèm Gợi ý 3 tầng), Sổ tay câu sai, Kiểm tra định kỳ (15p/45p/60p), Đánh giá năng lực, Bảng xếp hạng, Hồ sơ & Cập nhật.
 - `tests/` — Unit tests (`vitest`).
 - `spec.md` — Đặc tả đầy đủ tính năng & kiến trúc.
+- `docs/Y-TUONG.md` — Danh sách ý tưởng xếp ưu tiên cho các bản sau, kèm nguồn tham khảo.
 - `DAILY_RELEASE_GUIDE.md` — Quy trình phát hành phiên bản mới.
 
 ## Lệnh làm việc chuẩn

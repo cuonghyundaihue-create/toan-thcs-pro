@@ -9,6 +9,7 @@ import { getQuestionById } from "../data/questionBank";
 import { generateQuestion } from "./generator";
 
 const DAY_MS = 86400000;
+const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
 
 interface MutableTrack {
   attempt: QuestionAttempt;
@@ -87,15 +88,11 @@ export function buildMistakeNotebook(
   for (const track of map.values()) {
     const isHighPriority = track.wrongCount >= 2 || (track.status === "active" && track.hadResolvedBefore);
     // Ebbinghaus simplified intervals:
-    // Active mistakes are due immediately (0 days); resolved mistakes schedule reinforcement at 1d -> 3d -> 7d.
+    // Active mistakes are due immediately (0 days); resolved mistakes schedule reinforcement at 1d -> 3d -> 7d -> 14d -> 30d.
     const reviewIntervalDays =
       track.status === "active"
         ? 0
-        : track.correctCountAfterWrong === 1
-          ? 1
-          : track.correctCountAfterWrong === 2
-            ? 3
-            : 7;
+        : REVIEW_INTERVALS[Math.min(track.correctCountAfterWrong, REVIEW_INTERVALS.length) - 1];
 
     const baseTime = new Date(track.lastAttemptAt).getTime();
     const nextReviewMs = baseTime + reviewIntervalDays * DAY_MS;
@@ -158,7 +155,7 @@ export function buildMistakeNotebook(
     resolvedMistakes,
     totalTracked,
     resolvedCount,
-    dueNowCount: activeMistakes.length,
+    dueNowCount: activeMistakes.length + resolvedMistakes.filter((m) => m.dueNow).length,
     resolutionRate,
     byChapter: Array.from(chapterMap.values()).sort((a, b) => b.activeCount - a.activeCount)
   };

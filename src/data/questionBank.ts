@@ -406,7 +406,7 @@ const RAW_QUESTIONS: RawQ[] = [
 
   // ==================== LỚP 7 - CHƯƠNG 4: GÓC & ĐƯỜNG THẲNG SONG SONG ====================
   {
-    id: "q-g7c4-1", cid: "g7-c4", d: 1, t: "mcq", diagramId: "parallel-lines",
+    id: "q-g7c4-1", cid: "g7-c4", d: 1, t: "mcq",
     prompt: "Hai góc kề bù có tổng số đo bằng:",
     options: ["$90^\\circ$", "$120^\\circ$", "$180^\\circ$", "$360^\\circ$"], correct: 2, num: 180, ansDisplay: "$180^\\circ$",
     steps: ["Theo định nghĩa, hai góc kề bù có tổng bằng $180^\\circ$."]
@@ -430,7 +430,7 @@ const RAW_QUESTIONS: RawQ[] = [
     steps: ["$\\widehat{xOt} = 136^\\circ : 2 = 68^\\circ$."]
   },
   {
-    id: "q-g7c4-5", cid: "g7-c4", d: 3, t: "essay", diagramId: "parallel-lines",
+    id: "q-g7c4-5", cid: "g7-c4", d: 3, t: "essay",
     prompt: "Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$ biết $\\widehat{xOy} = 60^\\circ$. Vẽ tia phân giác $Om$ của $\\widehat{yOz}$. Tính số đo $\\widehat{xOm}$.",
     num: 120, ansDisplay: "$120^\\circ$",
     steps: [
@@ -441,7 +441,7 @@ const RAW_QUESTIONS: RawQ[] = [
     rubric: makeRubric("Tính đúng góc yOz = 120°", ["120", "180 - 60"], "Tính góc yOm = 60° và cộng ra xOm = 120°", ["60", "60 + 60"], "120")
   },
   {
-    id: "q-g7c4-6", cid: "g7-c4", d: 4, t: "handwriting", diagramId: "parallel-lines",
+    id: "q-g7c4-6", cid: "g7-c4", d: 4, t: "handwriting",
     prompt: "Chứng minh rằng hai tia phân giác của hai góc kề bù thì vuông góc với nhau (vẽ hình và viết tay chứng minh).",
     num: 90, ansDisplay: "Góc giữa hai tia phân giác bằng $90^\\circ$",
     steps: [
@@ -640,7 +640,7 @@ const RAW_QUESTIONS: RawQ[] = [
 
   // ==================== LỚP 8 - CHƯƠNG 4: TỨ GIÁC & THALÈS ====================
   {
-    id: "q-g8c4-1", cid: "g8-c4", d: 1, t: "mcq", diagramId: "thales",
+    id: "q-g8c4-1", cid: "g8-c4", d: 1, t: "mcq",
     prompt: "Tổng số đo bốn góc của một tứ giác bằng:",
     options: ["$180^\\circ$", "$270^\\circ$", "$360^\\circ$", "$540^\\circ$"], correct: 2, num: 360, ansDisplay: "$360^\\circ$",
     steps: ["Tổng 4 góc trong tứ giác luôn bằng $360^\\circ$."]
@@ -674,7 +674,7 @@ const RAW_QUESTIONS: RawQ[] = [
     rubric: makeRubric("Áp dụng hệ quả Thalès AM/AB = MN/BC", ["thalès", "thales", "mn/bc"], "Thay số tính đúng MN = 5 cm", ["4/12", "15"], "5")
   },
   {
-    id: "q-g8c4-6", cid: "g8-c4", d: 4, t: "handwriting", diagramId: "thales",
+    id: "q-g8c4-6", cid: "g8-c4", d: 4, t: "handwriting",
     prompt: "Cho tứ giác $ABCD$. Gọi $M, N, P, Q$ lần lượt là trung điểm $AB, BC, CD, DA$. Vẽ hình và chứng minh $MNPQ$ là hình bình hành.",
     ansDisplay: "$MNPQ$ là hình bình hành (đpcm)",
     steps: [
@@ -808,7 +808,7 @@ const RAW_QUESTIONS: RawQ[] = [
   {
     id: "q-g9c2-5", cid: "g9-c2", d: 3, t: "essay",
     prompt: "Rút gọn biểu thức $P = \\sqrt{(3 - \\sqrt{10})^2} + \\sqrt{10}$.",
-    num: 3, ansDisplay: "$2\\sqrt{10} - 3$",
+    ansDisplay: "$2\\sqrt{10} - 3$",
     steps: [
       "$\\sqrt{(3 - \\sqrt{10})^2} = |3 - \\sqrt{10}|$.",
       "Vì $\\sqrt{10} > \\sqrt{9} = 3$ nên $|3 - \\sqrt{10}| = \\sqrt{10} - 3$.",
@@ -930,7 +930,7 @@ const RAW_QUESTIONS: RawQ[] = [
     steps: ["Góc nội tiếp chắn nửa đường tròn (cung $180^\\circ$) có số đo bằng $90^\\circ$."]
   },
   {
-    id: "q-g9c5-2", cid: "g9-c5", d: 1, t: "short_answer", diagramId: "circle-inscribed",
+    id: "q-g9c5-2", cid: "g9-c5", d: 1, t: "short_answer",
     prompt: "Tứ giác $ABCD$ nội tiếp đường tròn có $\\widehat{B} = 85^\\circ$. Tính $\\widehat{D}$ (độ).",
     ans: ["95"], num: 95, ansDisplay: "$95^\\circ$",
     steps: ["$\\widehat{D} = 180^\\circ - 85^\\circ = 95^\\circ$."]
@@ -948,7 +948,7 @@ const RAW_QUESTIONS: RawQ[] = [
     steps: ["$C = 2\\pi R = 10\\pi\\text{ cm}$ nên $k = 10$."]
   },
   {
-    id: "q-g9c5-5", cid: "g9-c5", d: 3, t: "essay", diagramId: "circle-inscribed",
+    id: "q-g9c5-5", cid: "g9-c5", d: 3, t: "essay",
     prompt: "Từ điểm $M$ ở ngoài đường tròn $(O; 6\\text{ cm})$ sao cho $OM = 10\\text{ cm}$, kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Tính độ dài đoạn tiếp tuyến $MA$.",
     num: 8, ansDisplay: "$8\\text{ cm}$",
     steps: [
@@ -958,7 +958,7 @@ const RAW_QUESTIONS: RawQ[] = [
     rubric: makeRubric("Chỉ ra ΔOAM vuông tại A do tiếp tuyến vuông góc bán kính", ["vuông", "tiếp tuyến"], "Áp dụng Pythagore tính MA = √(100 - 36) = 8 cm", ["64", "8"], "8")
   },
   {
-    id: "q-g9c5-6", cid: "g9-c5", d: 4, t: "handwriting", diagramId: "circle-inscribed",
+    id: "q-g9c5-6", cid: "g9-c5", d: 4, t: "handwriting",
     prompt: "Cho $\\triangle ABC$ nhọn có hai đường cao $BD, CE$ cắt nhau tại $H$. Vẽ hình và chứng minh tứ giác $ADHE$ nội tiếp đường tròn.",
     ansDisplay: "Tứ giác $ADHE$ nội tiếp (tổng hai góc đối $= 180^\\circ$)",
     steps: [
@@ -998,7 +998,8 @@ export function getQuestionsByFilter(params: {
   grade?: Grade;
   chapterId?: string;
   difficulty?: Difficulty;
-  type?: QuestionType;}): Question[] {
+  type?: QuestionType;
+}): Question[] {
   return CURATED_QUESTIONS.filter((q) => {
     if (params.grade && q.grade !== params.grade) return false;
     if (params.chapterId && q.chapterId !== params.chapterId) return false;

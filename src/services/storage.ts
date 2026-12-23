@@ -35,9 +35,47 @@ export async function verifyPassword(password: string, hash: string, salt: strin
   return derived.hash === hash;
 }
 
-export function todayStr(): string {
-  const d = new Date();
+export function todayStr(d: Date = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function weekKey(now: Date = new Date()): string {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // lùi về thứ Hai
+  return todayStr(d);
+}
+
+export function monthKey(now: Date = new Date()): string {
+  return todayStr(now).slice(0, 7);
+}
+
+/**
+ * Đưa XP tuần / tháng về đúng kỳ hiện tại. Hồ sơ từ bản cũ chưa có mốc kỳ và XP tuần, tháng
+ * ở đó cộng dồn mãi, nên lần đầu được tính lại từ các bài đã nộp. Tổng XP không đổi.
+ */
+export function rolloverXp(user: UserProfile, submissions: SubmissionRecord[], now: Date = new Date()): UserProfile {
+  const wk = weekKey(now);
+  const mk = monthKey(now);
+  if (user.xpWeekKey === wk && user.xpMonthKey === mk) return user;
+  const sumWhere = (inPeriod: (d: Date) => boolean) =>
+    submissions
+      .filter((s) => s.userId === user.id && inPeriod(new Date(s.submittedAt)))
+      .reduce((acc, s) => acc + s.xpEarned, 0);
+  return {
+    ...user,
+    weeklyXp: user.xpWeekKey === wk ? user.weeklyXp : user.xpWeekKey ? 0 : sumWhere((d) => weekKey(d) === wk),
+    monthlyXp: user.xpMonthKey === mk ? user.monthlyXp : user.xpMonthKey ? 0 : sumWhere((d) => monthKey(d) === mk),
+    xpWeekKey: wk,
+    xpMonthKey: mk
+  };
+}
+
+/** Cập nhật chuỗi ngày học theo ngày hôm nay (gọi nhiều lần trong ngày không đổi kết quả). */
+export function bumpStreak(user: UserProfile, now: Date = new Date()): UserProfile {
+  const today = todayStr(now);
+  if (user.lastActiveDate === today) return user;
+  const diffDays = Math.round((new Date(today).getTime() - new Date(user.lastActiveDate).getTime()) / 86400000);
+  return { ...user, lastActiveDate: today, streakDays: diffDays === 1 ? user.streakDays + 1 : 1 };
 }
 
 function buildSeedSubmissions(userId: string): SubmissionRecord[] {
@@ -242,7 +280,9 @@ export async function createInitialDb(): Promise<DatabaseState> {
     monthlyXp: 940,
     completedChapterIds: ["g8-c1", "g8-c3"],
     totalStudySeconds: 4200,
-    badges: ["first-step", "streak-5", "algebra-star"]
+    badges: ["first-step", "streak-5", "algebra-star"],
+    xpWeekKey: weekKey(),
+    xpMonthKey: monthKey()
   };
 
   return {
@@ -270,7 +310,14 @@ export async function loadDatabase(): Promise<DatabaseState> {
     if (raw) {
       const parsed = JSON.parse(raw) as DatabaseState;
       if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
-        return parsed;
+        // Người dùng thường mở lại app mà không đăng nhập lại, nên phải cập nhật ngày ở đây nữa
+        return {
+          ...parsed,
+          users: parsed.users.map((u) => {
+            const next = rolloverXp(u, parsed.submissions || []);
+            return u.id === parsed.activeUserId ? bumpStreak(next) : next;
+          })
+        };
       }
     }
   } catch {
@@ -321,7 +368,9 @@ export async function registerUser(
     monthlyXp: 50,
     completedChapterIds: [],
     totalStudySeconds: 0,
-    badges: ["first-step"]
+    badges: ["first-step"],
+    xpWeekKey: weekKey(),
+    xpMonthKey: monthKey()
   };
   const nextDb: DatabaseState = {
     ...db,
@@ -343,19 +392,7 @@ export async function loginUser(
   const valid = await verifyPassword(password, user.passwordHash, user.passwordSalt);
   if (!valid) return { ok: false, error: "Mật khẩu không chính xác." };
 
-  const today = todayStr();
-  let nextStreak = user.streakDays;
-  if (user.lastActiveDate !== today) {
-    const prev = new Date(user.lastActiveDate).getTime();
-    const curr = new Date(today).getTime();
-    const diffDays = Math.round((curr - prev) / 86400000);
-    nextStreak = diffDays === 1 ? user.streakDays + 1 : 1;
-  }
-  const updatedUser: UserProfile = {
-    ...user,
-    lastActiveDate: today,
-    streakDays: nextStreak
-  };
+  const updatedUser = bumpStreak(rolloverXp(user, db.submissions));
   const nextDb: DatabaseState = {
     ...db,
     users: db.users.map((u) => (u.id === user.id ? updatedUser : u)),

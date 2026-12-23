@@ -178,6 +178,11 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ users, submiss
                               BẠN
                             </span>
                           )}
+                          {!e.isLocalAccount && (
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-bold">
+                              Bạn ảo
+                            </span>
+                          )}
                           {e.isLocalAccount && !e.isCurrentUser && (
                             <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
                               Cùng máy
