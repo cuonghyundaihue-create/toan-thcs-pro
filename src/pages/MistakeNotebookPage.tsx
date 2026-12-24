@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Award,
@@ -27,6 +27,7 @@ import {
 import { getChapterById } from "../data/curriculum";
 import { buildProgressiveHints, computePracticeXp, MISTAKE_MASTERY_BONUS_XP } from "../engine/hints";
 import { gradeQuestion } from "../engine/grader";
+import { elapsedSeconds } from "../engine/daily";
 import { resolveReviewQuestion } from "../engine/mistakes";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
@@ -63,7 +64,10 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
   const [hintTier, setHintTier] = useState<HintTier>(0);
   const [result, setResult] = useState<{ attempt: QuestionAttempt; xpEarned: number; xpLabel: string } | null>(null);
 
+  const questionStartedAt = useRef(Date.now());
+
   const resetInputs = () => {
+    questionStartedAt.current = Date.now();
     setSelectedOpt(undefined);
     setAnswerText("");
     setHandwritingImgs([]);
@@ -98,8 +102,15 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
     resetInputs();
   };
 
+  const canSubmit =
+    currentQuestion?.type === "mcq"
+      ? selectedOpt !== undefined
+      : currentQuestion?.type === "handwriting"
+        ? handwritingImgs.length > 0 || checkedRubric.length > 0
+        : answerText.trim().length > 0;
+
   const handleSubmitReview = () => {
-    if (!currentQuestion || !currentReviewItem) return;
+    if (!currentQuestion || !currentReviewItem || !canSubmit) return;
     const rawAttempt = gradeQuestion(currentQuestion, {
       selectedOptionIndex: selectedOpt,
       userAnswerText: answerText,
@@ -131,9 +142,9 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
       title: `Ôn câu sai: ${currentQuestion.chapterTitle}`,
       grade: currentQuestion.grade,
       chapterId: currentQuestion.chapterId,
-      startedAt: new Date(Date.now() - 75000).toISOString(),
+      startedAt: new Date(questionStartedAt.current).toISOString(),
       submittedAt: new Date().toISOString(),
-      durationSeconds: 75,
+      durationSeconds: elapsedSeconds(questionStartedAt.current),
       score10,
       totalPoints: attempt.score,
       maxPoints: attempt.maxScore,
@@ -336,7 +347,8 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
               <button
                 type="button"
                 onClick={handleSubmitReview}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition"
+                disabled={!canSubmit}
+                className="disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition"
               >
                 <Send className="w-4 h-4" /> Nộp bài ôn tập
               </button>
@@ -403,7 +415,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-600 uppercase tracking-wide">
-            <BookMarked className="w-4 h-4" /> Tính năng mới v1.0.1 • Lặp lại ngắt quãng thông minh
+            <BookMarked className="w-4 h-4" /> Lặp lại ngắt quãng thông minh
           </div>
           <h2 className="text-2xl font-extrabold text-slate-900 mt-0.5">Sổ tay ôn tập câu sai</h2>
           <p className="text-sm text-slate-500">
@@ -555,7 +567,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
                     </span>
                   ) : (
                     <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
-                      Đã khắc phục • Nhắc ôn sau {item.reviewIntervalDays} ngày
+                      Đã khắc phục • {item.dueNow ? "Đến hạn ôn lại" : `Ôn lại ngày ${new Date(item.nextReviewAt).toLocaleDateString("vi-VN")}`}
                     </span>
                   )}
                 </div>
@@ -566,7 +578,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
 
                 {item.lastUserAnswer && item.status === "active" && (
                   <div className="text-xs text-rose-600">
-                    Đáp án gần nhất của bạn: <span className="font-mono font-bold">{item.lastUserAnswer}</span>
+                    Đáp án gần nhất của bạn: <span className="font-bold"><MathText text={item.lastUserAnswer} /></span>
                   </div>
                 )}
               </div>

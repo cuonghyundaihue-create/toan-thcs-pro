@@ -1,7 +1,7 @@
 node_modules/
 dist/
 dist-electron/
-releases/
+/releases/
 *.exe
 *.blockmap
 .DS_Store

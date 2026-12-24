@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronRight,
@@ -23,6 +23,7 @@ import { getChapterById, getChaptersByGrade } from "../data/curriculum";
 import { getQuestionsByFilter } from "../data/questionBank";
 import { generateQuestion } from "../engine/generator";
 import { gradeQuestion } from "../engine/grader";
+import { elapsedSeconds } from "../engine/daily";
 import { buildProgressiveHints, computePracticeXp } from "../engine/hints";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
@@ -77,7 +78,10 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     return buildProgressiveHints(currentQ, getChapterById(currentQ.chapterId));
   }, [currentQ]);
 
+  const questionStartedAt = useRef(Date.now());
+
   const resetInputs = () => {
+    questionStartedAt.current = Date.now();
     setSelectedOpt(undefined);
     setAnswerText("");
     setHandwritingImgs([]);
@@ -106,8 +110,16 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     resetInputs();
   };
 
+  // Chưa trả lời thì chưa chấm, tránh ghi oan một câu sai vào Sổ tay
+  const canSubmit =
+    currentQ?.type === "mcq"
+      ? selectedOpt !== undefined
+      : currentQ?.type === "handwriting"
+        ? handwritingImgs.length > 0 || checkedRubric.length > 0
+        : answerText.trim().length > 0;
+
   const handleSubmit = () => {
-    if (!currentQ) return;
+    if (!currentQ || !canSubmit) return;
     const rawAttempt = gradeQuestion(currentQ, {
       selectedOptionIndex: selectedOpt,
       userAnswerText: answerText,
@@ -132,9 +144,9 @@ export const PracticePage: React.FC<PracticePageProps> = ({
       title: `Luyện tập: ${currentQ.chapterTitle}`,
       grade: currentQ.grade,
       chapterId: currentQ.chapterId,
-      startedAt: new Date(Date.now() - 90000).toISOString(),
+      startedAt: new Date(questionStartedAt.current).toISOString(),
       submittedAt: new Date().toISOString(),
-      durationSeconds: 90,
+      durationSeconds: elapsedSeconds(questionStartedAt.current),
       score10,
       totalPoints: attempt.score,
       maxPoints: attempt.maxScore,
@@ -426,7 +438,8 @@ export const PracticePage: React.FC<PracticePageProps> = ({
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition"
+                disabled={!canSubmit}
+                className="disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition"
               >
                 <Send className="w-4 h-4" /> Nộp bài & Chấm điểm ngay
               </button>

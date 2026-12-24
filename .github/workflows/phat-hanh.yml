@@ -1,0 +1,114 @@
+name: Kiểm tra và phát hành
+
+# Pull request: kiểm tra + đóng gói + cài thử, KHÔNG phát hành.
+# main: làm y như trên; chỉ phát hành khi version trong package.json chưa có Release.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Không bao giờ có hai lượt chạy chồng nhau trên cùng một nhánh.
+concurrency:
+  group: phat-hanh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+
+  dong-goi:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      released: ${{ steps.info.outputs.released }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - name: Đọc phiên bản, tìm bản đang phát hành
+        id: info
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          released=false
+          if grep -qxF "v$version" <<<"$tags"; then released=true; fi
+          { echo "version=$version"; echo "latest=${latest#v}"; echo "released=$released"; } | tee -a "$GITHUB_OUTPUT"
+      - name: Kiểm tra cấu hình phát hành
+        run: node scripts/kiem-tra-phat-hanh.mjs cau-hinh ${{ steps.info.outputs.latest }}
+      - run: npm ci
+      - run: npm run build:win
+      - name: Kiểm tra bộ cài
+        run: node scripts/kiem-tra-phat-hanh.mjs bo-cai
+      - name: Cài bản đang phát hành, nâng cấp lên bản mới, mở thử
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/thu-nang-cap.ps1 -OldVersion "${{ steps.info.outputs.latest }}" -NewVersion "${{ steps.info.outputs.version }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bo-cai
+          path: |
+            releases/v${{ steps.info.outputs.version }}/Toan-THCS-Pro-Setup-${{ steps.info.outputs.version }}.exe
+            releases/v${{ steps.info.outputs.version }}/Toan-THCS-Pro-Setup-${{ steps.info.outputs.version }}.exe.blockmap
+            releases/v${{ steps.info.outputs.version }}/latest.yml
+          if-no-files-found: error
+          retention-days: 7
+
+  phat-hanh:
+    needs: [typecheck, test, dong-goi]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.dong-goi.outputs.released == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: bo-cai, path: bo-cai }
+      - name: Tạo GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.dong-goi.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="docs/releases/v$VERSION.md"
+          if [ ! -f "$notes" ]; then
+            notes=$(mktemp)
+            echo "Toán THCS Pro v$VERSION. Xem chi tiết trong mục Hồ sơ & Cập nhật của ứng dụng." > "$notes"
+          fi
+          # gh tải đủ tệp lên bản nháp rồi mới công bố, nên máy người dùng không gặp bản thiếu tệp.
+          gh release create "v$VERSION" \
+            "bo-cai/Toan-THCS-Pro-Setup-$VERSION.exe" \
+            "bo-cai/Toan-THCS-Pro-Setup-$VERSION.exe.blockmap" \
+            bo-cai/latest.yml \
+            --target "$GITHUB_SHA" --latest \
+            --title "Toán THCS Pro v$VERSION" --notes-file "$notes"
+          test "$(gh release view "v$VERSION" --json assets --jq '.assets | length')" = 3

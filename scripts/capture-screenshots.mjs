@@ -1,13 +1,20 @@
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CHROME =
+  process.env.CHROME_PATH ||
+  ["/opt/pw-browsers/chromium", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 
 const PORT = 4179;
 const URL = `http://127.0.0.1:${PORT}`;
-const OUT_DIR = path.resolve("/workspace/toan-cap-2-windows/screenshots");
+const OUT_DIR = path.join(ROOT, "screenshots");
 
 const server = spawn("npx", ["vite", "preview", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], {
-  cwd: "/workspace/toan-cap-2-windows",
+  cwd: ROOT,
   stdio: "pipe"
 });
 
@@ -26,7 +33,7 @@ async function waitForServer(url, timeoutMs = 15000) {
 try {
   await waitForServer(URL);
   const browser = await chromium.launch({
-    executablePath: "/usr/bin/google-chrome",
+    executablePath: CHROME,
     headless: true,
     args: ["--no-sandbox", "--disable-gpu"]
   });

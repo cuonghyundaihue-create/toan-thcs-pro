@@ -7,8 +7,9 @@ function normalizeMathString(raw: string): string {
     .replace(/\$/g, "")
     .replace(/\s+/g, "")
     .replace(/,/g, ".")
+    .replace(/[−–]/g, "-")
     .replace(/°/g, "")
-    .replace(/cm²|cm2|m²|m2|cm|m|%|đồng|nghìnđồng|ngày/g, "");
+    .replace(/cm²|cm2|m²|m2|cm|m|%|nghìnđồng|đồng|ngày|giờ|tổ|điểm|độ/g, "");
 }
 
 export function parseNumericValue(raw: string): number | null {
@@ -27,6 +28,19 @@ export function parseNumericValue(raw: string): number | null {
   const candidate = eqParts[eqParts.length - 1];
   const val = Number(candidate);
   return Number.isFinite(val) ? val : null;
+}
+
+/**
+ * Mọi cách hiểu hợp lý của số học sinh gõ. Ở Việt Nam "10.000" thường là mười nghìn,
+ * nên ngoài nghĩa thập phân còn thử nghĩa dấu phân cách hàng nghìn.
+ */
+export function parseNumericCandidates(raw: string): number[] {
+  const out: number[] = [];
+  const direct = parseNumericValue(raw);
+  if (direct !== null) out.push(direct);
+  const last = normalizeMathString(raw).split("=").pop() || "";
+  if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(last)) out.push(Number(last.replace(/\./g, "")));
+  return out;
 }
 
 export interface GradeInput {
@@ -62,6 +76,9 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
       ...base,
       score: isCorrect ? question.maxPoints : 0,
       isCorrect,
+      // Lưu nội dung phương án vì thứ tự A, B, C, D có thể được đảo giữa các lần làm
+      userAnswerText:
+        input.selectedOptionIndex !== undefined ? question.options?.[input.selectedOptionIndex] : undefined,
       feedback: isCorrect
         ? "Chính xác! Bạn đã chọn đúng đáp án."
         : `Chưa đúng. Đáp án chính xác là ${question.finalAnswerDisplay}.`
@@ -79,14 +96,9 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
       };
     }
     const normUser = normalizeMathString(raw);
-    const numUser = parseNumericValue(raw);
-    let matched = false;
-
-    if (question.expectedNumeric !== undefined && numUser !== null) {
-      if (Math.abs(numUser - question.expectedNumeric) < 1e-4) {
-        matched = true;
-      }
-    }
+    const numsUser = parseNumericCandidates(raw);
+    const expected = question.expectedNumeric;
+    let matched = expected !== undefined && numsUser.some((n) => Math.abs(n - expected) < 1e-4);
     if (!matched && question.acceptedAnswers) {
       for (const acc of question.acceptedAnswers) {
         const normAcc = normalizeMathString(acc);
@@ -95,7 +107,7 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
           break;
         }
         const numAcc = parseNumericValue(acc);
-        if (numUser !== null && numAcc !== null && Math.abs(numUser - numAcc) < 1e-4) {
+        if (numAcc !== null && numsUser.some((n) => Math.abs(n - numAcc) < 1e-4)) {
           matched = true;
           break;
         }
@@ -177,8 +189,8 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
   } else if (hasImages) {
     // If student submitted handwriting without self-checking rubric yet, check optional final answer text
     const ansText = (input.userAnswerText || "").trim();
-    const numUser = parseNumericValue(ansText);
-    if (question.expectedNumeric !== undefined && numUser !== null && Math.abs(numUser - question.expectedNumeric) < 1e-4) {
+    const expected = question.expectedNumeric;
+    if (expected !== undefined && parseNumericCandidates(ansText).some((n) => Math.abs(n - expected) < 1e-4)) {
       score = question.maxPoints;
     } else {
       // Base credit for submitting written work, user can refine with rubric

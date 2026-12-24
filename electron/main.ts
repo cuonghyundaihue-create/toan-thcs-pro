@@ -108,7 +108,7 @@ function setupAutoUpdater() {
     }, 4000);
     setInterval(() => {
       autoUpdater.checkForUpdates().catch(() => {});
-    }, 4 * 60 * 60 * 1000);
+    }, 60 * 60 * 1000);
   }
 }
 

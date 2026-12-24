@@ -5,6 +5,7 @@ import {
   Award,
   BookMarked,
   BookOpen,
+  CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
   Flame,
@@ -14,6 +15,8 @@ import {
 } from "lucide-react";
 import { Grade, StudentEvaluation, UserProfile } from "../types";
 import { computeLevel } from "../engine/analytics";
+import { DAILY_SIZE } from "../engine/daily";
+import { todayStr } from "../services/storage";
 
 interface DashboardPageProps {
   user: UserProfile;
@@ -24,7 +27,7 @@ interface DashboardPageProps {
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, activeMistakeCount = 0, onNavigate }) => {
   const lvl = computeLevel(user.xp);
-  const goalPct = Math.min(100, Math.round((evaluation.totalStudyMinutes / Math.max(1, user.dailyGoalMinutes)) * 100));
+  const goalPct = Math.min(100, Math.round((evaluation.todayStudyMinutes / Math.max(1, user.dailyGoalMinutes)) * 100));
 
   return (
     <div className="space-y-6">
@@ -41,6 +44,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, 
             </h2>
             <p className="text-indigo-100 text-sm mt-2 max-w-2xl leading-relaxed">{evaluation.overallComment}</p>
             <div className="flex flex-wrap items-center gap-3 mt-5">
+              <button
+                onClick={() => onNavigate("daily")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-sm shadow-sm transition"
+              >
+                <CalendarCheck className="w-4 h-4" />
+                {user.lastDailyDate === todayStr() ? "Đã xong bài hôm nay, học thêm" : `Bài học hôm nay (${DAILY_SIZE} câu)`}
+              </button>
               <button
                 onClick={() =>
                   onNavigate("curriculum", { grade: user.grade, chapterId: evaluation.recommendedChapterId || undefined })
@@ -118,7 +128,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, 
           },
           {
             label: "Mục tiêu học hôm nay",
-            value: `${evaluation.totalStudyMinutes}/${user.dailyGoalMinutes} phút`,
+            value: `${evaluation.todayStudyMinutes}/${user.dailyGoalMinutes} phút`,
             sub: `Hoàn thành ${goalPct}% mục tiêu mỗi ngày`,
             icon: Target,
             color: "amber",

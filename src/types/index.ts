@@ -163,6 +163,11 @@ export interface UserProfile {
   completedChapterIds: string[];
   totalStudySeconds: number;
   badges: string[];
+  // Các trường dưới đây có từ v1.0.2; hồ sơ cũ không có nên luôn là tùy chọn.
+  focusChapterId?: string; // Chương đang học ở lớp, dùng cho "Bài học hôm nay"
+  lastDailyDate?: string; // YYYY-MM-DD, ngày gần nhất làm xong "Bài học hôm nay"
+  xpWeekKey?: string; // Tuần (ngày thứ Hai) mà weeklyXp đang đếm
+  xpMonthKey?: string; // Tháng (YYYY-MM) mà monthlyXp đang đếm
 }
 
 export interface AppSettings {
@@ -209,6 +214,7 @@ export interface StudentEvaluation {
   overallAccuracy: number;
   averageScore10: number;
   totalStudyMinutes: number;
+  todayStudyMinutes: number;
   chapterMasteries: ChapterMastery[];
   difficultyStats: DifficultyStat[];
   strengths: { chapterId: string; title: string; accuracy: number; note: string }[];
