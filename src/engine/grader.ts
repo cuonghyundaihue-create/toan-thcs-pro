@@ -116,7 +116,7 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
         }
       }
     }
-    const why = question.commonMistakes?.find((m) => numsUser.some((n) => Math.abs(n - m.value) < 1e-4))?.why;
+    const why = question.commonMistakes?.find((m) => m.value !== undefined && numsUser.some((n) => Math.abs(n - m.value!) < 1e-4))?.why;
     return {
       ...base,
       score: matched ? question.maxPoints : 0,

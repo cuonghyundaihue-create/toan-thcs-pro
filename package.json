@@ -1,7 +1,7 @@
 {
   "name": "toan-thcs-pro",
   "productName": "Toán THCS Pro",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Phần mềm học Toán cấp 2 (Lớp 6, 7, 8, 9 - GDPT 2018) chạy trên Windows với tự động cập nhật ngầm",
   "author": "Toán THCS Pro Team",
   "main": "dist-electron/main.cjs",
@@ -41,7 +41,7 @@
     "appId": "vn.toanthcs.pro",
     "productName": "Toán THCS Pro",
     "directories": {
-      "output": "releases/v1.0.4",
+      "output": "releases/v1.0.5",
       "buildResources": "build-assets"
     },
     "files": [

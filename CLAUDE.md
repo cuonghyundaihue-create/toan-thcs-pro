@@ -2,7 +2,7 @@
 
 ## Tổng quan dự án
 - **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
-- **Phiên bản hiện tại:** `v1.0.4` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
+- **Phiên bản hiện tại:** `v1.0.5` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
 - **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
 - **Ngôn ngữ giao diện:** Tiếng Việt 100%.
 - **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.
@@ -17,6 +17,7 @@
 - `electron/` — Main process, Preload, xác thực, lưu trữ cục bộ, `electron-updater`.
 - `src/data/curriculum.ts` — Giáo trình 20 chương Lớp 6–9 (GDPT 2018).
 - `src/data/questionBank.ts` — 120+ câu hỏi biên soạn sẵn (4 mức độ: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao).
+- `src/data/questionMistakes.ts` — Lỗi hay mắc cho từng câu trắc nghiệm và điền đáp số trong kho. Mọi câu trong kho có lời giải độc lập ở `tests/bank.test.ts`.
 - `src/data/mathTemplates.ts` — 80 dạng bài sinh tự động (20 chương × 4 mức), kèm lỗi hay mắc và lý do. Mỗi dạng có lời giải độc lập trong `tests/templates.test.ts`.
 - `src/engine/generator.ts` — Ghép dạng bài thành câu hỏi (trắc nghiệm, điền đáp số, tự luận, viết tay).
 - `electron/dataStore.ts` — Lưu dữ liệu học an toàn: bản ngay trước, bản sao theo ngày, tự khôi phục khi tệp hỏng.
