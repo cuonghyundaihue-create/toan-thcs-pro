@@ -39,6 +39,10 @@ if (mode === "cau-hinh") {
     fs.readFileSync("src/pages/SettingsPage.tsx", "utf-8").includes(`v${version}`),
     `SettingsPage có nhật ký v${version}`
   );
+  check(
+    fs.readFileSync("src/pages/AuthPage.tsx", "utf-8").includes(`v${version}`),
+    `màn hình đăng nhập hiện v${version}`
+  );
   check(Boolean(latest) && compare(version, latest) >= 0, `version ${version} không thấp hơn bản đang phát hành ${latest}`);
 } else if (mode === "bo-cai") {
   const dir = pkg.build.directories.output;

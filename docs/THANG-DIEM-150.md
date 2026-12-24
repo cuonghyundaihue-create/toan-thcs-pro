@@ -27,3 +27,4 @@ Mỗi lượt thêm một dòng.
 
 | Bản | Dữ liệu (MB) | Điểm | Từng mục 1–10 và bằng chứng |
 |---|---|---|---|
+| 1.0.2 | 0,10 | 65 | 1: 5 (mới có test một phần, kho câu chưa giải lại độc lập toàn bộ) · 2: 10 (đủ 20 chương, chưa đủ bài học) · 3: 5 (16/20 chương chỉ có một dạng bài sinh) · 4: 5 (tự luận chấm theo từ khóa) · 5: 5 (chưa chỉ ra lỗi sai cụ thể) · 6: 10 (chưa có kiểm tra đầu vào) · 7: 0 (tệp hỏng bị ghi đè, chưa sao lưu) · 8: 10 (có test ngày, tuần, tháng) · 9: 5 (hình chưa khớp số liệu đề) · 10: 10 (thử nâng cấp tự động từ bản này) |
