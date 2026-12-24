@@ -37,7 +37,7 @@ export const App: React.FC = () => {
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.4");
+  const [appVersion, setAppVersion] = useState("1.0.5");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."

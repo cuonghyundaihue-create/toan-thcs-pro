@@ -62,7 +62,7 @@ export interface RubricCriterion {
 
 /** Đáp số sai hay gặp và lý do, để chỉ cho học sinh đúng chỗ sai. */
 export interface CommonMistake {
-  value: number;
+  value?: number;
   option: string; // cách viết khi làm phương án trắc nghiệm
   why: string;
 }

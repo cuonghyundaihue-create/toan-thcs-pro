@@ -77,7 +77,7 @@ export function generateQuestion(
     commonMistakes
   };
   if (type === "mcq") {
-    const { options, correctIndex } = makeMcqOptions(made.a, commonMistakes.map((m) => m.value), format, unit, positive);
+    const { options, correctIndex } = makeMcqOptions(made.a, commonMistakes.flatMap((m) => (m.value === undefined ? [] : [m.value])), format, unit, positive);
     question.options = options;
     question.correctOptionIndex = correctIndex;
   } else if (type === "essay" || type === "handwriting") {

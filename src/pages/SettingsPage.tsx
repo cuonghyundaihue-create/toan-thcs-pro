@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.5 (24/12/2026):</strong> <strong>Chỉ ra lỗi sai cho mọi câu trắc nghiệm và điền đáp số</strong> trong kho biên soạn sẵn: chọn sai phương án nào, app nói rõ nhầm ở đâu. Giải lại toàn bộ 120 câu trong kho để kiểm tra đáp án, và viết lại 3 câu có chữ dễ hiểu nhầm.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.4 (24/12/2026):</strong> <strong>Kiểm tra đầu vào</strong>: 10 câu về kiến thức lớp dưới để tìm chương còn hổng; Bài học hôm nay tự thêm câu bù cho tới khi em làm vững. <strong>Chấm tự luận và viết tay chặt hơn</strong>: nộp bài xong em đối chiếu từng ý với lời giải, đáp số ghi sai thì không được điểm ý đáp số. <strong>Đề kiểm tra mới mỗi lần làm</strong>: rải đều các chương, đủ 4 mức độ và tránh câu đã gặp.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">

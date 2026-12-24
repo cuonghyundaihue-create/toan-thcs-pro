@@ -1,5 +1,6 @@
-import { Difficulty, Grade, Question, QuestionType, RubricCriterion } from "../types";
+import { CommonMistake, Difficulty, Grade, Question, QuestionType, RubricCriterion } from "../types";
 import { getChapterById } from "./curriculum";
+import { NUMBER_MISTAKES, OPTION_MISTAKES } from "./questionMistakes";
 
 interface RawQ {
   id: string;
@@ -38,7 +39,7 @@ const RAW_QUESTIONS: RawQ[] = [
     id: "q-g6c1-2", cid: "g6-c1", d: 1, t: "short_answer",
     prompt: "Trong các số $11; 15; 21; 27$, số nào là số nguyên tố?",
     ans: ["11"], num: 11, ansDisplay: "$11$",
-    steps: ["$15$ chia hết cho $3, 5$; $21$ chia hết cho $3, 7$; $27$ chia hết cho $3$.", "Chỉ có $11$ chỉ có hai ước là $1$ và $11$ nên $11$ là số nguyên tố."]
+    steps: ["$15$ chia hết cho $3, 5$; $21$ chia hết cho $3, 7$; $27$ chia hết cho $3$.", "Riêng $11$ chỉ có hai ước là $1$ và $11$ nên $11$ là số nguyên tố."]
   },
   {
     id: "q-g6c1-3", cid: "g6-c1", d: 2, t: "mcq",
@@ -54,7 +55,7 @@ const RAW_QUESTIONS: RawQ[] = [
   },
   {
     id: "q-g6c1-5", cid: "g6-c1", d: 3, t: "essay",
-    prompt: "Một lớp có $24$ nam và $18$ nữ. Cô giáo muốn chia đều học sinh thành các tổ sao cho số nam và số nữ ở mỗi tổ đều bằng nhau. Hỏi có thể chia được nhiều nhất bao nhiêu tổ?",
+    prompt: "Một lớp có $24$ nam và $18$ nữ. Cô giáo muốn chia đều học sinh thành các tổ sao cho các tổ có số nam như nhau và số nữ như nhau. Hỏi có thể chia được nhiều nhất bao nhiêu tổ?",
     num: 6, ansDisplay: "$6$ tổ",
     steps: [
       "Gọi số tổ nhiều nhất có thể chia là $a$ ($a \\in \\mathbb{N}^*$).",
@@ -419,7 +420,7 @@ const RAW_QUESTIONS: RawQ[] = [
   },
   {
     id: "q-g7c4-3", cid: "g7-c4", d: 2, t: "mcq", diagramId: "parallel-lines",
-    prompt: "Cho $a // b$, đường thẳng $c$ cắt $a, b$. Một góc so le trong bằng $72^\\circ$. Góc so le trong còn lại bằng:",
+    prompt: "Cho $a // b$, đường thẳng $c$ cắt $a, b$. Trong một cặp góc so le trong, một góc bằng $72^\\circ$. Góc kia của cặp đó bằng:",
     options: ["$18^\\circ$", "$72^\\circ$", "$108^\\circ$", "$144^\\circ$"], correct: 1, num: 72, ansDisplay: "$72^\\circ$",
     steps: ["Hai đường thẳng song song tạo ra hai góc so le trong bằng nhau."]
   },
@@ -729,7 +730,7 @@ const RAW_QUESTIONS: RawQ[] = [
       "Suy ra $\\triangle HBA \\sim \\triangle ABC$ (g.g).",
       "Do đó $\\frac{BH}{AB} = \\frac{AB}{BC} \\Rightarrow AB^2 = BH \\cdot BC$."
     ],
-    rubric: makeRubric("Chứng minh ΔHBA ~ ΔABC (g.g)", ["g.g", "90"], "Lập đúng tỉ số BH/AB = AB/BC ⇒ AB² = BH·BC", ["bh/ab", "ab²"], "bh")
+    rubric: makeRubric("Chứng minh ΔHBA ~ ΔABC (g.g)", ["g.g", "90"], "Lập đúng tỉ số BH/AB = AB/BC ⇒ AB² = BH·BC", ["bh/ab", "ab²"], "AB² = BH·BC")
   },
 
   // ==================== LỚP 9 - CHƯƠNG 1: HỆ PHƯƠNG TRÌNH ====================
@@ -970,6 +971,13 @@ const RAW_QUESTIONS: RawQ[] = [
   }
 ];
 
+function commonMistakesOf(raw: RawQ): CommonMistake[] | undefined {
+  if (raw.options && OPTION_MISTAKES[raw.id]) {
+    return OPTION_MISTAKES[raw.id].flatMap((why, i) => (why ? [{ option: raw.options![i], why }] : []));
+  }
+  return NUMBER_MISTAKES[raw.id]?.map(([value, why]) => ({ value, option: String(value), why }));
+}
+
 export const CURATED_QUESTIONS: Question[] = RAW_QUESTIONS.map((raw) => {
   const ch = getChapterById(raw.cid);
   return {
@@ -990,7 +998,8 @@ export const CURATED_QUESTIONS: Question[] = RAW_QUESTIONS.map((raw) => {
     rubric: raw.rubric,
     diagramId: raw.diagramId,
     maxPoints: raw.t === "essay" || raw.t === "handwriting" ? 2 : 1,
-    isGenerated: false
+    isGenerated: false,
+    commonMistakes: commonMistakesOf(raw)
   };
 });
 
