@@ -32,14 +32,6 @@ const QUICK_FROM_WRITTEN: Record<string, string | true> = {
   "q-g9c5-5": true
 };
 
-/** Mức độ mà bộ sinh bài thật sự phân biệt; các chương còn lại chỉ có một dạng, coi là Thông hiểu. */
-const GENERATOR_LEVELS: Record<string, Difficulty[]> = {
-  "g6-c1": [1, 2, 3, 4],
-  "g6-c2": [2, 3],
-  "g6-c3": [2, 3],
-  "g9-c3": [2, 3]
-};
-
 export function toQuickQuestion(q: Question): Question | null {
   if (q.type === "mcq" || q.type === "short_answer") return q;
   const rewrite = QUICK_FROM_WRITTEN[q.id];
@@ -53,11 +45,6 @@ export function toQuickQuestion(q: Question): Question | null {
   };
 }
 
-export function nearestGeneratorLevel(chapterId: string, wanted: Difficulty): Difficulty {
-  const levels = GENERATOR_LEVELS[chapterId] || [2];
-  return levels.reduce((best, l) => (Math.abs(l - wanted) < Math.abs(best - wanted) ? l : best), levels[0]);
-}
-
 export const mathContent: ContentSource = {
   chapters: getChaptersByGrade,
   quickQuestions: (chapterId) =>
@@ -68,7 +55,7 @@ export const mathContent: ContentSource = {
     generateQuestion(
       grade,
       chapterId,
-      nearestGeneratorLevel(chapterId, difficulty),
+      difficulty,
       Math.random() < 0.5 ? "mcq" : "short_answer"
     ),
   questionForMistake: (item: MistakeItem) => {
