@@ -1,10 +1,11 @@
 import React, { useMemo, useRef, useState } from "react";
 import { CalendarCheck, CheckCircle2, ChevronRight, Play, RotateCcw, Send, Target, XCircle } from "lucide-react";
-import { DIFFICULTY_LABELS, HintTier, QuestionAttempt, SubmissionRecord, UserProfile } from "../types";
+import { DIFFICULTY_LABELS, HintTier, PlacementLevel, PlacementResult, QuestionAttempt, SubmissionRecord, UserProfile } from "../types";
 import { getChapterById, getChaptersByGrade } from "../data/curriculum";
 import { mathContent } from "../data/mathContent";
 import { buildDailyPlan, DailyItem, DailyReason, DAILY_SIZE, elapsedSeconds, shuffleOptions } from "../engine/daily";
 import { gradeQuestion } from "../engine/grader";
+import { nextPlacementLevel, PLACEMENT_START, placementChapters, placementResults } from "../engine/placement";
 import { buildProgressiveHints, computePracticeXp } from "../engine/hints";
 import { todayStr } from "../services/storage";
 import { MathText } from "../components/MathText";
@@ -18,14 +19,24 @@ interface DailyPageProps {
   onRecordSubmission: (sub: SubmissionRecord) => void;
   onSetFocusChapter: (chapterId: string | undefined) => void;
   onFinish: () => void;
+  onFinishPlacement: (results: PlacementResult[]) => void;
   onOpenMistakes: () => void;
 }
 
 const REASON: Record<DailyReason, { label: string; cls: string }> = {
   mistake: { label: "Ôn câu từng sai", cls: "bg-rose-100 text-rose-800" },
+  gap: { label: "Bù kiến thức nền", cls: "bg-orange-100 text-orange-800" },
+  placement: { label: "Kiểm tra đầu vào", cls: "bg-violet-100 text-violet-800" },
   review: { label: "Ôn chương đã học", cls: "bg-sky-100 text-sky-800" },
   focus: { label: "Chương đang học", cls: "bg-indigo-100 text-indigo-800" },
   retry: { label: "Làm lại câu vừa sai", cls: "bg-amber-100 text-amber-800" }
+};
+
+const PLACEMENT_LABEL: Record<PlacementLevel, { label: string; cls: string }> = {
+  solid: { label: "Vững", cls: "bg-emerald-100 text-emerald-800" },
+  good: { label: "Khá", cls: "bg-sky-100 text-sky-800" },
+  review: { label: "Cần ôn lại", cls: "bg-amber-100 text-amber-800" },
+  gap: { label: "Cần học bù", cls: "bg-rose-100 text-rose-800" }
 };
 
 const MAX_RETRIES = 3;
@@ -43,6 +54,7 @@ export const DailyPage: React.FC<DailyPageProps> = ({
   onRecordSubmission,
   onSetFocusChapter,
   onFinish,
+  onFinishPlacement,
   onOpenMistakes
 }) => {
   const [queue, setQueue] = useState<DailyItem[]>([]);
@@ -84,6 +96,21 @@ export const DailyPage: React.FC<DailyPageProps> = ({
     resetInputs();
   };
 
+  const baseChapters = placementChapters(user.grade, mathContent);
+  const isPlacement = queue[0]?.reason === "placement";
+  const placementQuestion = (chapterId: string, level: 1 | 2 | 3 | 4): DailyItem => ({
+    question: mathContent.generate(baseChapters[0].grade, chapterId, level, "short_answer"),
+    reason: "placement"
+  });
+
+  const startPlacement = () => {
+    setQueue(baseChapters.map((c) => placementQuestion(c.id, PLACEMENT_START)));
+    setIndex(0);
+    setAnswered([]);
+    setFinished(false);
+    resetInputs();
+  };
+
   const canSubmit = q?.type === "mcq" ? selectedOpt !== undefined : answerText.trim().length > 0;
 
   const submit = () => {
@@ -106,8 +133,13 @@ export const DailyPage: React.FC<DailyPageProps> = ({
     setResult(done);
     setAnswered((prev) => [...prev, done]);
 
+    if (item.reason === "placement") {
+      const level = nextPlacementLevel(attempt);
+      if (level) setQueue((prev) => [...prev, placementQuestion(q.chapterId, level)]);
+    }
+
     const retries = queue.filter((it) => it.reason === "retry").length;
-    if (!attempt.isCorrect && !isRetry && retries < MAX_RETRIES) {
+    if (!attempt.isCorrect && !isRetry && item.reason !== "placement" && retries < MAX_RETRIES) {
       setQueue((prev) => [...prev, { question: shuffleOptions(q), reason: "retry" }]);
     }
 
@@ -115,7 +147,7 @@ export const DailyPage: React.FC<DailyPageProps> = ({
       id: `daily-${Date.now()}`,
       userId: user.id,
       mode: "practice",
-      title: `Bài học hôm nay: ${q.chapterTitle}`,
+      title: `${item.reason === "placement" ? "Kiểm tra đầu vào" : "Bài học hôm nay"}: ${q.chapterTitle}`,
       grade: q.grade,
       chapterId: q.chapterId,
       startedAt: new Date(startedAt.current).toISOString(),
@@ -137,9 +169,45 @@ export const DailyPage: React.FC<DailyPageProps> = ({
       resetInputs();
     } else {
       setFinished(true);
-      onFinish();
+      if (isPlacement) onFinishPlacement(placementResults(answered.map((a) => a.attempt)));
+      else onFinish();
     }
   };
+
+  // ---------- Kết quả kiểm tra đầu vào ----------
+  if (finished && isPlacement) {
+    const results = placementResults(answered.map((a) => a.attempt));
+    const weak = results.filter((r) => r.level === "gap" || r.level === "review").length;
+    return (
+      <div className="max-w-3xl rounded-3xl bg-white border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 className="text-2xl font-extrabold text-slate-900">Kết quả kiểm tra đầu vào</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            {weak > 0
+              ? `Có ${weak} chương nền cần bù. Mỗi bài học hôm nay sẽ có thêm câu của các chương này cho tới khi em làm vững.`
+              : "Kiến thức nền của em ổn. Bài học hôm nay sẽ tập trung vào chương đang học."}
+          </p>
+        </div>
+        <ul className="divide-y divide-slate-100">
+          {results.map((r) => (
+            <li key={r.chapterId} className="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-800">
+              <span>{getChapterById(r.chapterId)?.title}</span>
+              <span className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${PLACEMENT_LABEL[r.level].cls}`}>
+                {PLACEMENT_LABEL[r.level].label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={start}
+          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold"
+        >
+          <Play className="w-4 h-4 fill-white" /> Bắt đầu bài học hôm nay
+        </button>
+      </div>
+    );
+  }
 
   // ---------- Tổng kết ----------
   if (finished) {
@@ -267,12 +335,30 @@ export const DailyPage: React.FC<DailyPageProps> = ({
             <Play className="w-4 h-4 fill-white" /> {doneToday ? "Học thêm một lượt" : "Bắt đầu học"}
           </button>
         </div>
+
+        <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-md">
+            <h3 className="font-extrabold text-slate-900">Kiểm tra đầu vào</h3>
+            <p className="text-sm text-slate-600 mt-1">
+              {baseChapters.length * 2} câu về kiến thức Lớp {baseChapters[0].grade} để tìm chỗ hổng cần bù.
+              {user.placementResults &&
+                ` Lần trước: ${user.placementResults.filter((r) => r.level === "solid" || r.level === "good").length}/${user.placementResults.length} chương đạt.`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={startPlacement}
+            className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold"
+          >
+            {user.placementResults ? "Kiểm tra lại" : "Làm kiểm tra"}
+          </button>
+        </div>
       </div>
     );
   }
 
   // ---------- Đang học ----------
-  const progress = Math.round(((index + (result ? 1 : 0)) / queue.length) * 100);
+  const progress = Math.round(((index + (result ? 1 : 0)) / (isPlacement ? baseChapters.length * 2 : queue.length)) * 100);
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-4">
@@ -280,7 +366,7 @@ export const DailyPage: React.FC<DailyPageProps> = ({
           <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${progress}%` }} />
         </div>
         <span className="text-sm font-extrabold text-slate-700">
-          Câu {index + 1}/{queue.length}
+          Câu {index + 1}/{isPlacement ? baseChapters.length * 2 : queue.length}
         </span>
       </div>
 
@@ -356,7 +442,7 @@ export const DailyPage: React.FC<DailyPageProps> = ({
           </div>
         )}
 
-        {!result && (
+        {!result && !isPlacement && (
           <ProgressiveHintPanel
             hints={hints}
             revealedTier={hintTier}
@@ -380,7 +466,9 @@ export const DailyPage: React.FC<DailyPageProps> = ({
                 {result.attempt.isCorrect ? <CheckCircle2 className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
                 {result.attempt.isCorrect
                   ? "Đúng rồi!"
-                  : queue[queue.length - 1].question.id === q.id && item.reason !== "retry"
+                  : isPlacement
+                    ? "Chưa đúng. Không sao, bài này để biết em cần ôn chỗ nào."
+                    : queue[queue.length - 1].question.id === q.id && item.reason !== "retry"
                     ? "Chưa đúng. Đọc kỹ lời giải, cuối bài em sẽ làm lại câu này."
                     : "Chưa đúng. Đọc kỹ lời giải nhé, câu này sẽ được ôn lại."}
               </div>

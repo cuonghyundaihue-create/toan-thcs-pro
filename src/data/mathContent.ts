@@ -51,12 +51,12 @@ export const mathContent: ContentSource = {
     CURATED_QUESTIONS.filter((q) => q.chapterId === chapterId)
       .map(toQuickQuestion)
       .filter((q): q is Question => q !== null),
-  generate: (grade, chapterId, difficulty) =>
+  generate: (grade, chapterId, difficulty, type) =>
     generateQuestion(
       grade,
       chapterId,
       difficulty,
-      Math.random() < 0.5 ? "mcq" : "short_answer"
+      type ?? (Math.random() < 0.5 ? "mcq" : "short_answer")
     ),
   questionForMistake: (item: MistakeItem) => {
     const curated = getQuestionById(item.questionId);

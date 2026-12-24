@@ -154,6 +154,13 @@ export interface SubmissionRecord {
   attempts: QuestionAttempt[];
 }
 
+export type PlacementLevel = "solid" | "good" | "review" | "gap";
+
+export interface PlacementResult {
+  chapterId: string;
+  level: PlacementLevel;
+}
+
 export interface UserProfile {
   id: string;
   username: string;
@@ -175,6 +182,9 @@ export interface UserProfile {
   // Các trường dưới đây có từ v1.0.2; hồ sơ cũ không có nên luôn là tùy chọn.
   focusChapterId?: string; // Chương đang học ở lớp, dùng cho "Bài học hôm nay"
   lastDailyDate?: string; // YYYY-MM-DD, ngày gần nhất làm xong "Bài học hôm nay"
+  gapChapterIds?: string[]; // Chương nền cần bù, từ bài kiểm tra đầu vào (có từ v1.0.4)
+  placementDate?: string; // YYYY-MM-DD, lần kiểm tra đầu vào gần nhất
+  placementResults?: PlacementResult[];
   xpWeekKey?: string; // Tuần (ngày thứ Hai) mà weeklyXp đang đếm
   xpMonthKey?: string; // Tháng (YYYY-MM) mà monthlyXp đang đếm
 }

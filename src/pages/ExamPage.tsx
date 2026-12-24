@@ -16,20 +16,22 @@ import {
   Grade,
   QUESTION_TYPE_LABELS,
   Question,
+  QuestionAttempt,
   SubmissionRecord,
   UserProfile
 } from "../types";
 import { getChaptersByGrade } from "../data/curriculum";
-import { getQuestionsByFilter } from "../data/questionBank";
-import { generateQuestion } from "../engine/generator";
+import { buildExam } from "../engine/exam";
 import { gradeQuestion } from "../engine/grader";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
+import { RubricSelfCheck } from "../components/RubricSelfCheck";
 
 interface ExamPageProps {
   user: UserProfile;
+  submissions: SubmissionRecord[];
   initialGrade?: Grade;
   initialChapterId?: string;
   onRecordSubmission: (sub: SubmissionRecord) => void;
@@ -79,6 +81,7 @@ interface DraftAnswer {
 
 export const ExamPage: React.FC<ExamPageProps> = ({
   user,
+  submissions,
   initialGrade,
   initialChapterId,
   onRecordSubmission
@@ -114,38 +117,13 @@ export const ExamPage: React.FC<ExamPageProps> = ({
 
   const startExam = (preset: (typeof EXAM_PRESETS)[number]) => {
     const isChapter = preset.kind === "chapter_15";
-    const pool = getQuestionsByFilter({
+    const selected = buildExam({
+      userId: user.id,
+      submissions,
       grade,
-      chapterId: isChapter ? chapterId : undefined
+      chapterId: isChapter ? chapterId : undefined,
+      count: preset.count
     });
-
-    const selected: Question[] = [];
-    const usedIds = new Set<string>();
-
-    // Ensure mix of types including essay & handwriting
-    const takeFromPool = (pred: (q: Question) => boolean, limit: number) => {
-      for (const q of pool) {
-        if (selected.length >= preset.count) break;
-        if (!usedIds.has(q.id) && pred(q)) {
-          selected.push(q);
-          usedIds.add(q.id);
-          limit--;
-          if (limit <= 0) break;
-        }
-      }
-    };
-
-    takeFromPool((q) => q.type === "mcq", Math.ceil(preset.count * 0.45));
-    takeFromPool((q) => q.type === "short_answer", Math.ceil(preset.count * 0.25));
-    takeFromPool((q) => q.type === "essay", Math.max(1, Math.floor(preset.count * 0.2)));
-    takeFromPool((q) => q.type === "handwriting", 1);
-
-    // Fill remainder with procedural generator if needed
-    while (selected.length < preset.count) {
-      const diff = ((selected.length % 4) + 1) as 1 | 2 | 3 | 4;
-      const t = selected.length === preset.count - 1 ? "handwriting" : selected.length % 3 === 0 ? "essay" : "mcq";
-      selected.push(generateQuestion(grade, isChapter ? chapterId : undefined, diff, t));
-    }
 
     const chTitle = chapters.find((c) => c.id === chapterId)?.title || "";
     setActiveExam({
@@ -161,21 +139,13 @@ export const ExamPage: React.FC<ExamPageProps> = ({
     setSubmittedRecord(null);
   };
 
-  const handleFinishExam = () => {
-    if (!activeExam || submittedRecord) return;
-    const attempts = activeExam.questions.map((q) => {
-      const draft = answers[q.id] || {};
-      return gradeQuestion(q, draft);
-    });
+  const saveRecord = (attempts: QuestionAttempt[], previous?: SubmissionRecord) => {
+    if (!activeExam) return;
     const totalPoints = Number(attempts.reduce((s, a) => s + a.score, 0).toFixed(2));
     const maxPoints = Number(attempts.reduce((s, a) => s + a.maxScore, 0).toFixed(2));
-    const correctCount = attempts.filter((a) => a.isCorrect).length;
     const score10 = maxPoints > 0 ? Number(((totalPoints / maxPoints) * 10).toFixed(1)) : 0;
-    const durationSeconds = Math.max(10, activeExam.totalSeconds - secondsLeft);
-    const xpEarned = Math.round(score10 * 15) + 25;
-
     const record: SubmissionRecord = {
-      id: `exam-${Date.now()}`,
+      id: previous?.id ?? `exam-${Date.now()}`,
       userId: user.id,
       mode: "exam",
       examKind: activeExam.kind,
@@ -183,18 +153,28 @@ export const ExamPage: React.FC<ExamPageProps> = ({
       grade,
       chapterId: activeExam.kind === "chapter_15" ? chapterId : undefined,
       startedAt: activeExam.startedAt,
-      submittedAt: new Date().toISOString(),
-      durationSeconds,
+      submittedAt: previous?.submittedAt ?? new Date().toISOString(),
+      durationSeconds: previous?.durationSeconds ?? Math.max(10, activeExam.totalSeconds - secondsLeft),
       score10,
       totalPoints,
       maxPoints,
-      correctCount,
+      correctCount: attempts.filter((a) => a.isCorrect).length,
       totalQuestions: attempts.length,
-      xpEarned,
+      xpEarned: Math.round(score10 * 15) + 25,
       attempts
     };
     setSubmittedRecord(record);
     onRecordSubmission(record);
+  };
+
+  const handleFinishExam = () => {
+    if (!activeExam || submittedRecord) return;
+    saveRecord(activeExam.questions.map((q) => gradeQuestion(q, answers[q.id] || {})));
+  };
+
+  const handleSelfCheck = (index: number, attempt: QuestionAttempt) => {
+    if (!submittedRecord) return;
+    saveRecord(submittedRecord.attempts.map((a, i) => (i === index ? attempt : a)), submittedRecord);
   };
 
   const formatTime = (sec: number) => {
@@ -231,6 +211,13 @@ export const ExamPage: React.FC<ExamPageProps> = ({
             </button>
           </div>
         </div>
+
+        {submittedRecord.attempts.some((a) => a.userAnswerText?.trim() || a.handwritingImages?.length) &&
+          activeExam.questions.some((q) => q.type === "essay" || q.type === "handwriting") && (
+            <p className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 text-sm font-semibold text-amber-900">
+              Phần tự luận và viết tay cần em tự đối chiếu: đọc lời giải bên dưới rồi tích những ý đã làm đúng. Điểm được tính lại ngay.
+            </p>
+          )}
 
         <div className="space-y-4">
           {submittedRecord.attempts.map((att, idx) => (
@@ -279,6 +266,11 @@ export const ExamPage: React.FC<ExamPageProps> = ({
                   Đáp số: <MathText text={att.finalAnswerDisplay} />
                 </div>
               </div>
+              <RubricSelfCheck
+                question={activeExam.questions[idx]}
+                attempt={att}
+                onChange={(next) => handleSelfCheck(idx, next)}
+              />
             </div>
           ))}
         </div>
@@ -430,7 +422,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({
                   type="text"
                   value={draft.userAnswerText || ""}
                   onChange={(e) => updateDraft({ userAnswerText: e.target.value })}
-                  placeholder="Nhập thêm đáp số cuối cùng (tùy chọn)..."
+                  placeholder="Đáp số cuối cùng (nếu đề hỏi một số)..."
                   className="w-full max-w-md px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                 />
               </div>

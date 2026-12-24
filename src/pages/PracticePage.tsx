@@ -24,12 +24,13 @@ import { getQuestionsByFilter } from "../data/questionBank";
 import { generateQuestion } from "../engine/generator";
 import { gradeQuestion } from "../engine/grader";
 import { elapsedSeconds } from "../engine/daily";
-import { buildProgressiveHints, computePracticeXp } from "../engine/hints";
+import { buildProgressiveHints, computePracticeXp, regradeSingle } from "../engine/hints";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
 import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
+import { RubricSelfCheck } from "../components/RubricSelfCheck";
 
 interface PracticePageProps {
   user: UserProfile;
@@ -68,7 +69,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   const [selectedOpt, setSelectedOpt] = useState<number | undefined>(undefined);
   const [answerText, setAnswerText] = useState("");
   const [handwritingImgs, setHandwritingImgs] = useState<string[]>([]);
-  const [checkedRubric, setCheckedRubric] = useState<string[]>([]);
+  const [savedSub, setSavedSub] = useState<SubmissionRecord | null>(null);
   const [hintTier, setHintTier] = useState<HintTier>(0);
   const [result, setResult] = useState<QuestionAttempt | null>(null);
   const [resultXp, setResultXp] = useState<{ xpEarned: number; label: string } | null>(null);
@@ -85,7 +86,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     setSelectedOpt(undefined);
     setAnswerText("");
     setHandwritingImgs([]);
-    setCheckedRubric([]);
+    setSavedSub(null);
     setHintTier(0);
     setResult(null);
     setResultXp(null);
@@ -115,7 +116,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     currentQ?.type === "mcq"
       ? selectedOpt !== undefined
       : currentQ?.type === "handwriting"
-        ? handwritingImgs.length > 0 || checkedRubric.length > 0
+        ? handwritingImgs.length > 0 || answerText.trim().length > 0
         : answerText.trim().length > 0;
 
   const handleSubmit = () => {
@@ -123,8 +124,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
     const rawAttempt = gradeQuestion(currentQ, {
       selectedOptionIndex: selectedOpt,
       userAnswerText: answerText,
-      handwritingImages: handwritingImgs,
-      checkedRubricIds: checkedRubric
+      handwritingImages: handwritingImgs
     });
     const attempt: QuestionAttempt = { ...rawAttempt, hintTierUsed: hintTier };
     const xpInfo = computePracticeXp({
@@ -155,7 +155,17 @@ export const PracticePage: React.FC<PracticePageProps> = ({
       xpEarned,
       attempts: [attempt]
     };
+    setSavedSub(sub);
     onRecordSubmission(sub);
+  };
+
+  const handleSelfCheck = (attempt: QuestionAttempt) => {
+    if (!savedSub) return;
+    const next = regradeSingle(savedSub, attempt);
+    setResult(attempt);
+    setResultXp({ xpEarned: next.sub.xpEarned, label: next.xpLabel });
+    setSavedSub(next.sub);
+    onRecordSubmission(next.sub);
   };
 
   const handleNext = () => {
@@ -380,7 +390,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
             <div className="space-y-3">
               <EssayEditor value={answerText} onChange={setAnswerText} disabled={Boolean(result)} />
               <p className="text-xs text-slate-500">
-                Hệ thống tự động chấm theo các bước biến đổi chính & đáp số cuối trong thang điểm rubric ({currentQ.maxPoints} điểm).
+                Viết mỗi bước một dòng, dòng cuối ghi đáp số. Nộp xong em sẽ đối chiếu với lời giải để chấm từng ý ({currentQ.maxPoints} điểm).
               </p>
             </div>
           )}
@@ -388,10 +398,10 @@ export const PracticePage: React.FC<PracticePageProps> = ({
           {currentQ.type === "handwriting" && (
             <div className="space-y-4">
               <HandwritingCanvas value={handwritingImgs} onChange={setHandwritingImgs} disabled={Boolean(result)} />
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="max-w-md">
                 <div>
                   <label className="block text-xs font-bold text-slate-600 mb-1">
-                    Đáp số cuối cùng (tùy chọn để chấm nhanh):
+                    Đáp số cuối cùng (nếu đề hỏi một số):
                   </label>
                   <input
                     type="text"
@@ -402,32 +412,6 @@ export const PracticePage: React.FC<PracticePageProps> = ({
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
-                {currentQ.rubric && (
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                    <div className="text-xs font-bold text-slate-700 mb-1.5">
-                      Tiêu chí tự đối chiếu / chấm rubric ({currentQ.maxPoints} điểm):
-                    </div>
-                    <div className="space-y-1.5">
-                      {currentQ.rubric.map((r) => (
-                        <label key={r.id} className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            disabled={Boolean(result)}
-                            checked={checkedRubric.includes(r.id)}
-                            onChange={(e) => {
-                              if (e.target.checked) setCheckedRubric((prev) => [...prev, r.id]);
-                              else setCheckedRubric((prev) => prev.filter((id) => id !== r.id));
-                            }}
-                            className="mt-0.5 rounded text-indigo-600"
-                          />
-                          <span>
-                            {r.label} <strong className="text-indigo-700">(+{r.points}đ)</strong>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           )}
@@ -499,6 +483,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
                   Đáp số chuẩn: <MathText text={currentQ.finalAnswerDisplay} />
                 </div>
               </div>
+              <RubricSelfCheck question={currentQ} attempt={result} onChange={handleSelfCheck} />
             </div>
           )}
         </div>

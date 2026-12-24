@@ -17,6 +17,7 @@ import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus, User
 import { bumpStreak, loadDatabase, loginUser, registerUser, rolloverXp, saveDatabase, todayStr } from "./services/storage";
 import { computeLevel, evaluateStudent } from "./engine/analytics";
 import { buildMistakeNotebook } from "./engine/mistakes";
+import { gapChapters } from "./engine/placement";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DailyPage } from "./pages/DailyPage";
@@ -36,7 +37,7 @@ export const App: React.FC = () => {
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.3");
+  const [appVersion, setAppVersion] = useState("1.0.4");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -159,7 +160,10 @@ export const App: React.FC = () => {
 
   const handleRecordSubmission = async (sub: SubmissionRecord) => {
     const hasHandwriting = sub.attempts.some((a) => a.handwritingImages && a.handwritingImages.length > 0);
-    const nextSubs = [sub, ...db.submissions];
+    // Bài tự luận được tự đối chiếu sau khi nộp: cùng mã thì thay bản cũ và chỉ cộng phần chênh lệch
+    const prev = db.submissions.find((s) => s.id === sub.id);
+    const nextSubs = prev ? db.submissions.map((s) => (s.id === sub.id ? sub : s)) : [sub, ...db.submissions];
+    const gainedXp = sub.xpEarned - (prev?.xpEarned ?? 0);
     const userExamCount = nextSubs.filter((s) => s.userId === currentUser.id && s.mode === "exam").length;
 
     const updatedUsers = db.users.map((u) => {
@@ -174,10 +178,10 @@ export const App: React.FC = () => {
       const cur = bumpStreak(rolloverXp(u, db.submissions));
       return {
         ...cur,
-        xp: cur.xp + sub.xpEarned,
-        weeklyXp: cur.weeklyXp + sub.xpEarned,
-        monthlyXp: cur.monthlyXp + sub.xpEarned,
-        totalStudySeconds: cur.totalStudySeconds + sub.durationSeconds,
+        xp: cur.xp + gainedXp,
+        weeklyXp: cur.weeklyXp + gainedXp,
+        monthlyXp: cur.monthlyXp + gainedXp,
+        totalStudySeconds: cur.totalStudySeconds + sub.durationSeconds - (prev?.durationSeconds ?? 0),
         badges: Array.from(nextBadges)
       };
     });
@@ -331,6 +335,13 @@ export const App: React.FC = () => {
               onRecordSubmission={handleRecordSubmission}
               onSetFocusChapter={(focusChapterId) => handleUpdateProfile({ focusChapterId })}
               onFinish={() => handleUpdateProfile({ lastDailyDate: todayStr() })}
+              onFinishPlacement={(placementResults) =>
+                handleUpdateProfile({
+                  placementResults,
+                  gapChapterIds: gapChapters(placementResults),
+                  placementDate: todayStr()
+                })
+              }
               onOpenMistakes={() => navigate("mistakes")}
             />
           )}
@@ -366,6 +377,7 @@ export const App: React.FC = () => {
             <ExamPage
               key={`exam-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "any"}`}
               user={currentUser}
+              submissions={db.submissions}
               initialGrade={navPayload.grade}
               initialChapterId={navPayload.chapterId}
               onRecordSubmission={handleRecordSubmission}

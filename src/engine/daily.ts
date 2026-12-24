@@ -2,7 +2,7 @@
  * Bộ máy "Bài học hôm nay". Không chứa kiến thức riêng của môn Toán: mọi nội dung
  * (chương, câu hỏi, bộ sinh bài) đi qua `ContentSource`, để sau này môn khác dùng lại được.
  */
-import { Difficulty, Grade, MistakeItem, Question, QuestionAttempt, SubmissionRecord, UserProfile } from "../types";
+import { Difficulty, Grade, MistakeItem, Question, QuestionAttempt, QuestionType, SubmissionRecord, UserProfile } from "../types";
 import { buildMistakeNotebook } from "./mistakes";
 
 export interface SessionChapter {
@@ -18,12 +18,12 @@ export interface ContentSource {
   /** Câu biên soạn sẵn trả lời nhanh được (trắc nghiệm hoặc điền đáp số). */
   quickQuestions(chapterId: string): Question[];
   /** Sinh một câu mới có độ khó thật sự gần với `difficulty` nhất. */
-  generate(grade: Grade, chapterId: string, difficulty: Difficulty): Question;
+  generate(grade: Grade, chapterId: string, difficulty: Difficulty, type?: QuestionType): Question;
   /** Câu dùng để ôn lại một câu sai; null nếu câu đó cần trình bày dài. */
   questionForMistake(item: MistakeItem): Question | null;
 }
 
-export type DailyReason = "mistake" | "review" | "focus" | "retry";
+export type DailyReason = "mistake" | "gap" | "review" | "focus" | "retry" | "placement";
 
 export interface DailyItem {
   question: Question;
@@ -33,6 +33,7 @@ export interface DailyItem {
 export const DAILY_SIZE = 8;
 const MAX_MISTAKES = 3;
 const MAX_REVIEW = 3;
+const MAX_GAPS = 2;
 const DAY_MS = 86400000;
 
 type Rng = () => number;
@@ -73,6 +74,18 @@ export function pickFocusChapter(
     return list.length < 4 || list.filter(solvedAlone).length / list.length < 0.75;
   });
   return notSolid || chapters[chapters.length - 1];
+}
+
+/** Chương nền còn hổng theo bài kiểm tra đầu vào; coi là đã bù xong khi tự làm đúng ít nhất 5 trong 6 câu gần nhất. */
+export function openGaps(user: UserProfile, attempts: QuestionAttempt[], content: ContentSource): SessionChapter[] {
+  const all = ([6, 7, 8, 9] as Grade[]).flatMap((g) => content.chapters(g));
+  return (user.gapChapterIds || [])
+    .map((id) => all.find((c) => c.id === id))
+    .filter((c): c is SessionChapter => {
+      if (!c) return false;
+      const recent = attempts.filter((a) => a.chapterId === c.id).slice(-6);
+      return recent.length < 6 || recent.filter(solvedAlone).length < 5;
+    });
 }
 
 /** Đổi chỗ các phương án để học sinh nhớ cách giải chứ không nhớ vị trí đáp án. */
@@ -171,7 +184,10 @@ export function buildDailyPlan(params: {
         (lastByChapter.has(c.id) || user.completedChapterIds.includes(c.id) || (choseFocus && c.order < focus.order))
     )
     .sort((a, b) => (lastByChapter.get(a.id) ?? 0) - (lastByChapter.get(b.id) ?? 0));
-  for (const ch of learned.slice(0, MAX_REVIEW)) addFromChapter(ch, levelOf(ch), "review");
+  const gaps = openGaps(user, attempts, content).filter((c) => c.id !== focus.id).slice(0, MAX_GAPS);
+  for (const ch of gaps) addFromChapter(ch, levelOf(ch), "gap");
+  const review = learned.filter((c) => !gaps.some((g) => g.id === c.id)).slice(0, MAX_REVIEW - gaps.length);
+  for (const ch of review) addFromChapter(ch, levelOf(ch), "review");
 
   // 3. Phần còn lại cho chương trọng tâm: khởi động dễ, kết bằng một câu thử sức
   const t = levelOf(focus);

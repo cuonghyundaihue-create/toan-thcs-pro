@@ -25,7 +25,8 @@ import {
   UserProfile
 } from "../types";
 import { getChapterById } from "../data/curriculum";
-import { buildProgressiveHints, computePracticeXp, MISTAKE_MASTERY_BONUS_XP } from "../engine/hints";
+import { buildProgressiveHints, computePracticeXp, MISTAKE_MASTERY_BONUS_XP, regradeSingle } from "../engine/hints";
+import { RubricSelfCheck } from "../components/RubricSelfCheck";
 import { gradeQuestion } from "../engine/grader";
 import { elapsedSeconds } from "../engine/daily";
 import { resolveReviewQuestion } from "../engine/mistakes";
@@ -60,7 +61,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
   const [selectedOpt, setSelectedOpt] = useState<number | undefined>(undefined);
   const [answerText, setAnswerText] = useState("");
   const [handwritingImgs, setHandwritingImgs] = useState<string[]>([]);
-  const [checkedRubric, setCheckedRubric] = useState<string[]>([]);
+  const [savedSub, setSavedSub] = useState<SubmissionRecord | null>(null);
   const [hintTier, setHintTier] = useState<HintTier>(0);
   const [result, setResult] = useState<{ attempt: QuestionAttempt; xpEarned: number; xpLabel: string } | null>(null);
 
@@ -71,7 +72,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
     setSelectedOpt(undefined);
     setAnswerText("");
     setHandwritingImgs([]);
-    setCheckedRubric([]);
+    setSavedSub(null);
     setHintTier(0);
     setResult(null);
   };
@@ -106,7 +107,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
     currentQuestion?.type === "mcq"
       ? selectedOpt !== undefined
       : currentQuestion?.type === "handwriting"
-        ? handwritingImgs.length > 0 || checkedRubric.length > 0
+        ? handwritingImgs.length > 0 || answerText.trim().length > 0
         : answerText.trim().length > 0;
 
   const handleSubmitReview = () => {
@@ -114,8 +115,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
     const rawAttempt = gradeQuestion(currentQuestion, {
       selectedOptionIndex: selectedOpt,
       userAnswerText: answerText,
-      handwritingImages: handwritingImgs,
-      checkedRubricIds: checkedRubric
+      handwritingImages: handwritingImgs
     });
     const attempt: QuestionAttempt = {
       ...rawAttempt,
@@ -153,7 +153,19 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
       xpEarned: xpInfo.xpEarned,
       attempts: [attempt]
     };
+    setSavedSub(sub);
     onRecordSubmission(sub);
+  };
+
+  const handleSelfCheck = (attempt: QuestionAttempt) => {
+    if (!savedSub || !result) return;
+    const next = regradeSingle(savedSub, attempt);
+    if (hintTier <= 1 && attempt.isCorrect !== result.attempt.isCorrect) {
+      setSessionResolvedCount((c) => c + (attempt.isCorrect ? 1 : -1));
+    }
+    setResult({ attempt, xpEarned: next.sub.xpEarned, xpLabel: next.xpLabel });
+    setSavedSub(next.sub);
+    onRecordSubmission(next.sub);
   };
 
   const handleNextReview = () => {
@@ -319,29 +331,6 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
             </div>
           )}
 
-          {(currentQuestion.type === "essay" || currentQuestion.type === "handwriting") && currentQuestion.rubric && (
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
-              <div className="text-xs font-bold text-slate-700">Tiêu chí tự đối chiếu ({currentQuestion.maxPoints} điểm):</div>
-              {currentQuestion.rubric.map((r) => (
-                <label key={r.id} className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    disabled={Boolean(result)}
-                    checked={checkedRubric.includes(r.id)}
-                    onChange={(e) => {
-                      if (e.target.checked) setCheckedRubric((prev) => [...prev, r.id]);
-                      else setCheckedRubric((prev) => prev.filter((id) => id !== r.id));
-                    }}
-                    className="mt-0.5 rounded text-indigo-600"
-                  />
-                  <span>
-                    {r.label} <strong className="text-indigo-700">(+{r.points}đ)</strong>
-                  </span>
-                </label>
-              ))}
-            </div>
-          )}
-
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
             {!result ? (
               <button
@@ -407,6 +396,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
                   Đáp số chuẩn: <MathText text={currentQuestion.finalAnswerDisplay} />
                 </div>
               </div>
+              <RubricSelfCheck question={currentQuestion} attempt={result.attempt} onChange={handleSelfCheck} />
             </div>
           )}
         </div>

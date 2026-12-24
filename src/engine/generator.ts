@@ -32,6 +32,8 @@ function buildRubric(finalAns: string, keyStep: string, maxPoints: number): Rubr
   ];
 }
 
+let sequence = randInt(0, 8999);
+
 export function generateQuestion(
   grade: Grade,
   chapterId?: string,
@@ -57,7 +59,7 @@ export function generateQuestion(
   }
 
   const question: Question = {
-    id: `gen-${chapter.id}-${Date.now()}-${randInt(1000, 9999)}`,
+    id: `gen-${chapter.id}-${Date.now()}-${1000 + (sequence++ % 9000)}`,
     grade: chapter.grade,
     chapterId: chapter.id,
     chapterTitle: chapter.title,

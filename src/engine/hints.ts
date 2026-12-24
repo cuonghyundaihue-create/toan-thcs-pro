@@ -1,4 +1,4 @@
-import { Chapter, Difficulty, HintTier, ProgressiveHint, Question } from "../types";
+import { Chapter, Difficulty, HintTier, ProgressiveHint, Question, QuestionAttempt, SubmissionRecord } from "../types";
 
 /**
  * Che phần đáp số ở cuối một câu lời giải đơn lẻ để gợi ý Tầng 2 không làm lộ kết quả cuối cùng.
@@ -135,4 +135,25 @@ export function computePracticeXp(params: {
   }
 
   return { xpEarned, xpFactor, bonusXp, label };
+}
+
+/** Tính lại một lượt làm một câu sau khi học sinh tự đối chiếu; giữ nguyên mã để thay bản đã lưu. */
+export function regradeSingle(sub: SubmissionRecord, attempt: QuestionAttempt): { sub: SubmissionRecord; xpLabel: string } {
+  const xp = computePracticeXp({
+    difficulty: attempt.difficulty,
+    isCorrect: attempt.isCorrect,
+    hintTierUsed: attempt.hintTierUsed ?? 0,
+    isMistakeReview: attempt.isMistakeReview
+  });
+  return {
+    sub: {
+      ...sub,
+      score10: attempt.maxScore > 0 ? Number(((attempt.score / attempt.maxScore) * 10).toFixed(1)) : 0,
+      totalPoints: attempt.score,
+      correctCount: attempt.isCorrect ? 1 : 0,
+      xpEarned: xp.xpEarned,
+      attempts: [attempt]
+    },
+    xpLabel: xp.label
+  };
 }
