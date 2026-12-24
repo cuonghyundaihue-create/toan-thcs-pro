@@ -128,90 +128,106 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
     };
   }
 
-  if (question.type === "essay") {
-    const text = (input.userAnswerText || "").trim();
-    if (!text) {
-      return {
-        ...base,
-        score: 0,
-        isCorrect: false,
-        feedback: "Bạn chưa trình bày bài tự luận."
-      };
-    }
-    const lower = text.toLowerCase();
-    let score = 0;
-    const matchedLabels: string[] = [];
-    const rubric = question.rubric || [];
-
-    if (rubric.length > 0) {
-      for (const r of rubric) {
-        const hit = (r.keywords || []).some((kw) => lower.includes(kw.toLowerCase()));
-        if (hit) {
-          score += r.points;
-          matchedLabels.push(r.label);
-        }
-      }
-    }
-
-    // Bonus check for exact final numeric answer inside essay text
-    if (question.expectedNumeric !== undefined) {
-      const targetStr = String(question.expectedNumeric);
-      if (lower.includes(targetStr) && score < question.maxPoints * 0.5) {
-        score = Math.min(question.maxPoints, score + question.maxPoints * 0.5);
-      }
-    }
-
-    // Give partial credit for structured multi-step reasoning if non-trivial
-    if (score === 0 && text.length >= 25 && (text.includes("=") || text.includes("⇒") || text.includes("=>"))) {
-      score = Number((question.maxPoints * 0.25).toFixed(2));
-    }
-
-    score = Number(Math.min(question.maxPoints, score).toFixed(2));
-    const ratio = question.maxPoints > 0 ? score / question.maxPoints : 0;
-    const isCorrect = ratio >= 0.7;
-
+  // ---------- Tự luận và viết tay ----------
+  const rubric = question.rubric || [];
+  const hasImages = Boolean(input.handwritingImages && input.handwritingImages.length > 0);
+  const text = (input.userAnswerText || "").trim();
+  if (!text && !hasImages) {
     return {
       ...base,
-      score,
-      isCorrect,
+      score: 0,
+      isCorrect: false,
       feedback:
-        matchedLabels.length > 0
-          ? `Đạt ${score}/${question.maxPoints} điểm. Đã đáp ứng: ${matchedLabels.join("; ")}. Hãy đối chiếu thêm với lời giải mẫu từng bước.`
-          : `Đạt ${score}/${question.maxPoints} điểm. Hãy so sánh các bước biến đổi với lời giải chuẩn bên dưới.`
+        question.type === "essay" ? "Bạn chưa trình bày bài tự luận." : "Bạn chưa vẽ, chưa tải ảnh bài viết tay và chưa ghi đáp số."
     };
   }
 
-  // handwriting
-  const hasImages = Boolean(input.handwritingImages && input.handwritingImages.length > 0);
-  const checkedIds = input.checkedRubricIds || [];
-  const rubric = question.rubric || [];
-  let score = 0;
-
-  if (checkedIds.length > 0 && rubric.length > 0) {
-    for (const r of rubric) {
-      if (checkedIds.includes(r.id)) score += r.points;
-    }
-  } else if (hasImages) {
-    // If student submitted handwriting without self-checking rubric yet, check optional final answer text
-    const ansText = (input.userAnswerText || "").trim();
-    const expected = question.expectedNumeric;
-    if (expected !== undefined && parseNumericCandidates(ansText).some((n) => Math.abs(n - expected) < 1e-4)) {
-      score = question.maxPoints;
-    } else {
-      // Base credit for submitting written work, user can refine with rubric
-      score = Number((question.maxPoints * 0.5).toFixed(2));
-    }
-  }
-
-  score = Number(Math.min(question.maxPoints, score).toFixed(2));
+  const status = conclusionStatus(question, input);
+  const conclusionId = rubric[rubric.length - 1]?.id;
+  const chosenIds = input.checkedRubricIds ?? (question.type === "essay" ? suggestRubric(question, text) : []);
+  // Ý đáp số do máy quyết định mỗi khi đọc được đáp số của học sinh
+  const counted = rubric.filter((r) =>
+    r.id === conclusionId && status !== "unknown" ? status === "right" : chosenIds.includes(r.id)
+  );
+  const score = Number(Math.min(question.maxPoints, counted.reduce((s, r) => s + r.points, 0)).toFixed(2));
   const isCorrect = question.maxPoints > 0 && score / question.maxPoints >= 0.7;
-
   return {
     ...base,
+    checkedRubricIds: counted.map((r) => r.id),
     score,
     isCorrect,
-    feedback: hasImages
-      ? `Đã lưu ${input.handwritingImages?.length} trang bài viết tay (${score}/${question.maxPoints} điểm). Bạn có thể đối chiếu lời giải mẫu và tích lại tiêu chí rubric bất cứ lúc nào.`
-      : "Bạn chưa vẽ hoặc tải ảnh bài viết tay."
+    feedback:
+      `Đạt ${score}/${question.maxPoints} điểm. ` +
+      (counted.length > 0 ? `Đã tính: ${counted.map((r) => r.label).join("; ")}. ` : "") +
+      (isCorrect && counted.length === rubric.length
+        ? "Bài làm đủ ý."
+        : "Hãy đối chiếu với lời giải rồi tích thêm những ý bạn đã làm đúng.")
   };
+}
+
+/** Các số xuất hiện trong một đoạn bài làm; bỏ số mũ của đơn vị như cm^2. */
+function numbersIn(text: string): number[] {
+  const clean = text
+    .replace(/[−–]/g, "-")
+    .replace(/(cm|dm|km|m)\s*(\^?\s*[23]|[²³])/gi, "$1")
+    .replace(/(?<=[\d)a-z])\s*-\s*(?=\d)/gi, " - ");
+  return (clean.match(/(?<![\d)a-z]\s?)-\s?\d+(?:[.,]\d+)*(?:\/\d+)?|\d+(?:[.,]\d+)*(?:\/\d+)?/gi) || []).flatMap((t) =>
+    parseNumericCandidates(t.replace(/\s/g, ""))
+  );
+}
+
+/** Các giá trị được kết luận trong một dòng: mỗi vế "hoặc", "và", "khi"... lấy số sau dấu bằng cuối cùng. */
+function concludedNumbers(line: string): number[][] {
+  return line
+    .split(/\s(?:hoặc|và|khi|tại|thì|với)\s|;|,\s|\((?=\s*(?:và|khi)\s)/i)
+    .map((clause) => clause.split(/=|⇒|→|:|\s(?:là|vậy|được)\s/i).map(numbersIn).filter((n) => n.length > 0))
+    .filter((parts) => parts.length > 0)
+    .map((parts) => parts[parts.length - 1]);
+}
+
+const plain = (text: string) =>
+  text
+    .replace(/\$/g, "")
+    .replace(/\\,|\{,\}/g, (m) => (m === "{,}" ? "," : ""))
+    .replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+
+/**
+ * Đáp số học sinh kết luận đúng hay sai, xét ở dòng cuối cùng có số.
+ * "unknown" khi máy không đủ căn cứ: câu không có đáp số bằng số, bài viết tay chưa ghi đáp số,
+ * hoặc đáp án gồm nhiều giá trị mà học sinh mới ghi một phần. Khi đó học sinh tự đối chiếu.
+ */
+export function conclusionStatus(question: Question, input: Pick<GradeInput, "userAnswerText">): "right" | "wrong" | "unknown" {
+  const expected = question.expectedNumeric;
+  if (expected === undefined) return "unknown";
+  const same = (n: number, target: number) => Math.abs(n - target) < 1e-4;
+  const lines = plain(input.userAnswerText || "").split(/\n/).filter((l) => numbersIn(l).length > 0);
+  if (lines.length === 0) return question.type === "essay" ? "wrong" : "unknown";
+  const found = concludedNumbers(lines[lines.length - 1]).flat();
+  if (!found.some((n) => same(n, expected))) return "wrong";
+  const needed = concludedNumbers(plain(question.finalAnswerDisplay));
+  return needed.every((group) => group.some((target) => found.some((n) => same(n, target)))) ? "right" : "unknown";
+}
+
+const GENERIC_KEYWORD = /^(=|áp dụng|ta có|gọi|theo|vì|nên|suy ra)$/i;
+
+/** Các ý máy tự nhận ra trong bài tự luận gõ phím. Chỉ là gợi ý ban đầu, học sinh đối chiếu lại sau. */
+export function suggestRubric(question: Question, text: string): string[] {
+  const rubric = question.rubric || [];
+  const lower = text.toLowerCase();
+  const numbers = numbersIn(plain(text));
+  const relations = (text.match(/=|⇒|<|>|≤|≥/g) || []).length;
+  const status = conclusionStatus(question, { userAnswerText: text });
+  const right = status === "right";
+  return rubric
+    .filter((r, i) => {
+      if (i === rubric.length - 1 && question.expectedNumeric !== undefined) return right;
+      return (r.keywords || []).some((kw) => {
+        const k = kw.toLowerCase().trim();
+        // Từ chung chung chỉ tính khi bài có ít nhất hai bước biến đổi và ra đúng đáp số
+        if (k.length === 0 || GENERIC_KEYWORD.test(k)) return right && relations >= 2;
+        if (/^-?\d+(?:[.,]\d+)?$/.test(k)) return relations >= 1 && numbers.includes(Number(k.replace(",", ".")));
+        return lower.includes(k);
+      });
+    })
+    .map((r) => r.id);
 }

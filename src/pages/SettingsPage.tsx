@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.4 (24/12/2026):</strong> <strong>Kiểm tra đầu vào</strong>: 10 câu về kiến thức lớp dưới để tìm chương còn hổng; Bài học hôm nay tự thêm câu bù cho tới khi em làm vững. <strong>Chấm tự luận và viết tay chặt hơn</strong>: nộp bài xong em đối chiếu từng ý với lời giải, đáp số ghi sai thì không được điểm ý đáp số. <strong>Đề kiểm tra mới mỗi lần làm</strong>: rải đều các chương, đủ 4 mức độ và tránh câu đã gặp.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.3 (24/12/2026):</strong> <strong>80 dạng bài sinh tự động</strong>: mỗi chương đủ 4 mức khác nhau, từ Nhận biết đến Vận dụng cao. <strong>Chỉ ra lỗi sai cụ thể</strong> ở bài sinh tự động, ví dụ quên đổi dấu khi chuyển vế hay nhầm chu vi với diện tích. <strong>Sao lưu dữ liệu học</strong> mỗi ngày và tự khôi phục khi tệp bị hỏng. Nhận đáp số gõ kèm đơn vị như "300 viên". Sửa cách hiện lũy thừa có số mũ từ 10 trở lên.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
