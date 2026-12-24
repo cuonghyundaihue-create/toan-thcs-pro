@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.3 (24/12/2026):</strong> <strong>80 dạng bài sinh tự động</strong>: mỗi chương đủ 4 mức khác nhau, từ Nhận biết đến Vận dụng cao. <strong>Chỉ ra lỗi sai cụ thể</strong> ở bài sinh tự động, ví dụ quên đổi dấu khi chuyển vế hay nhầm chu vi với diện tích. <strong>Sao lưu dữ liệu học</strong> mỗi ngày và tự khôi phục khi tệp bị hỏng. Nhận đáp số gõ kèm đơn vị như "300 viên". Sửa cách hiện lũy thừa có số mũ từ 10 trở lên.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.2 (23/12/2026):</strong> Thêm <strong>Bài học hôm nay</strong>: 8 câu ngắn chọn riêng cho từng học sinh, gồm câu từng sai đã đến ngày ôn, câu của các chương đã học và câu của chương đang học. Câu sai được làm lại ngay cuối bài rồi nhắc lại sau 1, 3, 7, 14 và 30 ngày. Sửa số phút học hôm nay, XP tuần, XP tháng và chuỗi ngày cho đúng. Nhận đáp số viết kiểu 10.000. Không chấm khi chưa trả lời. Ghi rõ "Bạn ảo" trên bảng xếp hạng.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">

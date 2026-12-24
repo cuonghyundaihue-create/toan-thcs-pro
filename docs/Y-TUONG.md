@@ -5,9 +5,9 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 
 ## Ưu tiên
 
-1. **An toàn dữ liệu học.** Khi tệp dữ liệu hỏng, `loadDatabase` hiện tạo dữ liệu mới và ghi đè lên tệp cũ. Cần giữ một bản sao lưu gần nhất, thử đọc bản đó trước, và không ghi đè tệp hỏng.
-2. **Bộ sinh bài có 4 mức thật.** Hiện 16/20 chương chỉ có một dạng bài cho cả bốn mức (bảng `GENERATOR_LEVELS` trong `src/data/mathContent.ts`). Mỗi bản làm 2 đến 4 chương: thêm dạng cho mức 1, 3, 4, rồi cập nhật bảng.
-3. **Chỉ ra lỗi sai cụ thể.** Phương án nhiễu nên đến từ lỗi học sinh hay mắc (quên đổi dấu, quên 2AB, nhầm chu vi với diện tích) và mỗi phương án có một câu giải thích vì sao sai. Hiện phương án nhiễu chỉ là số lân cận.
+1. **Chỉ ra lỗi sai cho câu biên soạn sẵn.** Bài sinh tự động đã có (`commonMistakes`); thêm cho các câu trắc nghiệm trong `questionBank.ts`, và viết lời giải độc lập cho các câu có đáp số.
+2. **Bài học đầy đủ hơn.** Mỗi chương mới có 2 ví dụ mẫu; cần phủ hết các ý trong phần giới thiệu chương.
+3. **Mỗi mức có thêm dạng bài.** Hiện mỗi mức một dạng (`src/data/mathTemplates.ts`); thêm dạng thứ hai, thứ ba, kèm lời giải trong `tests/templates.test.ts`.
 4. **Kiểm tra đầu vào.** Khoảng 12 câu, đúng thì khó hơn, sai thì lùi về kiến thức nền, kể cả của lớp dưới. Kết quả là danh sách chương cần bù, dùng luôn cho "Bài học hôm nay".
 5. **Chấm tự luận chặt hơn.** Hiện chấm theo từ khóa nên gõ dấu "=" cũng được điểm, và bài viết tay chỉ cần nộp ảnh là được nửa điểm. Nên để học sinh tự đối chiếu từng tiêu chí sau khi xem lời giải.
 6. **Đề kiểm tra không lặp.** Đề 45 và 60 phút luôn lấy câu theo cùng thứ tự trong kho, nên lần nào cũng gần như một đề.
@@ -18,6 +18,7 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 
 ## Đã làm
 
+- **v1.0.3:** 80 dạng bài sinh (20 chương × 4 mức) có kiểm tra đáp án độc lập; chỉ ra lỗi sai cụ thể; sao lưu và tự khôi phục dữ liệu học.
 - **v1.0.2:** Bài học hôm nay; lịch ôn 1, 3, 7, 14, 30 ngày; số liệu ngày, tuần, tháng đúng; nhận số viết kiểu 10.000.
 
 ## Tham khảo (xem ngày 23/12/2026)

@@ -33,17 +33,25 @@ type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.2");
+  const [appVersion, setAppVersion] = useState("1.0.3");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
   });
   const [bannerDismissed, setBannerDismissed] = useState(false);
 
+  const load = () => {
+    setLoadFailed(false);
+    loadDatabase()
+      .then(setDb)
+      .catch(() => setLoadFailed(true));
+  };
+
   useEffect(() => {
-    loadDatabase().then(setDb);
+    load();
     if (window.mathApp?.getVersion) {
       window.mathApp.getVersion().then(setAppVersion).catch(() => {});
     }
@@ -70,6 +78,21 @@ export const App: React.FC = () => {
     if (!db || !currentUser) return null;
     return buildMistakeNotebook(currentUser.id, db.submissions);
   }, [db, currentUser]);
+
+  if (loadFailed) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-50 px-6 text-center text-slate-700">
+        <p className="text-lg font-bold">Chưa mở được dữ liệu học</p>
+        <p className="max-w-md text-sm">
+          Bài đã làm vẫn còn trên máy và không bị thay đổi. Có thể tệp đang được chương trình khác sử dụng. Hãy đợi vài
+          giây rồi thử lại.
+        </p>
+        <button onClick={load} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
+          Thử lại
+        </button>
+      </div>
+    );
+  }
 
   if (!db) {
     return (

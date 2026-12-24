@@ -299,29 +299,40 @@ export async function createInitialDb(): Promise<DatabaseState> {
   };
 }
 
-export async function loadDatabase(): Promise<DatabaseState> {
+/** Đưa dữ liệu đã lưu (kể cả từ bản cũ) về trạng thái dùng được hôm nay; null nếu không đọc được. */
+export function reviveDatabase(raw: string): DatabaseState | null {
+  let parsed: DatabaseState;
   try {
-    let raw: string | null = null;
-    if (typeof window !== "undefined" && window.mathApp?.readDb) {
-      raw = await window.mathApp.readDb();
-    } else if (typeof localStorage !== "undefined") {
-      raw = localStorage.getItem(STORAGE_KEY);
-    }
-    if (raw) {
-      const parsed = JSON.parse(raw) as DatabaseState;
-      if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
-        // Người dùng thường mở lại app mà không đăng nhập lại, nên phải cập nhật ngày ở đây nữa
-        return {
-          ...parsed,
-          users: parsed.users.map((u) => {
-            const next = rolloverXp(u, parsed.submissions || []);
-            return u.id === parsed.activeUserId ? bumpStreak(next) : next;
-          })
-        };
-      }
-    }
+    parsed = JSON.parse(raw) as DatabaseState;
   } catch {
-    // fallback to fresh initial DB
+    return null;
+  }
+  if (!parsed || !Array.isArray(parsed.users) || parsed.users.length === 0) return null;
+  const submissions = Array.isArray(parsed.submissions) ? parsed.submissions : [];
+  return {
+    ...parsed,
+    submissions,
+    // Người dùng thường mở lại app mà không đăng nhập lại, nên phải cập nhật ngày ở đây nữa
+    users: parsed.users.map((u) => {
+      const next = rolloverXp(u, submissions);
+      return u.id === parsed.activeUserId ? bumpStreak(next) : next;
+    })
+  };
+}
+
+/** Báo lỗi khi có tệp dữ liệu nhưng không mở được, để không ghi đè lên bài học sinh đã làm. */
+export async function loadDatabase(): Promise<DatabaseState> {
+  const inApp = typeof window !== "undefined" && window.mathApp?.readDb;
+  const raw = inApp
+    ? await window.mathApp!.readDb()
+    : typeof localStorage !== "undefined"
+      ? localStorage.getItem(STORAGE_KEY)
+      : null;
+  if (raw) {
+    const db = reviveDatabase(raw);
+    if (db) return db;
+    if (inApp) throw new Error("Không đọc được dữ liệu học đã lưu.");
+    localStorage.setItem(`${STORAGE_KEY}_hong`, raw);
   }
   const initial = await createInitialDb();
   await saveDatabase(initial);

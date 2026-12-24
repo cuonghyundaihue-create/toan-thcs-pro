@@ -60,6 +60,13 @@ export interface RubricCriterion {
   keywords?: string[];
 }
 
+/** Đáp số sai hay gặp và lý do, để chỉ cho học sinh đúng chỗ sai. */
+export interface CommonMistake {
+  value: number;
+  option: string; // cách viết khi làm phương án trắc nghiệm
+  why: string;
+}
+
 export interface Question {
   id: string;
   grade: Grade;
@@ -79,6 +86,7 @@ export interface Question {
   diagramId?: string;
   maxPoints: number;
   isGenerated?: boolean;
+  commonMistakes?: CommonMistake[];
 }
 
 export interface WorkedExample {
@@ -121,6 +129,7 @@ export interface QuestionAttempt {
   finalAnswerDisplay: string;
   solutionSteps: string[];
   hintTierUsed?: HintTier;
+  mistakeNote?: string; // Lý do sai cụ thể, nếu nhận ra được (có từ v1.0.3)
   isMistakeReview?: boolean;
   timestamp: string;
 }

@@ -3,12 +3,9 @@ import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { autoUpdater } from "electron-updater";
+import { readStore, writeStore } from "./dataStore";
 
 let mainWindow: BrowserWindow | null = null;
-
-function getDbPath(): string {
-  return path.join(app.getPath("userData"), "toan-thcs-db.json");
-}
 
 function getHandwritingDir(): string {
   const dir = path.join(app.getPath("userData"), "handwriting");
@@ -16,24 +13,6 @@ function getHandwritingDir(): string {
     fs.mkdirSync(dir, { recursive: true });
   }
   return dir;
-}
-
-function readDb(): string | null {
-  const p = getDbPath();
-  if (!fs.existsSync(p)) return null;
-  try {
-    return fs.readFileSync(p, "utf-8");
-  } catch {
-    return null;
-  }
-}
-
-function writeDb(raw: string): boolean {
-  const p = getDbPath();
-  const tmp = p + ".tmp";
-  fs.writeFileSync(tmp, raw, "utf-8");
-  fs.renameSync(tmp, p);
-  return true;
 }
 
 function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
@@ -143,8 +122,8 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  ipcMain.handle("db:read", () => readDb());
-  ipcMain.handle("db:write", (_e, raw: string) => writeDb(raw));
+  ipcMain.handle("db:read", () => readStore(app.getPath("userData")));
+  ipcMain.handle("db:write", (_e, raw: string) => writeStore(app.getPath("userData"), raw));
   ipcMain.handle("auth:hash", (_e, password: string, salt?: string) => hashPassword(password, salt));
   ipcMain.handle("auth:verify", (_e, password: string, hash: string, salt: string) =>
     verifyPassword(password, hash, salt)

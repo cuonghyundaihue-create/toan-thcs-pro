@@ -390,6 +390,11 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
                 </span>
               </div>
 
+              {result.attempt.mistakeNote && (
+                <p className="text-sm font-semibold text-rose-900">
+                  <MathText text={result.attempt.mistakeNote} />
+                </p>
+              )}
               <div className="rounded-xl bg-white p-4 border border-slate-200 space-y-2">
                 <div className="text-xs font-extrabold text-indigo-800">Lời giải chi tiết từng bước:</div>
                 {currentQuestion.solutionSteps.map((st, idx) => (

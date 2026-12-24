@@ -2,7 +2,7 @@
 
 ## Tổng quan dự án
 - **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
-- **Phiên bản hiện tại:** `v1.0.2` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
+- **Phiên bản hiện tại:** `v1.0.3` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
 - **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
 - **Ngôn ngữ giao diện:** Tiếng Việt 100%.
 - **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.
@@ -17,7 +17,9 @@
 - `electron/` — Main process, Preload, xác thực, lưu trữ cục bộ, `electron-updater`.
 - `src/data/curriculum.ts` — Giáo trình 20 chương Lớp 6–9 (GDPT 2018).
 - `src/data/questionBank.ts` — 120+ câu hỏi biên soạn sẵn (4 mức độ: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao).
-- `src/engine/generator.ts` — Bộ sinh bài tập tham số hóa không trùng lặp.
+- `src/data/mathTemplates.ts` — 80 dạng bài sinh tự động (20 chương × 4 mức), kèm lỗi hay mắc và lý do. Mỗi dạng có lời giải độc lập trong `tests/templates.test.ts`.
+- `src/engine/generator.ts` — Ghép dạng bài thành câu hỏi (trắc nghiệm, điền đáp số, tự luận, viết tay).
+- `electron/dataStore.ts` — Lưu dữ liệu học an toàn: bản ngay trước, bản sao theo ngày, tự khôi phục khi tệp hỏng.
 - `src/engine/grader.ts` — Chấm điểm trắc nghiệm, điền đáp án (tương đương phân số/thập phân), tự luận & rubric viết tay.
 - `src/engine/daily.ts` — Bộ máy "Bài học hôm nay" (ôn câu sai đến hạn, xen kẽ chương, chọn mức vừa sức). Không chứa kiến thức riêng môn Toán; nội dung đi qua `ContentSource`, bản cho Toán ở `src/data/mathContent.ts`.
 - `src/engine/analytics.ts` — Phân tích năng lực học sinh ("có tổng là có chi tiết") & Sổ tay ôn tập câu sai.

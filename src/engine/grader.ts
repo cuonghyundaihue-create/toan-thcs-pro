@@ -25,7 +25,8 @@ export function parseNumericValue(raw: string): number | null {
   }
   // Support x=... format
   const eqParts = cleaned.split("=");
-  const candidate = eqParts[eqParts.length - 1];
+  // Học sinh có thể gõ kèm đơn vị bằng chữ, ví dụ "300 viên"; không áp dụng cho ẩn x, y
+  const candidate = eqParts[eqParts.length - 1].replace(/^([+-]?\d+(?:\.\d+)?)(?![xy]$)\p{L}+$/u, "$1");
   const val = Number(candidate);
   return Number.isFinite(val) ? val : null;
 }
@@ -71,17 +72,19 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
   };
 
   if (question.type === "mcq") {
+    const chosen = input.selectedOptionIndex !== undefined ? question.options?.[input.selectedOptionIndex] : undefined;
+    const why = question.commonMistakes?.find((m) => m.option === chosen)?.why;
     const isCorrect = input.selectedOptionIndex === question.correctOptionIndex;
     return {
       ...base,
       score: isCorrect ? question.maxPoints : 0,
       isCorrect,
       // Lưu nội dung phương án vì thứ tự A, B, C, D có thể được đảo giữa các lần làm
-      userAnswerText:
-        input.selectedOptionIndex !== undefined ? question.options?.[input.selectedOptionIndex] : undefined,
+      userAnswerText: chosen,
+      mistakeNote: isCorrect ? undefined : why,
       feedback: isCorrect
         ? "Chính xác! Bạn đã chọn đúng đáp án."
-        : `Chưa đúng. Đáp án chính xác là ${question.finalAnswerDisplay}.`
+        : `Chưa đúng. ${why ? `${why} ` : ""}Đáp án chính xác là ${question.finalAnswerDisplay}.`
     };
   }
 
@@ -113,13 +116,15 @@ export function gradeQuestion(question: Question, input: GradeInput): QuestionAt
         }
       }
     }
+    const why = question.commonMistakes?.find((m) => numsUser.some((n) => Math.abs(n - m.value) < 1e-4))?.why;
     return {
       ...base,
       score: matched ? question.maxPoints : 0,
       isCorrect: matched,
+      mistakeNote: matched ? undefined : why,
       feedback: matched
         ? "Xuất sắc! Đáp án của bạn hoàn toàn chính xác."
-        : `Đáp án chưa khớp. Đáp số đúng là ${question.finalAnswerDisplay}.`
+        : `Đáp án chưa khớp. ${why ? `${why} ` : ""}Đáp số đúng là ${question.finalAnswerDisplay}.`
     };
   }
 

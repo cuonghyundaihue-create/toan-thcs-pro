@@ -386,6 +386,11 @@ export const DailyPage: React.FC<DailyPageProps> = ({
               </div>
               <span className="text-sm font-bold text-indigo-700 shrink-0">+{result.xp} XP</span>
             </div>
+            {result.attempt.mistakeNote && (
+              <p className="text-sm font-semibold text-rose-900">
+                <MathText text={result.attempt.mistakeNote} />
+              </p>
+            )}
             <div className="rounded-xl bg-white p-4 border border-slate-200 space-y-2 text-sm text-slate-700">
               {q.solutionSteps.map((st, i) => (
                 <div key={i} className="flex gap-2 leading-relaxed">
