@@ -49,6 +49,14 @@ export function evaluateStudent(
     Math.round(userSubs.reduce((acc, s) => acc + s.durationSeconds, 0) / 60)
   );
 
+  // Mục tiêu ngày chỉ tính bài nộp trong hôm nay, ở mọi khối lớp
+  const today = new Date().toDateString();
+  const todayStudyMinutes = Math.round(
+    allSubmissions
+      .filter((s) => s.userId === user.id && new Date(s.submittedAt).toDateString() === today)
+      .reduce((acc, s) => acc + s.durationSeconds, 0) / 60
+  );
+
   const chaptersToEvaluate = filterGrade
     ? CURRICULUM_CHAPTERS.filter((c) => c.grade === filterGrade)
     : CURRICULUM_CHAPTERS.filter((c) => c.grade === user.grade);
@@ -142,6 +150,7 @@ export function evaluateStudent(
     overallAccuracy,
     averageScore10,
     totalStudyMinutes,
+    todayStudyMinutes,
     chapterMasteries,
     difficultyStats,
     strengths,

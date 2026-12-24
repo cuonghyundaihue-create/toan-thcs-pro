@@ -29,9 +29,12 @@ function makeMcqOptions(correct: number, unit = "", formatter?: (v: number) => s
     guard++;
     const d = deltas[randInt(0, deltas.length - 1)];
     const candidate = correct + d;
+    // Độ dài, diện tích, góc, phần trăm không thể âm hay bằng 0; phần trăm không quá 100
+    if (unit && candidate <= 0) continue;
+    if (unit === "\\%" && candidate > 100) continue;
     if (!set.has(candidate)) set.add(candidate);
   }
-  while (set.size < 4) set.add(correct + set.size * 7);
+  for (let k = 1; set.size < 4; k++) set.add(unit === "\\%" && correct > 50 ? correct - k : correct + k);
   const arr = Array.from(set).sort(() => Math.random() - 0.5);
   return {
     options: arr.map(fmt),
