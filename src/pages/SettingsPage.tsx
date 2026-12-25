@@ -1,57 +1,103 @@
 import React, { useState } from "react";
-import { CheckCircle2, CloudDownload, Key, RefreshCw, Save, Shield, Sparkles, User } from "lucide-react";
-import { AppSettings, Grade, UpdateStatus, UserProfile } from "../types";
+import { CheckCircle2, CloudDownload, KeyRound, RefreshCw, Save, Shield, Sparkles, User } from "lucide-react";
+import { Grade, UpdateStatus, UserProfile } from "../types";
 
 interface SettingsPageProps {
   user: UserProfile;
-  settings: AppSettings;
   appVersion: string;
   updateStatus: UpdateStatus;
   onUpdateProfile: (patch: { fullName: string; grade: Grade; dailyGoalMinutes: number }) => void;
-  onUpdateSettings: (next: AppSettings) => void;
+  /** Trả về lời báo lỗi, hoặc null khi đổi xong. */
+  onChangePassword: (input: { current: string; next: string; confirm: string }) => Promise<string | null>;
   onCheckUpdates: () => void;
   onInstallUpdate: () => void;
 }
 
+type Section = "account" | "password" | "update";
+const EMPTY_PW = { current: "", next: "", confirm: "" };
+
+const SECTIONS: { id: Section; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "account", label: "Tài khoản", icon: User },
+  { id: "password", label: "Đổi mật khẩu", icon: KeyRound },
+  { id: "update", label: "Cập nhật", icon: CloudDownload }
+];
+
+const PW_FIELDS: { key: keyof typeof EMPTY_PW; label: string; auto: string }[] = [
+  { key: "current", label: "Mật khẩu đang dùng", auto: "current-password" },
+  { key: "next", label: "Mật khẩu mới (ít nhất 4 ký tự)", auto: "new-password" },
+  { key: "confirm", label: "Nhập lại mật khẩu mới", auto: "new-password" }
+];
+
 export const SettingsPage: React.FC<SettingsPageProps> = ({
   user,
-  settings,
   appVersion,
   updateStatus,
   onUpdateProfile,
-  onUpdateSettings,
+  onChangePassword,
   onCheckUpdates,
   onInstallUpdate
 }) => {
   const [fullName, setFullName] = useState(user.fullName);
   const [grade, setGrade] = useState<Grade>(user.grade);
   const [dailyGoal, setDailyGoal] = useState(user.dailyGoalMinutes);
-  const [aiProvider, setAiProvider] = useState(settings.aiVisionProvider);
-  const [aiKey, setAiKey] = useState(settings.aiVisionApiKey);
   const [savedNotice, setSavedNotice] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     onUpdateProfile({ fullName, grade, dailyGoalMinutes: dailyGoal });
-    onUpdateSettings({
-      ...settings,
-      aiVisionProvider: aiProvider,
-      aiVisionApiKey: aiKey
-    });
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
   };
 
+  const [section, setSection] = useState<Section>("account");
+  const [pw, setPw] = useState(EMPTY_PW);
+  const [pwResult, setPwResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pwBusy, setPwBusy] = useState(false);
+
+  const handlePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pwBusy) return;
+    setPwBusy(true);
+    const error = await onChangePassword(pw);
+    setPwBusy(false);
+    setPwResult(error ? { ok: false, text: error } : { ok: true, text: "Đã đổi mật khẩu. Lần đăng nhập sau dùng mật khẩu mới." });
+    if (!error) setPw(EMPTY_PW);
+  };
+
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <h2 className="text-2xl font-extrabold text-slate-900">Hồ sơ & Cài đặt phần mềm</h2>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Quản lý thông tin học sinh, tùy chọn AI chấm bài viết tay và trạng thái tự động cập nhật
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-extrabold text-slate-900">Cài đặt</h2>
+          <p className="text-sm text-slate-500 mt-0.5">Thông tin học sinh, mật khẩu và cập nhật phần mềm</p>
+        </div>
+        <span className="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold">Phiên bản v{appVersion}</span>
       </div>
 
-      {/* Auto-Update Section */}
+      <div className="flex flex-wrap gap-2">
+        {SECTIONS.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={section === id}
+            onClick={() => {
+              setSection(id);
+              setPw(EMPTY_PW);
+              setPwResult(null);
+            }}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
+              section === id
+                ? "bg-indigo-600 border-indigo-600 text-white"
+                : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <Icon className="w-4 h-4" /> {label}
+          </button>
+        ))}
+      </div>
+
+      {/* Cập nhật */}
+      {section === "update" && (
       <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -60,10 +106,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </div>
             <div>
               <h3 className="text-base font-extrabold text-slate-900">
-                Cập nhật tự động ngầm (Silent Auto-Update)
+                Cập nhật tự động
               </h3>
               <p className="text-xs text-slate-500">
-                Phiên bản hiện tại: <strong className="text-indigo-700">v{appVersion}</strong> • Nguồn cập nhật: GitHub Releases <strong>cuonghyundaihue-create/toan-thcs-pro</strong> • Tự động tải & cài đặt khi có bản phát hành mới mà không cần thao tác
+                Phiên bản hiện tại: <strong className="text-indigo-700">v{appVersion}</strong> • App tự tải bản mới và cài khi đóng app
               </p>
             </div>
           </div>
@@ -100,9 +146,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
         <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4 space-y-1.5">
           <div className="text-xs font-extrabold text-indigo-900 flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
+            <Sparkles className="w-4 h-4 text-indigo-600" /> Có gì mới ở từng bản
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.7 (25/12/2026):</strong> Mục <strong>Cài đặt</strong> mới gồm Tài khoản, <strong>Đổi mật khẩu</strong> và Cập nhật, có ghi số phiên bản đang dùng. Bỏ ô nhập khóa AI vì chưa có chức năng phía sau.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.6 (25/12/2026):</strong> <strong>Thêm 80 dạng bài tự ra số mới</strong>: mỗi chương thêm 4 dạng, ví dụ hai vòi nước cùng chảy, ca nô xuôi ngược dòng, đường cao trong tam giác vuông. <strong>Thêm 134 câu biên soạn sẵn</strong> cho 17 chương, đều đã giải lại để kiểm tra đáp án.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
@@ -125,8 +174,49 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
         </div>
       </div>
+      )}
 
-      {/* Profile & AI Settings Form */}
+      {/* Đổi mật khẩu */}
+      {section === "password" && (
+      <form onSubmit={handlePassword} className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <KeyRound className="w-5 h-5 text-indigo-600" /> Đổi mật khẩu của {user.username}
+        </h3>
+        <div className="space-y-3 max-w-sm">
+          {PW_FIELDS.map(({ key, label, auto }) => (
+            <label key={key} className="block text-xs font-bold text-slate-600">
+              {label}
+              <input
+                type="password"
+                required
+                autoComplete={auto}
+                value={pw[key]}
+                onChange={(e) => {
+                  setPw({ ...pw, [key]: e.target.value });
+                  setPwResult(null);
+                }}
+                className="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              />
+            </label>
+          ))}
+        </div>
+        {pwResult && (
+          <p role="status" className={`text-sm font-bold ${pwResult.ok ? "text-emerald-700" : "text-rose-700"}`}>
+            {pwResult.text}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={pwBusy}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition"
+        >
+          <Save className="w-4 h-4" /> Đổi mật khẩu
+        </button>
+      </form>
+      )}
+
+      {/* Tài khoản */}
+      {section === "account" && (
       <form onSubmit={handleSave} className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
         <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
           <User className="w-5 h-5 text-indigo-600" /> Thông tin tài khoản học sinh
@@ -177,33 +267,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 space-y-3">
-          <h4 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-            <Key className="w-4 h-4 text-emerald-600" /> Chấm bài viết tay bằng AI Vision (Tùy chọn, không bắt buộc)
-          </h4>
-          <p className="text-xs text-slate-500">
-            Mặc định ứng dụng hoạt động 100% offline với thang điểm rubric chi tiết. Nếu muốn AI đọc ảnh chữ viết tay trực tiếp, bạn có thể nhập khóa API cá nhân bên dưới (chỉ lưu cục bộ trên máy).
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select
-              value={aiProvider}
-              onChange={(e) => setAiProvider(e.target.value as AppSettings["aiVisionProvider"])}
-              className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"
-            >
-              <option value="none">Không dùng (Chấm offline + Rubric chuẩn)</option>
-              <option value="gemini">Google Gemini Vision API</option>
-              <option value="openai">OpenAI Vision API</option>
-            </select>
-            <input
-              type="password"
-              value={aiKey}
-              onChange={(e) => setAiKey(e.target.value)}
-              placeholder="Nhập API Key (nếu bật AI Vision)"
-              className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-        </div>
-
         <div className="flex items-center justify-between pt-2">
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
             <Shield className="w-4 h-4 text-emerald-600" /> Mật khẩu băm PBKDF2-SHA512 • Lưu an toàn offline
@@ -216,6 +279,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </button>
         </div>
       </form>
+      )}
     </div>
   );
 };

@@ -412,3 +412,26 @@ export async function loginUser(
   await saveDatabase(nextDb);
   return { ok: true, db: nextDb, user: updatedUser };
 }
+
+/** Đổi mật khẩu của một tài khoản. Phải nhập đúng mật khẩu đang dùng; dữ liệu học giữ nguyên. */
+export async function changePassword(
+  db: DatabaseState,
+  userId: string,
+  input: { current: string; next: string; confirm: string }
+): Promise<{ ok: true; db: DatabaseState } | { ok: false; error: string }> {
+  const user = db.users.find((u) => u.id === userId);
+  if (!user) return { ok: false, error: "Không tìm thấy tài khoản." };
+  if (!(await verifyPassword(input.current, user.passwordHash, user.passwordSalt))) {
+    return { ok: false, error: "Mật khẩu đang dùng chưa đúng." };
+  }
+  if (input.next.length < 4) return { ok: false, error: "Mật khẩu mới cần ít nhất 4 ký tự." };
+  if (input.next !== input.confirm) return { ok: false, error: "Hai lần nhập mật khẩu mới chưa giống nhau." };
+  if (input.next === input.current) return { ok: false, error: "Mật khẩu mới phải khác mật khẩu đang dùng." };
+  const { hash, salt } = await hashPassword(input.next);
+  const nextDb: DatabaseState = {
+    ...db,
+    users: db.users.map((u) => (u.id === userId ? { ...u, passwordHash: hash, passwordSalt: salt } : u))
+  };
+  await saveDatabase(nextDb);
+  return { ok: true, db: nextDb };
+}

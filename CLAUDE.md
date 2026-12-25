@@ -2,7 +2,7 @@
 
 ## Tổng quan dự án
 - **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
-- **Phiên bản hiện tại:** `v1.0.6` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
+- **Phiên bản hiện tại:** `v1.0.7` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
 - **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
 - **Ngôn ngữ giao diện:** Tiếng Việt 100%.
 - **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.
@@ -27,7 +27,7 @@
 - `src/engine/placement.ts` — Kiểm tra đầu vào thích ứng, tìm chương nền cần bù.
 - `src/engine/analytics.ts` — Phân tích năng lực học sinh ("có tổng là có chi tiết") & Sổ tay ôn tập câu sai.
 - `src/components/` — `MathText` (KaTeX), `GeometryDiagram` (SVG), `HandwritingCanvas` (vở ô ly/kẻ ngang + tải ảnh), `EssayEditor` (thanh ký hiệu toán), `UpdateBanner`.
-- `src/pages/` — 8 màn hình chính: Đăng nhập, Tổng quan, Lộ trình, Kho bài tập (kèm Gợi ý 3 tầng), Sổ tay câu sai, Kiểm tra định kỳ (15p/45p/60p), Đánh giá năng lực, Bảng xếp hạng, Hồ sơ & Cập nhật.
+- `src/pages/` — 8 màn hình chính: Đăng nhập, Tổng quan, Lộ trình, Kho bài tập (kèm Gợi ý 3 tầng), Sổ tay câu sai, Kiểm tra định kỳ (15p/45p/60p), Đánh giá năng lực, Bảng xếp hạng, Cài đặt (tài khoản, đổi mật khẩu, cập nhật).
 - `tests/` — Unit tests (`vitest`).
 - `spec.md` — Đặc tả đầy đủ tính năng & kiến trúc.
 - `docs/Y-TUONG.md` — Danh sách ý tưởng xếp ưu tiên cho các bản sau, kèm nguồn tham khảo.
