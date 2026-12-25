@@ -103,6 +103,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Lịch sử phiên bản (Changelog)
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.6 (25/12/2026):</strong> <strong>Thêm 80 dạng bài tự ra số mới</strong>: mỗi chương thêm 4 dạng, ví dụ hai vòi nước cùng chảy, ca nô xuôi ngược dòng, đường cao trong tam giác vuông. <strong>Thêm 134 câu biên soạn sẵn</strong> cho 17 chương, đều đã giải lại để kiểm tra đáp án.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.5 (24/12/2026):</strong> <strong>Chỉ ra lỗi sai cho mọi câu trắc nghiệm và điền đáp số</strong> trong kho biên soạn sẵn: chọn sai phương án nào, app nói rõ nhầm ở đâu. Giải lại toàn bộ 120 câu trong kho để kiểm tra đáp án, và viết lại 3 câu có chữ dễ hiểu nhầm.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">

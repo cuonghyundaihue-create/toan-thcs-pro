@@ -12,7 +12,7 @@ Giữ mỗi lượt thật gọn: một cải tiến nhỏ, lấy từ danh sác
 5. **Kiểm tra trên máy làm việc:** `npm run typecheck`, `npm test`, `npm run build`, rồi `node scripts/capture-screenshots.mjs` và xem ảnh các màn hình đã đổi.
 6. **Mở pull request vào `main`.** GitHub đóng gói trên Windows, cài đè lên bản đang phát hành và mở thử.
 7. **Gộp khi mọi kiểm tra đều xanh.** Việc gộp khiến GitHub tự phát hành. Xác nhận Release có đủ 3 tệp.
-8. **Cập nhật `docs/Y-TUONG.md`** (bỏ ý đã làm, thêm ý mới) và thêm một dòng vào nhật ký trong `docs/THANG-DIEM-150.md`: dung lượng đo bằng `node scripts/do-moc.mjs`, điểm thật kèm bằng chứng. Làm việc này ngay trong pull request của bản đó.
+8. **Cập nhật `docs/Y-TUONG.md`** (bỏ ý đã làm, thêm ý mới) và thêm một dòng vào nhật ký trong `docs/THANG-DIEM-150.md`: số câu đo bằng `node scripts/do-moc.mjs`, điểm thật kèm bằng chứng. Làm việc này ngay trong pull request của bản đó.
 
 ## Không được đổi
 - `appId`, `name`, `productName` và `publish` trong `package.json`: đổi là máy đang dùng mất cập nhật hoặc mất dữ liệu.

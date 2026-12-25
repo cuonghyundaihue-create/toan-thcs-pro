@@ -18,16 +18,17 @@
 | 10 | Đóng gói và cập nhật | Cài, nâng cấp và mở được trên Windows ở mọi bản |
 
 ## Mốc báo người dùng
-Chỉ báo khi **cả hai** đạt: dữ liệu học tập ≥ 100 MB (`node scripts/do-moc.mjs`) và điểm **trên 145/150**. Với thang này, trên 145 nghĩa là đạt trọn cả 10 mục. Trước đó chỉ báo khi bị chặn và cần người dùng.
+Chỉ báo khi **cả hai** đạt: kho có từ 5.000 câu đã kiểm tra đúng (`node scripts/do-moc.mjs`; người dùng đồng ý ngày 25/12/2026, thay cho mốc 100 MB) và điểm **trên 145/150**. Với thang này, trên 145 nghĩa là đạt trọn cả 10 mục. Trước đó chỉ báo khi bị chặn và cần người dùng.
 
-Dung lượng phải đến từ nội dung có ích, đã kiểm tra đúng; không độn, không lặp, không phình tệp. Bộ cài càng lớn thì mỗi lần cập nhật càng tải nhiều, nên nội dung lớn cần để thành gói riêng, chỉ tải phần thay đổi. Thiết kế việc này trước khi bộ cài vượt 120 MB.
+Cách đếm: mỗi câu biên soạn sẵn tính 1; mỗi dạng bài sinh tự động tính tối đa 10 câu. Câu phải có ích, đã giải lại và khớp đáp án, không trùng ý. Bộ cài càng lớn thì mỗi lần cập nhật càng tải nhiều, nên xem lại cách đóng gói trước khi bộ cài vượt 120 MB.
 
 ## Nhật ký
 Mỗi lượt thêm một dòng.
 
-| Bản | Dữ liệu (MB) | Điểm | Từng mục 1–10 và bằng chứng |
+| Bản | Dữ liệu (tới 1.0.5 tính MB, từ 1.0.6 tính câu) | Điểm | Từng mục 1–10 và bằng chứng |
 |---|---|---|---|
 | 1.0.2 | 0,10 | 65 | 1: 5 (mới có test một phần, kho câu chưa giải lại độc lập toàn bộ) · 2: 10 (đủ 20 chương, chưa đủ bài học) · 3: 5 (16/20 chương chỉ có một dạng bài sinh) · 4: 5 (tự luận chấm theo từ khóa) · 5: 5 (chưa chỉ ra lỗi sai cụ thể) · 6: 10 (chưa có kiểm tra đầu vào) · 7: 0 (tệp hỏng bị ghi đè, chưa sao lưu) · 8: 10 (có test ngày, tuần, tháng) · 9: 5 (hình chưa khớp số liệu đề) · 10: 10 (thử nâng cấp tự động từ bản này) |
 | 1.0.3 | 0,18 | 105 | 1: 10 (80 dạng bài sinh được giải lại độc lập trong test; kho câu biên soạn sẵn thì chưa) · 2: 10 (mỗi chương mới có 2 ví dụ mẫu) · 3: 15 (test: mỗi chương 4 mức là 4 dạng khác nhau) · 4: 5 (tự luận chấm theo từ khóa) · 5: 10 (bài sinh chỉ ra lỗi cụ thể, câu biên soạn sẵn thì chưa) · 6: 10 (chưa có kiểm tra đầu vào) · 7: 15 (test sao lưu, khôi phục, đọc dữ liệu bản cũ) · 8: 10 · 9: 5 (hình chưa vẽ theo số liệu đề) · 10: 15 (GitHub tự cài, nâng cấp và mở thử trên Windows ở mỗi bản) |
 | 1.0.4 | 0,18 | 115 | Đổi so với 1.0.3: mục 4 từ 5 lên 10 (test: đáp số sai không được điểm ý đáp số, từ chung chung và chỉ nộp ảnh không có điểm; còn thiếu: đáp số dạng biểu thức và các bước giải vẫn nhờ học sinh tự đối chiếu) · mục 6 từ 10 lên 15 (test: kiểm tra đầu vào thích ứng, câu bù trong bài học hằng ngày, ôn ngắt quãng, xen kẽ). Các mục khác giữ nguyên |
 | 1.0.5 | 0,19 | 120 | Đổi so với 1.0.4: mục 1 từ 10 lên 15 (test: 116/120 câu trong kho được máy giải lại, 80 dạng bài sinh cũng vậy; 4 bài chứng minh và toàn bộ các bước giải do Claude đọc lại; 0 sai) · mục 5 giữ 10 (trắc nghiệm và điền đáp số đã chỉ ra lỗi cụ thể, tự luận thì chưa; gợi ý bước còn chung chung). Các mục khác giữ nguyên |
+| 1.0.6 | 1.854 câu | 120 | 254 câu biên soạn sẵn + 160 dạng bài sinh × 10. Không đổi điểm so với 1.0.5: mục 1 vẫn 15 (dạng mới có lời giải độc lập, 134 câu mới được tính lại hoặc đọc duyệt) · mục 5 vẫn 10 (134 câu mới chưa có lý do sai riêng cho từng phương án). Các mục khác giữ nguyên |
