@@ -13,8 +13,9 @@ import {
   Settings,
   Trophy
 } from "lucide-react";
-import { AppSettings, DatabaseState, Grade, SubmissionRecord, UpdateStatus, UserProfile } from "./types";
-import { bumpStreak, loadDatabase, loginUser, registerUser, rolloverXp, saveDatabase, todayStr } from "./services/storage";
+import { DatabaseState, Grade, SubmissionRecord, UpdateStatus, UserProfile } from "./types";
+import { bumpStreak, changePassword, loadDatabase,
+  loginUser, registerUser, rolloverXp, saveDatabase, todayStr } from "./services/storage";
 import { computeLevel, evaluateStudent } from "./engine/analytics";
 import { buildMistakeNotebook } from "./engine/mistakes";
 import { gapChapters } from "./engine/placement";
@@ -37,7 +38,7 @@ export const App: React.FC = () => {
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.6");
+  const [appVersion, setAppVersion] = useState("1.0.7");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -200,10 +201,11 @@ export const App: React.FC = () => {
     await saveDatabase(next);
   };
 
-  const handleUpdateSettings = async (settings: AppSettings) => {
-    const next: DatabaseState = { ...db, settings };
-    setDb(next);
-    await saveDatabase(next);
+  const handleChangePassword = async (input: { current: string; next: string; confirm: string }): Promise<string | null> => {
+    const res = await changePassword(db, currentUser.id, input);
+    if (!res.ok) return res.error;
+    setDb(res.db);
+    return null;
   };
 
   const handleCheckUpdates = async () => {
@@ -233,7 +235,7 @@ export const App: React.FC = () => {
     { id: "exam", label: "Kiểm tra & Viết tay", icon: ClipboardCheck },
     { id: "evaluation", label: "Đánh giá năng lực", icon: BarChart3 },
     { id: "leaderboard", label: "Bảng xếp hạng", icon: Trophy },
-    { id: "settings", label: "Hồ sơ & Cập nhật", icon: Settings }
+    { id: "settings", label: "Cài đặt", icon: Settings }
   ];
 
   return (
@@ -398,11 +400,10 @@ export const App: React.FC = () => {
           {tab === "settings" && (
             <SettingsPage
               user={currentUser}
-              settings={db.settings}
               appVersion={appVersion}
               updateStatus={updateStatus}
               onUpdateProfile={handleUpdateProfile}
-              onUpdateSettings={handleUpdateSettings}
+              onChangePassword={handleChangePassword}
               onCheckUpdates={handleCheckUpdates}
               onInstallUpdate={handleInstallUpdate}
             />
