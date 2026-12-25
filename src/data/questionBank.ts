@@ -971,6 +971,11 @@ const RAW_QUESTIONS: RawQ[] = [
   }
 ];
 
+/** Câu bổ sung theo chương trong thư mục bank, đã giải lại từng câu trước khi đưa vào. */
+const BANK_QUESTIONS: RawQ[] = Object.entries(import.meta.glob<RawQ[]>("./bank/*.json", { eager: true, import: "default" }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .flatMap(([, list]) => list);
+
 function commonMistakesOf(raw: RawQ): CommonMistake[] | undefined {
   if (raw.options && OPTION_MISTAKES[raw.id]) {
     return OPTION_MISTAKES[raw.id].flatMap((why, i) => (why ? [{ option: raw.options![i], why }] : []));
@@ -978,7 +983,7 @@ function commonMistakesOf(raw: RawQ): CommonMistake[] | undefined {
   return NUMBER_MISTAKES[raw.id]?.map(([value, why]) => ({ value, option: String(value), why }));
 }
 
-export const CURATED_QUESTIONS: Question[] = RAW_QUESTIONS.map((raw) => {
+export const CURATED_QUESTIONS: Question[] = [...RAW_QUESTIONS, ...BANK_QUESTIONS].map((raw) => {
   const ch = getChapterById(raw.cid);
   return {
     id: raw.id,
