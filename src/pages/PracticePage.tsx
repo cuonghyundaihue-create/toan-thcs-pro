@@ -20,7 +20,7 @@ import {
   UserProfile
 } from "../types";
 import { getChapterById, getChaptersByGrade } from "../data/curriculum";
-import { getQuestionsByFilter } from "../data/questionBank";
+import { CURATED_QUESTIONS, getQuestionsByFilter } from "../data/questionBank";
 import { generateQuestion } from "../engine/generator";
 import { gradeQuestion } from "../engine/grader";
 import { elapsedSeconds } from "../engine/daily";
@@ -180,7 +180,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900">Kho bài tập Dễ → Khó</h2>
           <p className="text-sm text-slate-500">
-            120+ bài biên soạn chuẩn GDPT 2018 + Bộ sinh bài toán tham số hóa không trùng lặp
+            {CURATED_QUESTIONS.length} bài biên soạn sẵn và 160 dạng bài tự ra số mới, theo chương trình GDPT 2018
           </p>
         </div>
         <button

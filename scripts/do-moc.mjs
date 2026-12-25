@@ -1,15 +1,30 @@
-// Đo mốc dữ liệu học tập: node scripts/do-moc.mjs
-// Chỉ tính nội dung học (câu hỏi, bài học, hình) trong src/data và public/content; không tính mã, thư viện hay ảnh giao diện.
-import fs from "node:fs";
-import path from "node:path";
+// Đo mốc: node scripts/do-moc.mjs
+// Mốc là 5.000 câu đã kiểm tra đúng (người dùng đồng ý ngày 25/12/2026, thay cho mốc 100 MB).
+// Cách đếm: mỗi câu biên soạn sẵn tính 1. Mỗi dạng bài sinh tự động chỉ tính tối đa 10 câu,
+// dù app sinh được nhiều hơn, vì đổi số trong cùng một dạng không làm kho phong phú thêm mãi.
+import { createServer } from "vite";
 
-const GOAL = 100_000_000;
-const size = (p) => {
-  if (!fs.existsSync(p)) return 0;
-  const stat = fs.statSync(p);
-  return stat.isDirectory() ? fs.readdirSync(p).reduce((sum, f) => sum + size(path.join(p, f)), 0) : stat.size;
-};
-const parts = ["src/data", "public/content"].map((p) => [p, size(p)]);
-const total = parts.reduce((sum, [, bytes]) => sum + bytes, 0);
-for (const [p, bytes] of parts) console.log(`${p}: ${bytes} byte`);
-console.log(`Tổng: ${(total / 1e6).toFixed(3)} MB / 100 MB (${((total / GOAL) * 100).toFixed(2)}%)`);
+const GOAL = 5000;
+const PER_FORM = 10;
+const server = await createServer({ configFile: false, appType: "custom", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true }, logLevel: "error" });
+try {
+  const { CURATED_QUESTIONS } = await server.ssrLoadModule("/src/data/questionBank.ts");
+  const { CURRICULUM_CHAPTERS } = await server.ssrLoadModule("/src/data/curriculum.ts");
+  const { generateQuestion, templatesOf } = await server.ssrLoadModule("/src/engine/generator.ts");
+  let forms = 0;
+  let made = 0;
+  for (const ch of CURRICULUM_CHAPTERS)
+    for (const d of [1, 2, 3, 4])
+      templatesOf(ch.id, d).forEach((_, form) => {
+        const prompts = new Set();
+        for (let i = 0; i < 400 && prompts.size < PER_FORM; i++) prompts.add(generateQuestion(ch.grade, ch.id, d, "mcq", form).prompt);
+        forms++;
+        made += prompts.size;
+      });
+  const total = CURATED_QUESTIONS.length + made;
+  console.log(`Câu biên soạn sẵn: ${CURATED_QUESTIONS.length}`);
+  console.log(`Dạng bài sinh tự động: ${forms} dạng, tính ${made} câu`);
+  console.log(`Tổng: ${total} / ${GOAL} câu (${((total / GOAL) * 100).toFixed(1)}%)`);
+} finally {
+  await server.close();
+}

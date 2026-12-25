@@ -1,6 +1,8 @@
 import { CommonMistake, Difficulty, Grade, Question, QuestionType, RubricCriterion } from "../types";
 import { CURRICULUM_CHAPTERS, getChapterById } from "../data/curriculum";
-import { MATH_TEMPLATES, randInt } from "../data/mathTemplates";
+import { MATH_TEMPLATES } from "../data/mathTemplates";
+import { MATH_TEMPLATES_2 } from "../data/mathTemplates2";
+import { randInt, type Level } from "../data/templateKit";
 
 /**
  * Bốn phương án: đáp số, các lỗi hay mắc, rồi mới tới số lân cận nếu còn thiếu.
@@ -34,15 +36,22 @@ function buildRubric(finalAns: string, keyStep: string, maxPoints: number): Rubr
 
 let sequence = randInt(0, 8999);
 
+/** Các dạng bài của một chương ở một mức, theo thứ tự thêm vào. */
+export function templatesOf(chapterId: string, difficulty: Difficulty): Level[] {
+  return [MATH_TEMPLATES, MATH_TEMPLATES_2].map((set) => set[chapterId][difficulty - 1]);
+}
+
 export function generateQuestion(
   grade: Grade,
   chapterId?: string,
   difficulty: Difficulty = 2,
-  type: QuestionType = "mcq"
+  type: QuestionType = "mcq",
+  form?: number // chọn sẵn một dạng; bỏ trống thì lấy ngẫu nhiên
 ): Question {
   const gradeChapters = CURRICULUM_CHAPTERS.filter((c) => c.grade === grade);
   const chapter = (chapterId && getChapterById(chapterId)) || gradeChapters[randInt(0, gradeChapters.length - 1)];
-  const made = MATH_TEMPLATES[chapter.id][difficulty - 1]();
+  const forms = templatesOf(chapter.id, difficulty);
+  const made = forms[form ?? randInt(0, forms.length - 1)]();
   const unit = made.unit ?? "";
   const format = (v: number) => `$${v}${unit}$`;
   const maxPoints = type === "essay" || type === "handwriting" ? 2 : 1;

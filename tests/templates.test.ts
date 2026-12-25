@@ -284,7 +284,7 @@ describe("Bài sinh tự động: 20 chương, 4 mức", () => {
     for (const d of LEVELS)
       it(`${ch.id} mức ${d}: đáp số khớp lời giải độc lập, phương án và lời giải hợp lệ`, () => {
         for (let i = 0; i < ROUNDS; i++) {
-          const q = generateQuestion(ch.grade, ch.id, d, "mcq");
+          const q = generateQuestion(ch.grade, ch.id, d, "mcq", 0);
           const label = `${q.prompt} → ${q.expectedNumeric}`;
           expect(SOLVERS[ch.id][d - 1](numbers(q.prompt), q.prompt), label).toBeCloseTo(q.expectedNumeric!, 6);
           expect(Number.isInteger(q.expectedNumeric), label).toBe(true);

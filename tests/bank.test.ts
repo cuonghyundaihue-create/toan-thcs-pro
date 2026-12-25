@@ -189,10 +189,13 @@ const DISPLAY: Record<string, () => string> = {
 /** Bài chứng minh thuần túy: không có đáp số để máy tính lại. */
 const PROOFS = ["g7c5-6", "g8c4-6", "g8c5-6", "g9c5-6"];
 
+/** Câu trong src/data/bank có mã dạng q-g6c1-t001 và được kiểm tra riêng ở bankFiles.test.ts. */
+const CORE = CURATED_QUESTIONS.filter((q) => !/-t\d+$/.test(q.id));
+
 describe("Kho câu biên soạn sẵn", () => {
   it("mọi câu đều được giải lại độc lập và khớp đáp án", () => {
     const missing: string[] = [];
-    for (const q of CURATED_QUESTIONS) {
+    for (const q of CORE) {
       const id = q.id.slice(2);
       if (NUMERIC[id]) expect(NUMERIC[id](), q.id).toBeCloseTo(q.expectedNumeric!, 6);
       else if (OPTION[id]) expect(OPTION[id](), q.id).toBe(q.correctOptionIndex);
@@ -204,14 +207,14 @@ describe("Kho câu biên soạn sẵn", () => {
   });
 
   it("trắc nghiệm: 4 phương án khác nhau, phương án đúng khớp đáp án, chấm đúng", () => {
-    for (const q of CURATED_QUESTIONS.filter((x) => x.type === "mcq")) {
+    for (const q of CORE.filter((x) => x.type === "mcq")) {
       expect(new Set(q.options).size, q.id).toBe(4);
       expect(q.options![q.correctOptionIndex!], q.id).toBe(q.finalAnswerDisplay);
     }
   });
 
   it("mỗi phương án sai đều có lý do riêng và hiện ra khi chọn", () => {
-    for (const q of CURATED_QUESTIONS.filter((x) => x.type === "mcq")) {
+    for (const q of CORE.filter((x) => x.type === "mcq")) {
       const notes = OPTION_MISTAKES[q.id];
       expect(notes, q.id).toHaveLength(4);
       q.options!.forEach((_, i) => {
@@ -224,7 +227,7 @@ describe("Kho câu biên soạn sẵn", () => {
   });
 
   it("điền đáp số: đáp án đúng được nhận, lỗi hay mắc được chỉ ra", () => {
-    for (const q of CURATED_QUESTIONS.filter((x) => x.type === "short_answer")) {
+    for (const q of CORE.filter((x) => x.type === "short_answer")) {
       for (const ok of q.acceptedAnswers!) expect(gradeQuestion(q, { userAnswerText: ok }).isCorrect, q.id).toBe(true);
       expect(NUMBER_MISTAKES[q.id]?.length, q.id).toBeGreaterThan(0);
       for (const [value, why] of NUMBER_MISTAKES[q.id]) {
@@ -236,9 +239,9 @@ describe("Kho câu biên soạn sẵn", () => {
   });
 
   it("ghi chú lỗi không trỏ tới câu không tồn tại và công thức hiển thị được", () => {
-    const ids = new Set(CURATED_QUESTIONS.map((q) => q.id));
+    const ids = new Set(CORE.map((q) => q.id));
     for (const id of [...Object.keys(OPTION_MISTAKES), ...Object.keys(NUMBER_MISTAKES)]) expect(ids.has(id), id).toBe(true);
-    const texts = CURATED_QUESTIONS.flatMap((q) => [
+    const texts = CORE.flatMap((q) => [
       q.prompt, q.finalAnswerDisplay, ...q.solutionSteps, ...(q.options ?? []), ...(q.commonMistakes ?? []).map((m) => m.why)
     ]);
     for (const text of texts) {

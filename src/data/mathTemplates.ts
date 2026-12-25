@@ -1,74 +1,12 @@
 /**
- * Dạng bài sinh tự động của môn Toán: mỗi chương có 4 dạng, đúng thứ tự
+ * Dạng bài sinh tự động của môn Toán: dạng thứ nhất của mỗi mức, đúng thứ tự
  * Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao.
  *
  * `w` là các đáp số sai mà học sinh hay ra, kèm lý do sai. Chúng vừa làm phương án nhiễu
  * vừa dùng để chỉ đúng chỗ sai. Giá trị trùng đáp số hoặc không phải số nguyên được tự loại.
  * Mỗi dạng có một lời giải độc lập trong `tests/templates.test.ts`; thêm dạng mới thì thêm cả lời giải.
  */
-export interface MadeProblem {
-  p: string; // đề bài
-  a: number; // đáp số
-  s: string[]; // các bước giải
-  key: string | number; // kết quả trung gian quan trọng
-  hint: string;
-  w: [number, string][];
-  unit?: string; // đơn vị viết trong công thức, ví dụ \text{ cm}
-  show?: string; // cách viết đáp số nếu khác `$a unit$`
-  diagramId?: string;
-}
-
-const t = String.raw;
-const CM = t`\text{ cm}`;
-const M = t`\text{ m}`;
-const M2 = t`\text{ m}^2`;
-const DEG = t`^\circ`;
-
-export function randInt(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-const R = randInt;
-const pick = <T>(list: readonly T[]): T => list[R(0, list.length - 1)];
-
-function gcd(a: number, b: number): number {
-  return b === 0 ? Math.abs(a) : gcd(b, a % b);
-}
-const lcm = (a: number, b: number) => Math.abs(a * b) / gcd(a, b);
-
-/** Lấy ngẫu nhiên tới khi thỏa điều kiện. Mọi dạng đều có rất nhiều bộ số hợp lệ nên vòng lặp luôn dừng sớm. */
-function until<T>(make: () => T, ok: (v: T) => boolean): T {
-  for (;;) {
-    const v = make();
-    if (ok(v)) return v;
-  }
-}
-const nonZero = (min: number, max: number) => until(() => R(min, max), (v) => v !== 0);
-/** Hai số khác nhau trong khoảng. */
-const two = (min: number, max: number) => until(() => [R(min, max), R(min, max)] as const, ([a, b]) => a !== b);
-
-/** Số hạng nối tiếp: 5 -> "+ 5", -5 -> "- 5". */
-const plus = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
-/** Hệ số đứng trước chữ: 1 -> "", -1 -> "-". */
-const co = (n: number) => (n === 1 ? "" : n === -1 ? "-" : String(n));
-const plusCo = (n: number) => (n < 0 ? `- ${co(-n)}` : `+ ${co(n)}`);
-/** Số âm đặt trong ngoặc khi thay vào biểu thức. */
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
-const vn = (n: number) => String(n).replace(".", "{,}");
-
-const TRIPLES = [
-  [3, 4, 5],
-  [5, 12, 13],
-  [8, 15, 17],
-  [7, 24, 25],
-  [20, 21, 29]
-] as const;
-function rightTriangle(): [number, number, number] {
-  const [a, b, c] = pick(TRIPLES);
-  const k = c <= 13 ? R(1, 4) : 1;
-  return Math.random() < 0.5 ? [a * k, b * k, c * k] : [b * k, a * k, c * k];
-}
-
-type Level = () => MadeProblem;
+import { CM, co, DEG, gcd, lcm, M, M2, nonZero, par, pick, plus, plusCo, R, rightTriangle, t, two, until, vn, type Level } from "./templateKit";
 
 export const MATH_TEMPLATES: Record<string, [Level, Level, Level, Level]> = {
   // ==================== LỚP 6 ====================

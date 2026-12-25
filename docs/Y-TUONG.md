@@ -6,16 +6,18 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 ## Ưu tiên
 
 1. **Bài học đầy đủ hơn.** Mỗi chương mới có 2 ví dụ mẫu; cần phủ hết các ý trong phần giới thiệu chương.
-2. **Mỗi mức có thêm dạng bài.** Hiện mỗi mức một dạng (`src/data/mathTemplates.ts`); thêm dạng thứ hai, thứ ba, kèm lời giải trong `tests/templates.test.ts`.
+2. **Lỗi hay mắc cho kho bổ sung.** Các câu trong `src/data/bank/` chưa có lý do sai cho từng phương án; thêm vào `src/data/questionMistakes.ts`.
 3. **Bản đồ kiến thức nền.** Nối mỗi chương với chương cần biết trước; sai nhiều thì gợi ý ôn đúng chỗ hổng.
 4. **Hình vẽ khớp đề.** Các hình hiện là hình minh họa chung. Vẽ theo số liệu của từng câu, thêm hình góc kề bù, tứ giác, tiếp tuyến, tứ giác nội tiếp.
 5. **Báo cáo tuần cho phụ huynh.** Một trang in được: số ngày học, chương tiến bộ, chương cần giúp.
 6. **Cài đặt chấm ảnh bằng AI** đang có ô nhập khóa nhưng chưa có chức năng phía sau. Làm thật hoặc bỏ ô này.
 7. **Máy đọc được đáp số dạng biểu thức** trong bài tự luận, để bớt phần học sinh tự đối chiếu.
 8. **Gợi ý riêng cho từng câu và chỉ ra lỗi trong bài tự luận.** Hiện gợi ý tầng 1 của câu biên soạn sẵn còn dùng chung một câu.
+9. **Dạng bài thứ ba cho mỗi mức**, kèm lời giải độc lập như `tests/templates2.test.ts`.
 
 ## Đã làm
 
+- **v1.0.6:** Dạng bài thứ hai cho mỗi mức (160 dạng); 134 câu biên soạn bổ sung.
 - **v1.0.5:** Chỉ ra lỗi sai cho mọi câu trắc nghiệm, điền đáp số trong kho; giải lại độc lập toàn bộ kho.
 - **v1.0.4:** Kiểm tra đầu vào và câu bù kiến thức nền; tự đối chiếu bài tự luận, viết tay; đề kiểm tra không lặp.
 - **v1.0.3:** 80 dạng bài sinh (20 chương × 4 mức) có kiểm tra đáp án độc lập; chỉ ra lỗi sai cụ thể; sao lưu và tự khôi phục dữ liệu học.
