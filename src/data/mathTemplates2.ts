@@ -11,7 +11,8 @@ export const MATH_TEMPLATES_2: Record<string, [Level, Level, Level, Level]> = {
   "g6-c1": [
     () => {
       const b = R(4, 12);
-      const [q, r] = [R(5, 25), R(1, b - 1)];
+      // Thương lớn hơn số dư, để hai số không bao giờ trùng nhau.
+      const [q, r] = [R(b, 25), R(1, b - 1)];
       return {
         p: t`Tìm số dư trong phép chia $${b * q + r}$ cho $${b}$.`,
         a: r,
