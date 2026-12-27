@@ -256,14 +256,14 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-900">
       {/* Sidebar */}
-      <aside className="w-full md:w-52 xl:w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 md:sticky top-0 md:h-screen overflow-y-auto">
+      <aside className="w-full md:w-60 xl:w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 md:sticky top-0 md:h-screen overflow-y-auto">
         <div>
           <div className="px-5 py-3 border-b border-slate-100 flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-base font-extrabold tracking-tight text-slate-900 leading-none">Toán THCS Pro</div>
+              <div className="text-base font-extrabold tracking-tight text-slate-900 leading-none whitespace-nowrap">Toán THCS Pro</div>
               <div className="text-[11px] font-bold text-indigo-600 mt-1">v{appVersion} • Lớp 6–9</div>
             </div>
           </div>
@@ -275,14 +275,14 @@ export const App: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => navigate(item.id)}
-                  className={`w-auto shrink-0 md:w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-bold transition ${
+                  className={`w-auto shrink-0 md:w-full flex items-center gap-2.5 px-3 py-1.5 xl:py-2 rounded-xl text-sm font-bold transition ${
                     active
                       ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span className="flex-1 text-left whitespace-nowrap md:whitespace-normal md:leading-snug">{item.label}</span>
+                  <span className="flex-1 text-left whitespace-nowrap" title={item.label}>{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
