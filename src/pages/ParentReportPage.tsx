@@ -3,6 +3,7 @@ import { createPortal, flushSync } from "react-dom";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Download, FileText, Printer, Users } from "lucide-react";
 import { Grade, SubmissionRecord, UserProfile } from "../types";
 import { MathText } from "../components/MathText";
+import { PaperDisclosure, PaperReportSection } from "../components/PaperReportSection";
 import {
   buildParentReport, ChapterStatus, formatDay, formatDuration, localDay,
   ParentReport, ReportItem, ReportPeriod
@@ -161,6 +162,7 @@ function PrintableReport({ report, user, note, includeDetails, createdAt }: {
           </table>
         ) : <p>Chưa có dữ liệu.</p>}
       </section>
+      <PaperReportSection submissions={report.submissions} printable />
       <section className="pr-keep">
         <h2>Gợi ý đồng hành cùng học sinh</h2>
         <ul>{report.recommendations.map((r, i) => <li key={i}>{r}</li>)}</ul>
@@ -443,6 +445,8 @@ export const ParentReportPage: React.FC<Props> = ({ user, submissions, onPractic
         <p className="text-xs text-slate-500 mt-3">Đánh giá khi chương có ít nhất 3 câu: từ 80% câu đúng là làm tốt; từ 60% đến dưới 80% là khá; dưới 60% là cần hỗ trợ.</p>
       </div>
 
+      <PaperReportSection submissions={report.submissions} />
+
       <div ref={detailRef} className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm scroll-mt-4" data-testid="report-detail">
         {!detail ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -473,6 +477,7 @@ export const ParentReportPage: React.FC<Props> = ({ user, submissions, onPractic
                     <span className="block text-xs text-slate-500 mt-1">{dateTime(sub.submittedAt)} · {sub.mode === "exam" ? "Kiểm tra" : "Luyện tập"} · {at.filter((a) => a.isCorrect).length}/{at.length} câu đúng · {num(at.reduce((n, a) => n + a.score, 0))}/{num(at.reduce((n, a) => n + a.maxScore, 0))} điểm · {formatDuration(sub.durationSeconds)} · {sub.xpEarned} XP</span>
                   </summary>
                   <div className="mt-3 space-y-2">
+                    {sub.paperExam && <PaperDisclosure sub={sub} />}
                     {at.map((a, i) => <ItemView key={i} item={{ submissionId: sub.id, submittedAt: sub.submittedAt, attempt: a }} />)}
                   </div>
                 </details>;

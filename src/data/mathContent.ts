@@ -3,6 +3,7 @@ import { generateQuestion } from "../engine/generator";
 import { Difficulty, MistakeItem, Question } from "../types";
 import { getChaptersByGrade } from "./curriculum";
 import { CURATED_QUESTIONS, getQuestionById } from "./questionBank";
+import { paperQuestionById } from "./paperExams";
 
 /**
  * Câu tự luận / viết tay có đúng một đáp số nên có thể hỏi nhanh bằng ô điền đáp số.
@@ -59,6 +60,8 @@ export const mathContent: ContentSource = {
       type ?? (Math.random() < 0.5 ? "mcq" : "short_answer")
     ),
   questionForMistake: (item: MistakeItem) => {
+    // Câu tự luận của kho đề được ôn lại trong Sổ tay câu sai, không thay bằng câu khác.
+    if (paperQuestionById(item.questionId)) return null;
     const curated = getQuestionById(item.questionId);
     if (curated) return toQuickQuestion(curated);
     const type = item.type === "mcq" ? "mcq" : "short_answer";

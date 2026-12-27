@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, CloudDownload, KeyRound, RefreshCw, Save, Shield, Sparkles, User } from "lucide-react";
 import { Grade, UpdateStatus, UserProfile } from "../types";
+import { VisionSettings } from "../components/VisionSettings";
 
 interface SettingsPageProps {
   user: UserProfile;
@@ -13,12 +14,13 @@ interface SettingsPageProps {
   onInstallUpdate: () => void;
 }
 
-type Section = "account" | "password" | "update";
+type Section = "account" | "password" | "ai" | "update";
 const EMPTY_PW = { current: "", next: "", confirm: "" };
 
 const SECTIONS: { id: Section; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "account", label: "Tài khoản", icon: User },
   { id: "password", label: "Đổi mật khẩu", icon: KeyRound },
+  { id: "ai", label: "AI chấm ảnh", icon: Sparkles },
   { id: "update", label: "Cập nhật", icon: CloudDownload }
 ];
 
@@ -149,7 +151,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Có gì mới ở từng bản
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
-            <strong>v1.0.8 (27/12/2026):</strong> <strong>Phòng thí nghiệm Toán</strong> với 6 mô hình hình học và đồ thị tương tác cho lớp 6–9, kèm thử thách khám phá. <strong>Báo cáo cho phụ huynh</strong> theo tuần và tháng, xem được chi tiết từng bài, in hoặc lưu thành PDF.
+            <strong>v1.0.9 (27/12/2026):</strong> <strong>Kho đề thi chọn lọc</strong> gồm 33 đề lớp 6–9, có lời giải và barem từng ý. <strong>Làm bài ra giấy</strong>, chụp hoặc tải ảnh lên để chấm bằng AI hay chấm ngoại tuyến; kết quả được lưu vào lịch sử, Sổ tay câu sai và Báo cáo phụ huynh.</div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80"><strong>v1.0.8 (27/12/2026):</strong> <strong>Phòng thí nghiệm Toán</strong> với 6 mô hình hình học và đồ thị tương tác cho lớp 6–9, kèm thử thách khám phá. <strong>Báo cáo cho phụ huynh</strong> theo tuần và tháng, xem được chi tiết từng bài, in hoặc lưu thành PDF.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.7 (25/12/2026):</strong> Mục <strong>Cài đặt</strong> mới gồm Tài khoản, <strong>Đổi mật khẩu</strong> và Cập nhật, có ghi số phiên bản đang dùng. Bỏ ô nhập khóa AI vì chưa có chức năng phía sau.
@@ -216,6 +219,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           <Save className="w-4 h-4" /> Đổi mật khẩu
         </button>
       </form>
+      )}
+
+      {section === "ai" && (
+        <section className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-indigo-600" /> AI chấm ảnh bài làm trên giấy
+          </h3>
+          <div className="max-w-xl"><VisionSettings /></div>
+        </section>
       )}
 
       {/* Tài khoản */}

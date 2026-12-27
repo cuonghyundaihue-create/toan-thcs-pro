@@ -4,6 +4,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { autoUpdater } from "electron-updater";
 import { readStore, writeStore } from "./dataStore";
+import { registerVision } from "./vision";
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -108,6 +109,16 @@ function createWindow() {
     }
   });
 
+  const ownWindow = mainWindow;
+  mainWindow.webContents.session.setPermissionRequestHandler((wc, permission, callback, details) => {
+    if (permission === "media") {
+      const types = (details as Electron.MediaAccessPermissionRequest).mediaTypes || [];
+      callback(wc === ownWindow.webContents && types.length > 0 && types.every((t) => t === "video"));
+      return;
+    }
+    callback(wc === ownWindow.webContents && permission !== "geolocation");
+  });
+
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     electronShell.openExternal(url);
     return { action: "deny" };
@@ -135,6 +146,7 @@ app.whenReady().then(() => {
     fs.writeFileSync(filePath, Buffer.from(base64, "base64"));
     return filePath;
   });
+  registerVision(() => mainWindow);
   ipcMain.handle("app:getVersion", () => app.getVersion());
   let reportBusy = false;
   ipcMain.handle("report:export", async (event, action: unknown, filename: unknown) => {

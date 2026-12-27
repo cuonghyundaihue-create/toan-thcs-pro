@@ -6,6 +6,7 @@ import {
   SubmissionRecord
 } from "../types";
 import { getQuestionById } from "../data/questionBank";
+import { paperQuestionById } from "../data/paperExams";
 import { generateQuestion } from "./generator";
 
 const DAY_MS = 86400000;
@@ -167,7 +168,7 @@ export function buildMistakeNotebook(
  * Nếu là câu sinh động không còn trong bộ nhớ → sinh câu tương đương cùng chương & mức độ nhưng giữ ID gốc để đánh dấu khắc phục.
  */
 export function resolveReviewQuestion(item: MistakeItem): Question {
-  const curated = getQuestionById(item.questionId);
+  const curated = getQuestionById(item.questionId) || paperQuestionById(item.questionId);
   if (curated) return curated;
 
   const fresh = generateQuestion(item.grade, item.chapterId, item.difficulty, item.type);

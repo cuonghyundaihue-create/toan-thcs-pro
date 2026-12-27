@@ -35,6 +35,7 @@ interface ExamPageProps {
   initialGrade?: Grade;
   initialChapterId?: string;
   onRecordSubmission: (sub: SubmissionRecord) => void;
+  onOpenLibrary?: () => void;
 }
 
 const EXAM_PRESETS: { kind: ExamKind; title: string; minutes: number; count: number; desc: string; badge: string }[] = [
@@ -84,7 +85,8 @@ export const ExamPage: React.FC<ExamPageProps> = ({
   submissions,
   initialGrade,
   initialChapterId,
-  onRecordSubmission
+  onRecordSubmission,
+  onOpenLibrary
 }) => {
   const [grade, setGrade] = useState<Grade>(initialGrade || user.grade);
   const chapters = getChaptersByGrade(grade);
@@ -501,6 +503,16 @@ export const ExamPage: React.FC<ExamPageProps> = ({
           </select>
         </div>
       </div>
+
+      {onOpenLibrary && (
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-extrabold text-indigo-900">Kho đề thi chọn lọc và chấm bài trên giấy</p>
+            <p className="text-sm text-indigo-800">33 đề cho lớp 6–9, có lời giải và barem. Làm bài ra giấy rồi nộp ảnh để chấm điểm.</p>
+          </div>
+          <button type="button" onClick={onOpenLibrary} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white">Mở kho đề thi</button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {EXAM_PRESETS.map((preset) => (

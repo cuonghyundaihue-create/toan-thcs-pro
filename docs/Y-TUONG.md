@@ -16,6 +16,7 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 ## Đã làm
 
 - **v1.0.8:** Phòng thí nghiệm hình học và đồ thị tương tác; báo cáo tuần/tháng cho phụ huynh, in và xuất PDF.
+- **v1.0.9:** Kho 33 đề thi chọn lọc lớp 6–9; làm bài ra giấy, chụp hoặc tải ảnh để chấm bằng AI hay chấm ngoại tuyến.
 - **v1.0.7:** Mục Cài đặt có đổi mật khẩu, cập nhật, số phiên bản; bỏ ô khóa AI chưa dùng được.
 - **v1.0.6:** Dạng bài thứ hai cho mỗi mức (160 dạng); 134 câu biên soạn bổ sung.
 - **v1.0.5:** Chỉ ra lỗi sai cho mọi câu trắc nghiệm, điền đáp số trong kho; giải lại độc lập toàn bộ kho.

@@ -30,6 +30,7 @@ import { RubricSelfCheck } from "../components/RubricSelfCheck";
 import { gradeQuestion } from "../engine/grader";
 import { elapsedSeconds } from "../engine/daily";
 import { resolveReviewQuestion } from "../engine/mistakes";
+import { PaperViewer } from "../components/PaperImages";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
 import { EssayEditor } from "../components/EssayEditor";
@@ -39,6 +40,7 @@ import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
 interface MistakeNotebookPageProps {
   user: UserProfile;
   notebook: MistakeNotebookSummary;
+  submissions?: SubmissionRecord[];
   onRecordSubmission: (sub: SubmissionRecord) => void;
   onPracticeChapter: (grade: Grade, chapterId: string) => void;
 }
@@ -46,6 +48,7 @@ interface MistakeNotebookPageProps {
 export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
   user,
   notebook,
+  submissions = [],
   onRecordSubmission,
   onPracticeChapter
 }) => {
@@ -570,6 +573,23 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
                 <div className="text-sm font-semibold text-slate-900 leading-relaxed">
                   <MathText text={item.prompt} />
                 </div>
+
+                {(() => {
+                  const source = submissions
+                    .filter((s) => s.userId === user.id && s.paperExam && s.attempts.some((a) => a.questionId === item.questionId && !a.isCorrect))
+                    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
+                  if (!source?.paperExam) return null;
+                  const a = source.attempts.find((x) => x.questionId === item.questionId)!;
+                  return (
+                    <details className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs">
+                      <summary className="cursor-pointer font-bold text-indigo-700">Bài thi trên giấy: {source.title} · {String(a.score).replace(".", ",")}/{String(a.maxScore).replace(".", ",")} điểm</summary>
+                      <div className="mt-2 space-y-2">
+                        <p><MathText text={a.feedback} /></p>
+                        <PaperViewer images={source.paperExam.images} />
+                      </div>
+                    </details>
+                  );
+                })()}
 
                 {item.lastUserAnswer && item.status === "active" && (
                   <div className="text-xs text-rose-600">

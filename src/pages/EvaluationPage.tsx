@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Grade, QUESTION_TYPE_LABELS, StudentEvaluation, SubmissionRecord, UserProfile } from "../types";
 import { MathText } from "../components/MathText";
+import { PaperResultView } from "../components/PaperResultView";
 
 interface EvaluationPageProps {
   user: UserProfile;
@@ -45,7 +46,9 @@ export const EvaluationPage: React.FC<EvaluationPageProps> = ({
 
   const wrongAttempts = userSubs.flatMap((s) => s.attempts.filter((a) => !a.isCorrect));
   const handwritingAttempts = userSubs.flatMap((s) =>
-    s.attempts.filter((a) => a.handwritingImages && a.handwritingImages.length > 0)
+    s.attempts
+      .filter((a) => (a.handwritingImages && a.handwritingImages.length > 0) || s.paperExam)
+      .map((a) => s.paperExam ? { ...a, handwritingImages: s.paperExam.images } : a)
   );
 
   return (
@@ -214,7 +217,8 @@ export const EvaluationPage: React.FC<EvaluationPageProps> = ({
                     </button>
                     {open && (
                       <div className="p-4 space-y-3 bg-white border-t border-slate-200">
-                        {sub.attempts.map((a, idx) => (
+                        {sub.paperExam && <PaperResultView sub={sub} />}
+                        {!sub.paperExam && sub.attempts.map((a, idx) => (
                           <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 text-xs space-y-1.5">
                             <div className="flex items-center justify-between">
                               <span className="font-bold text-slate-800 flex items-center gap-1.5">

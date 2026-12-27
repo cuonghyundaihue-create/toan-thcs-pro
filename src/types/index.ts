@@ -152,6 +152,7 @@ export interface SubmissionRecord {
   totalQuestions: number;
   xpEarned: number;
   attempts: QuestionAttempt[];
+  paperExam?: import("../engine/paperExam").PaperResult;
 }
 
 export type PlacementLevel = "solid" | "good" | "review" | "gap";
@@ -291,6 +292,10 @@ declare global {
       verifyPassword: (password: string, hash: string, salt: string) => Promise<boolean>;
       saveHandwriting: (id: string, dataUrl: string) => Promise<string>;
       exportReport?: (action: "pdf" | "print", filename: string) => Promise<{ ok: boolean; canceled?: boolean; error?: string }>;
+      visionStatus?: () => Promise<import("../engine/visionGrading").VisionStatus[]>;
+      visionSave?: (input: import("../engine/visionGrading").VisionConfigInput) => Promise<{ ok: boolean; error?: string; status?: import("../engine/visionGrading").VisionStatus[] }>;
+      visionDelete?: (provider: import("../engine/visionGrading").VisionProvider) => Promise<import("../engine/visionGrading").VisionStatus[]>;
+      visionGrade?: (request: import("../engine/visionGrading").VisionRequest) => Promise<import("../engine/visionGrading").VisionResponse>;
       getVersion: () => Promise<string>;
       checkForUpdates: () => Promise<{ ok: boolean; error?: string; mode?: string }>;
       installUpdateNow: () => Promise<void>;

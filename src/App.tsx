@@ -11,6 +11,7 @@ import {
   Flame,
   GraduationCap,
   LayoutDashboard,
+  Library,
   LogOut,
   Settings,
   Trophy
@@ -33,16 +34,17 @@ import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { MathLabPage } from "./pages/MathLabPage";
 import { ParentReportPage } from "./pages/ParentReportPage";
+import { ExamLibraryPage } from "./pages/ExamLibraryPage";
 import { UpdateBanner } from "./components/UpdateBanner";
 
-type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings" | "lab" | "report";
+type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings" | "lab" | "report" | "library";
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.8");
+  const [appVersion, setAppVersion] = useState("1.0.9");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -164,7 +166,7 @@ export const App: React.FC = () => {
   };
 
   const handleRecordSubmission = async (sub: SubmissionRecord) => {
-    const hasHandwriting = sub.attempts.some((a) => a.handwritingImages && a.handwritingImages.length > 0);
+    const hasHandwriting = Boolean(sub.paperExam?.images.length) || sub.attempts.some((a) => a.handwritingImages && a.handwritingImages.length > 0);
     // Bài tự luận được tự đối chiếu sau khi nộp: cùng mã thì thay bản cũ và chỉ cộng phần chênh lệch
     const prev = db.submissions.find((s) => s.id === sub.id);
     const nextSubs = prev ? db.submissions.map((s) => (s.id === sub.id ? sub : s)) : [sub, ...db.submissions];
@@ -192,6 +194,12 @@ export const App: React.FC = () => {
     });
 
     const next: DatabaseState = { ...db, users: updatedUsers, submissions: nextSubs };
+    if (sub.paperExam) {
+      // Lưu thành công mới cập nhật giao diện; nếu lỗi, học sinh vẫn giữ được ảnh để thử lại.
+      await saveDatabase(next);
+      setDb(next);
+      return;
+    }
     setDb(next);
     await saveDatabase(next);
   };
@@ -238,6 +246,7 @@ export const App: React.FC = () => {
     { id: "practice", label: "Kho bài tập", icon: Dumbbell },
     { id: "mistakes", label: "Sổ tay câu sai", icon: BookMarked, badge: mistakeNotebook.activeMistakes.length },
     { id: "exam", label: "Kiểm tra & Viết tay", icon: ClipboardCheck },
+    { id: "library", label: "Kho đề thi chọn lọc", icon: Library },
     { id: "evaluation", label: "Đánh giá năng lực", icon: BarChart3 },
     { id: "report", label: "Báo cáo phụ huynh", icon: FileText },
     { id: "leaderboard", label: "Bảng xếp hạng", icon: Trophy },
@@ -273,7 +282,7 @@ export const App: React.FC = () => {
                   }`}
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span className="flex-1 text-left truncate">{item.label}</span>
+                  <span className="flex-1 text-left whitespace-nowrap md:whitespace-normal md:leading-snug">{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
@@ -368,6 +377,7 @@ export const App: React.FC = () => {
           {tab === "mistakes" && (
             <MistakeNotebookPage
               user={currentUser}
+              submissions={db.submissions}
               notebook={mistakeNotebook}
               onRecordSubmission={handleRecordSubmission}
               onPracticeChapter={(grade, chapterId) => navigate("practice", { grade, chapterId })}
@@ -390,6 +400,16 @@ export const App: React.FC = () => {
               initialGrade={navPayload.grade}
               initialChapterId={navPayload.chapterId}
               onRecordSubmission={handleRecordSubmission}
+              onOpenLibrary={() => navigate("library")}
+            />
+          )}
+          {tab === "library" && (
+            <ExamLibraryPage
+              key={"library-" + currentUser.id}
+              user={currentUser}
+              submissions={db.submissions}
+              onRecordSubmission={handleRecordSubmission}
+              onNavigate={navigate}
             />
           )}
           {tab === "evaluation" && (

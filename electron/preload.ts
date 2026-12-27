@@ -12,6 +12,10 @@ contextBridge.exposeInMainWorld("mathApp", {
     ipcRenderer.invoke("handwriting:save", id, dataUrl),
   exportReport: (action: "pdf" | "print", filename: string): Promise<{ ok: boolean; canceled?: boolean; error?: string }> =>
     ipcRenderer.invoke("report:export", action, filename),
+  visionStatus: () => ipcRenderer.invoke("vision:status"),
+  visionSave: (input: unknown) => ipcRenderer.invoke("vision:save", input),
+  visionDelete: (provider: unknown) => ipcRenderer.invoke("vision:delete", provider),
+  visionGrade: (request: unknown) => ipcRenderer.invoke("vision:grade", request),
   getVersion: (): Promise<string> => ipcRenderer.invoke("app:getVersion"),
   checkForUpdates: (): Promise<{ ok: boolean; error?: string; mode?: string }> =>
     ipcRenderer.invoke("updater:check"),
