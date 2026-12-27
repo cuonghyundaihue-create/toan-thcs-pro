@@ -4,6 +4,7 @@ import { Chapter, Grade, UserProfile } from "../types";
 import { getChaptersByGrade } from "../data/curriculum";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
+import { labForChapter } from "./MathLabPage";
 
 interface CurriculumPageProps {
   user: UserProfile;
@@ -12,6 +13,7 @@ interface CurriculumPageProps {
   onCompleteLesson: (chapterId: string) => void;
   onStartPractice: (grade: Grade, chapterId: string) => void;
   onStartChapterExam: (grade: Grade, chapterId: string) => void;
+  onOpenLab?: (chapterId: string) => void;
 }
 
 export const CurriculumPage: React.FC<CurriculumPageProps> = ({
@@ -20,7 +22,8 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
   initialChapterId,
   onCompleteLesson,
   onStartPractice,
-  onStartChapterExam
+  onStartChapterExam,
+  onOpenLab
 }) => {
   const [selectedGrade, setSelectedGrade] = useState<Grade>(initialGrade || user.grade);
   const chapters = getChaptersByGrade(selectedGrade);
@@ -43,6 +46,14 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
             <ArrowLeft className="w-4 h-4" /> Quay lại danh sách Lớp {activeChapter.grade}
           </button>
           <div className="flex flex-wrap items-center gap-2">
+            {onOpenLab && labForChapter(activeChapter.id) && (
+              <button
+                onClick={() => onOpenLab(activeChapter.id)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold transition"
+              >
+                Mở mô hình tương tác
+              </button>
+            )}
             <button
               onClick={() => onStartPractice(activeChapter.grade, activeChapter.id)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition"

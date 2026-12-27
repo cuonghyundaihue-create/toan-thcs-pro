@@ -99,6 +99,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, evaluation, 
         </div>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" onClick={() => onNavigate("lab")}
+          className="text-left rounded-2xl bg-white border border-indigo-200 p-4 shadow-sm hover:border-indigo-400 hover:shadow-md transition flex items-center justify-between gap-3">
+          <span>
+            <span className="block text-sm font-extrabold text-indigo-700">Phòng thí nghiệm Toán <span className="ml-1 text-[11px] bg-indigo-100 rounded-full px-2 py-0.5">Mới</span></span>
+            <span className="block text-xs text-slate-600 mt-1">Kéo hình học và thay đổi đồ thị để khám phá kiến thức.</span>
+          </span>
+          <ArrowRight className="w-4 h-4 text-indigo-600 shrink-0" />
+        </button>
+        <button type="button" onClick={() => onNavigate("report")}
+          className="text-left rounded-2xl bg-white border border-slate-200 p-4 shadow-sm hover:border-indigo-400 hover:shadow-md transition flex items-center justify-between gap-3">
+          <span>
+            <span className="block text-sm font-extrabold text-indigo-700">Báo cáo cho phụ huynh <span className="ml-1 text-[11px] bg-indigo-100 rounded-full px-2 py-0.5">Mới</span></span>
+            <span className="block text-xs text-slate-600 mt-1">Xem tiến độ tuần, tháng và xuất báo cáo PDF.</span>
+          </span>
+          <ArrowRight className="w-4 h-4 text-indigo-600 shrink-0" />
+        </button>
+      </div>
+
       {/* 4 Clickable KPI Cards (Có tổng là có chi tiết) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[

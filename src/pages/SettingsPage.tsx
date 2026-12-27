@@ -149,6 +149,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Có gì mới ở từng bản
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.8 (27/12/2026):</strong> <strong>Phòng thí nghiệm Toán</strong> với 6 mô hình hình học và đồ thị tương tác cho lớp 6–9, kèm thử thách khám phá. <strong>Báo cáo cho phụ huynh</strong> theo tuần và tháng, xem được chi tiết từng bài, in hoặc lưu thành PDF.
+          </div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.7 (25/12/2026):</strong> Mục <strong>Cài đặt</strong> mới gồm Tài khoản, <strong>Đổi mật khẩu</strong> và Cập nhật, có ghi số phiên bản đang dùng. Bỏ ô nhập khóa AI vì chưa có chức năng phía sau.
           </div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">

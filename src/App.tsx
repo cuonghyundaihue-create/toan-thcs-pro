@@ -5,6 +5,8 @@ import {
   BookOpen,
   CalendarCheck,
   ClipboardCheck,
+  Compass,
+  FileText,
   Dumbbell,
   Flame,
   GraduationCap,
@@ -29,16 +31,18 @@ import { ExamPage } from "./pages/ExamPage";
 import { EvaluationPage } from "./pages/EvaluationPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { MathLabPage } from "./pages/MathLabPage";
+import { ParentReportPage } from "./pages/ParentReportPage";
 import { UpdateBanner } from "./components/UpdateBanner";
 
-type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings";
+type NavTab = "dashboard" | "daily" | "curriculum" | "practice" | "mistakes" | "exam" | "evaluation" | "leaderboard" | "settings" | "lab" | "report";
 
 export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
   const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.7");
+  const [appVersion, setAppVersion] = useState("1.0.8");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -230,20 +234,22 @@ export const App: React.FC = () => {
     { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
     { id: "daily", label: "Bài học hôm nay", icon: CalendarCheck },
     { id: "curriculum", label: "Lộ trình Lớp 6–9", icon: BookOpen },
+    { id: "lab", label: "Phòng thí nghiệm", icon: Compass },
     { id: "practice", label: "Kho bài tập", icon: Dumbbell },
     { id: "mistakes", label: "Sổ tay câu sai", icon: BookMarked, badge: mistakeNotebook.activeMistakes.length },
     { id: "exam", label: "Kiểm tra & Viết tay", icon: ClipboardCheck },
     { id: "evaluation", label: "Đánh giá năng lực", icon: BarChart3 },
+    { id: "report", label: "Báo cáo phụ huynh", icon: FileText },
     { id: "leaderboard", label: "Bảng xếp hạng", icon: Trophy },
     { id: "settings", label: "Cài đặt", icon: Settings }
   ];
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-900">
       {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 sticky top-0 h-screen">
+      <aside className="w-full md:w-52 xl:w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 md:sticky top-0 md:h-screen overflow-y-auto">
         <div>
-          <div className="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
+          <div className="px-5 py-3 border-b border-slate-100 flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
               <GraduationCap className="w-6 h-6" />
             </div>
@@ -253,14 +259,14 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          <nav className="p-3 space-y-1">
+          <nav className="p-2 flex overflow-x-auto md:block gap-1 md:p-3 md:space-y-0.5">
             {navItems.map((item) => {
               const active = tab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => navigate(item.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
+                  className={`w-auto shrink-0 md:w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-bold transition ${
                     active
                       ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -284,8 +290,8 @@ export const App: React.FC = () => {
         </div>
 
         {/* Bottom Profile Card */}
-        <div className="p-4 border-t border-slate-100 space-y-3">
-          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
+        <div className="p-3 border-t border-slate-100 space-y-2">
+          <div className="hidden md:block rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
             <div className="flex items-center gap-2.5">
               <div
                 className="w-9 h-9 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0"
@@ -318,7 +324,7 @@ export const App: React.FC = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-6 lg:p-8 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-3 sm:p-6 lg:p-8 overflow-y-auto">
         <div className="max-w-6xl mx-auto">
           {tab === "dashboard" && (
             <DashboardPage
@@ -356,6 +362,7 @@ export const App: React.FC = () => {
               onCompleteLesson={handleCompleteLesson}
               onStartPractice={(grade, chapterId) => navigate("practice", { grade, chapterId })}
               onStartChapterExam={(grade, chapterId) => navigate("exam", { grade, chapterId })}
+              onOpenLab={(chapterId) => navigate("lab", { chapterId })}
             />
           )}
           {tab === "mistakes" && (
@@ -392,6 +399,23 @@ export const App: React.FC = () => {
               submissions={db.submissions}
               initialDrilldown={navPayload.drilldown}
               onPracticeWeakness={(grade, chapterId) => navigate("practice", { grade, chapterId })}
+            />
+          )}
+          {tab === "lab" && (
+            <MathLabPage
+              key={"lab-" + currentUser.id + "-" + (navPayload.chapterId || "all")}
+              user={currentUser}
+              initialChapterId={navPayload.chapterId}
+              onPractice={(grade, chapterId) => navigate("practice", { grade, chapterId })}
+              onOpenLesson={(grade, chapterId) => navigate("curriculum", { grade, chapterId })}
+            />
+          )}
+          {tab === "report" && (
+            <ParentReportPage
+              key={"report-" + currentUser.id}
+              user={currentUser}
+              submissions={db.submissions}
+              onPractice={(grade, chapterId) => navigate("practice", { grade, chapterId })}
             />
           )}
           {tab === "leaderboard" && (

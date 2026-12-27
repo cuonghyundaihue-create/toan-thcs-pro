@@ -10,6 +10,8 @@ contextBridge.exposeInMainWorld("mathApp", {
     ipcRenderer.invoke("auth:verify", password, hash, salt),
   saveHandwriting: (id: string, dataUrl: string): Promise<string> =>
     ipcRenderer.invoke("handwriting:save", id, dataUrl),
+  exportReport: (action: "pdf" | "print", filename: string): Promise<{ ok: boolean; canceled?: boolean; error?: string }> =>
+    ipcRenderer.invoke("report:export", action, filename),
   getVersion: (): Promise<string> => ipcRenderer.invoke("app:getVersion"),
   checkForUpdates: (): Promise<{ ok: boolean; error?: string; mode?: string }> =>
     ipcRenderer.invoke("updater:check"),

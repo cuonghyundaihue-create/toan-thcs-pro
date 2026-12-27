@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { captureV108 } from "./capture-v108.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME =
@@ -13,9 +14,12 @@ const PORT = 4179;
 const URL = `http://127.0.0.1:${PORT}`;
 const OUT_DIR = path.join(ROOT, "screenshots");
 
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
 const server = spawn("npx", ["vite", "preview", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], {
   cwd: ROOT,
-  stdio: "pipe"
+  stdio: "pipe",
+  detached: true
 });
 
 async function waitForServer(url, timeoutMs = 15000) {
@@ -42,6 +46,9 @@ try {
 
   const consoleErrors = [];
   page.on("pageerror", (err) => consoleErrors.push(err.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text() + " " + (msg.location().url || ""));
+  });
 
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(600);
@@ -106,14 +113,16 @@ try {
   await page.screenshot({ path: path.join(OUT_DIR, "07-leaderboard.png") });
 
   // Settings & Auto-update
-  await page.getByRole("button", { name: "Hồ sơ & Cập nhật" }).click();
+  await page.getByRole("button", { name: "Cài đặt", exact: true }).click();
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(OUT_DIR, "08-settings-update.png") });
 
+  await captureV108(page, path.join(OUT_DIR, "v1.0.8"));
+
   await browser.close();
-  console.log("SCREENSHOTS_CAPTURED: 9");
+  console.log("SCREENSHOTS_CAPTURED: 22");
   console.log("PAGE_ERRORS:", consoleErrors.length, consoleErrors);
   if (consoleErrors.length > 0) process.exitCode = 1;
 } finally {
-  server.kill("SIGTERM");
+  try { process.kill(-server.pid, "SIGTERM"); } catch { server.kill("SIGTERM"); }
 }

@@ -33,3 +33,95 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+.lab-handle:focus-visible {
+  stroke: #f59e0b;
+  stroke-width: 5;
+}
+
+#report-print-root {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 13mm;
+}
+
+@media print {
+  body:has(#report-print-root) > :not(#report-print-root) {
+    display: none !important;
+  }
+  body:has(#report-print-root) {
+    background: white !important;
+  }
+  #report-print-root {
+    display: block;
+  }
+  .printable-report {
+    color: #0f172a;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: white;
+  }
+  .printable-report .pr-header {
+    border-bottom: 3px solid #4f46e5;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .printable-report .pr-brand {
+    color: #4338ca;
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: .06em;
+  }
+  .printable-report h1 {
+    font-size: 19pt;
+    font-weight: 800;
+    margin: 5px 0;
+  }
+  .printable-report h2 {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #312e81;
+    margin: 16px 0 7px;
+    break-after: avoid;
+  }
+  .printable-report table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  .printable-report th,
+  .printable-report td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .printable-report th {
+    background: #eef2ff;
+    font-weight: 700;
+  }
+  .printable-report thead { display: table-header-group; }
+  .printable-report tr,
+  .printable-report .pr-keep,
+  .printable-report .pr-question {
+    break-inside: avoid;
+  }
+  .printable-report .pr-headline { margin-bottom: 12px; font-weight: 600; }
+  .printable-report ul { padding-left: 20px; list-style: disc; }
+  .printable-report .pr-question {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  .printable-report .katex { font-size: 1em; }
+  .printable-report .pr-footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 8.5pt;
+  }
+}

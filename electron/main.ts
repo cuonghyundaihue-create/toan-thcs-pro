@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell as electronShell } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, shell as electronShell } from "electron";
 import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -136,6 +136,47 @@ app.whenReady().then(() => {
     return filePath;
   });
   ipcMain.handle("app:getVersion", () => app.getVersion());
+  let reportBusy = false;
+  ipcMain.handle("report:export", async (event, action: unknown, filename: unknown) => {
+    const win = mainWindow;
+    if (!win || win.isDestroyed() || event.sender !== win.webContents) {
+      return { ok: false, error: "Không thể xuất báo cáo từ cửa sổ này." };
+    }
+    if (reportBusy) return { ok: false, error: "Đang xuất một báo cáo khác." };
+    reportBusy = true;
+    try {
+      if (action === "print") {
+        return await new Promise((resolve) => {
+          win.webContents.print({ printBackground: true, pageSize: "A4" }, (success, reason) => {
+            if (success) resolve({ ok: true });
+            else if (/cancel/i.test(reason || "")) resolve({ ok: false, canceled: true });
+            else resolve({ ok: false, error: "Không thể in báo cáo. Vui lòng kiểm tra máy in." });
+          });
+        });
+      }
+      if (action !== "pdf") return { ok: false, error: "Yêu cầu xuất báo cáo không hợp lệ." };
+      const safeName = typeof filename === "string" && /^[A-Za-z0-9_-]+\.pdf$/.test(filename)
+        ? filename : "Bao-cao-hoc-tap.pdf";
+      const choice = await dialog.showSaveDialog(win, {
+        title: "Lưu báo cáo học tập",
+        defaultPath: path.join(app.getPath("documents"), safeName),
+        filters: [{ name: "Tệp PDF", extensions: ["pdf"] }]
+      });
+      if (choice.canceled || !choice.filePath) return { ok: false, canceled: true };
+      const data = await win.webContents.printToPDF({
+        printBackground: true,
+        pageSize: "A4",
+        preferCSSPageSize: true,
+        displayHeaderFooter: false
+      });
+      await fs.promises.writeFile(choice.filePath, data);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Không thể lưu hoặc in báo cáo. Vui lòng thử lại." };
+    } finally {
+      reportBusy = false;
+    }
+  });
   ipcMain.handle("updater:check", async () => {
     if (!app.isPackaged) {
       sendUpdateStatus({

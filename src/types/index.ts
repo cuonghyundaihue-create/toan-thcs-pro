@@ -290,6 +290,7 @@ declare global {
       hashPassword: (password: string, salt?: string) => Promise<{ hash: string; salt: string }>;
       verifyPassword: (password: string, hash: string, salt: string) => Promise<boolean>;
       saveHandwriting: (id: string, dataUrl: string) => Promise<string>;
+      exportReport?: (action: "pdf" | "print", filename: string) => Promise<{ ok: boolean; canceled?: boolean; error?: string }>;
       getVersion: () => Promise<string>;
       checkForUpdates: () => Promise<{ ok: boolean; error?: string; mode?: string }>;
       installUpdateNow: () => Promise<void>;
