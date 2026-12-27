@@ -21,6 +21,7 @@ import {
   UserProfile
 } from "../types";
 import { getChaptersByGrade } from "../data/curriculum";
+import { PAPER_EXAMS } from "../data/paperExams";
 import { buildExam } from "../engine/exam";
 import { gradeQuestion } from "../engine/grader";
 import { MathText } from "../components/MathText";
@@ -508,7 +509,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({
         <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-extrabold text-indigo-900">Kho đề thi chọn lọc và chấm bài trên giấy</p>
-            <p className="text-sm text-indigo-800">33 đề cho lớp 6–9, có lời giải và barem. Làm bài ra giấy rồi nộp ảnh để chấm điểm.</p>
+            <p className="text-sm text-indigo-800">{PAPER_EXAMS.length} đề cho lớp 6–9, trong đó lớp 7 có {PAPER_EXAMS.filter((e) => e.grade === 7).length} đề, kèm lời giải và barem. Làm bài ra giấy rồi nộp ảnh để chấm điểm.</p>
           </div>
           <button type="button" onClick={onOpenLibrary} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white">Mở kho đề thi</button>
         </div>

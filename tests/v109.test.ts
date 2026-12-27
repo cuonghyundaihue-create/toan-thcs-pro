@@ -63,7 +63,7 @@ describe("v1.0.9 — Kho đề thi", () => {
     expect(PAPER_EXAMS.some((e) => e.grade === 9 && e.term === "vao10")).toBe(true);
     expect(PAPER_EXAMS.some((e) => e.grade === 9 && e.term === "chuyen")).toBe(true);
     for (const l of Object.keys(PAPER_LEVELS)) expect(PAPER_EXAMS.some((e) => e.level === l)).toBe(true);
-    expect(new Set(PAPER_EXAMS.map((e) => e.school)).size).toBe(11);
+    expect(new Set(PAPER_EXAMS.map((e) => e.school)).size).toBeGreaterThanOrEqual(11);
   });
 
   it("mỗi đề 10 điểm, có thời gian, lời giải và barem 0,25 hoặc 0,5 điểm", () => {

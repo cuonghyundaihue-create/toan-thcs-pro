@@ -32,3 +32,4 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 - [Math Academy](https://mathacademy.com/how-our-ai-works): kiểm tra đầu vào thích ứng, ôn ngắt quãng, độ khó sao cho đúng khoảng 80%. Đây là mô tả của hãng.
 - [Nghiên cứu luyện tập xen kẽ, lớp 7](https://ies.ed.gov/ncee/wwc/Study/89950): 63 học sinh, sau 30 ngày nhóm xen kẽ đạt 65 so với 29 ở bài hệ số góc và 84 so với 54 ở bài đồ thị. Một nghiên cứu nhỏ, nhưng thiết kế đạt chuẩn của WWC.
 - HOCMAI: chưa xem được trang đánh giá.
+- **v1.0.10:** Thêm 26 đề Toán lớp 7, ưu tiên 14 đề Cuối kỳ 1; nút lọc nhanh Cuối kỳ 1 lớp 7.

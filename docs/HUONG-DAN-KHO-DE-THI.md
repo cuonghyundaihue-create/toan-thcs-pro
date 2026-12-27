@@ -6,6 +6,13 @@
 2. Lọc theo khối lớp, kỳ thi, trường hoặc mức độ. Có thể tìm kiếm không dấu.
 3. Bấm **Xem đề & lời giải** để xem đề, lời giải và barem. Các đề do ứng dụng biên soạn, tham khảo cấu trúc của các trường và kỳ thi được ghi trên đề; đây không phải đề gốc.
 
+## Ôn thi Cuối kỳ 1 lớp 7
+
+- Chọn **Lớp 7** hoặc **Cuối kỳ 1** để thấy khung **Ôn thi Cuối kỳ 1 — Lớp 7**. Bấm **Xem tất cả đề Cuối kỳ 1 lớp 7** để xóa các bộ lọc khác và hiển thị toàn bộ đề này.
+- Khi chọn Lớp 7 và tất cả các kỳ, các đề Cuối kỳ 1 được xếp lên đầu.
+- Có thể lọc tiếp theo **Mức độ chọn lọc**: Cơ bản để củng cố kiến thức, Nâng cao hoặc Chuyên để luyện câu phân loại.
+- Các đề Cuối kỳ 1 mới bao gồm số hữu tỉ, lũy thừa, số thực, căn bậc hai số học, giá trị tuyệt đối, làm tròn số, tỉ lệ thức, góc và đường thẳng song song, tam giác bằng nhau, hình lăng trụ đứng và thống kê.
+
 ## Làm bài ra giấy
 
 1. Bấm **Làm bài ra giấy & Nộp ảnh chấm điểm**.

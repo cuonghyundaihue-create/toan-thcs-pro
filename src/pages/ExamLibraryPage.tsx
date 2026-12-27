@@ -91,7 +91,13 @@ export const ExamLibraryPage: React.FC<Props> = ({ user, submissions, onRecordSu
   const mine = useMemo(() => submissions
     .filter((s) => s.userId === user.id && s.paperExam)
     .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)), [submissions, user.id]);
-  const filtered = useMemo(() => filterPaperExams(PAPER_EXAMS, filter), [filter]);
+  const filtered = useMemo(() => {
+    const result = filterPaperExams(PAPER_EXAMS, filter);
+    if (filter.grade === 7 && filter.term === "all") {
+      return [...result].sort((a, b) => Number(b.term === "ck1") - Number(a.term === "ck1"));
+    }
+    return result;
+  }, [filter]);
   const schools = useMemo(() => Array.from(new Set(PAPER_EXAMS.map((e) => e.school))).sort((a, b) => a.localeCompare(b, "vi")), []);
 
   useEffect(() => {
@@ -433,7 +439,7 @@ export const ExamLibraryPage: React.FC<Props> = ({ user, submissions, onRecordSu
       <div className="space-y-5">
         <div className="rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white flex flex-wrap justify-between items-center gap-4">
           <div>
-            <div className="flex items-center gap-2 text-indigo-100 text-sm font-bold"><Library className="w-4 h-4" /> Lớp 6–9 · Đề tự luận</div>
+            <div className="flex items-center gap-2 text-indigo-100 text-sm font-bold"><Library className="w-4 h-4" /> Lớp 6–9 · Đề trắc nghiệm và tự luận</div>
             <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Kho đề thi chọn lọc</h2>
             <p className="mt-2 text-sm text-indigo-50 max-w-2xl">{PAPER_EXAMS.length} đề do ứng dụng biên soạn, tham khảo cấu trúc đề của các trường và kỳ thi tuyển chọn. Mỗi đề 10 điểm, có lời giải chi tiết và barem từng ý. Đây không phải đề gốc của các trường.</p>
           </div>
@@ -452,18 +458,31 @@ export const ExamLibraryPage: React.FC<Props> = ({ user, submissions, onRecordSu
             <li>Bài đang làm được tự lưu nháp trên máy cho từng học sinh. Bài đã lưu nằm trong Lịch sử thi và Báo cáo phụ huynh; câu chưa đạt được thêm vào Sổ tay câu sai.</li>
           </ol>
         </details>
+        {(filter.grade === 7 || filter.term === "ck1") && (
+          <section aria-label="Ôn thi Cuối kỳ 1 lớp 7" data-testid="grade7-final1" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="font-extrabold text-amber-950">Ôn thi Cuối kỳ 1 — Lớp 7: {PAPER_EXAMS.filter((e) => e.grade === 7 && e.term === "ck1").length} đề</h3>
+              <p className="text-sm text-amber-900 mt-1">Từ đề cơ bản để đạt điểm 8–9 đến đề nâng cao, chọn lọc và chuyên. Mỗi đề có lời giải chi tiết và barem từng ý.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={primary} aria-pressed={filter.grade === 7 && filter.term === "ck1"} onClick={() => setFilter({ grade: 7, term: "ck1", school: "all", level: "all", search: "" })}>
+                Xem tất cả đề Cuối kỳ 1 lớp 7
+              </button>
+            </div>
+          </section>
+        )}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
             <label className="text-xs font-bold text-slate-600 space-y-1">Khối lớp
               <select aria-label="Khối lớp" className={field} value={filter.grade} onChange={(e) => setFilter({ ...filter, grade: e.target.value === "all" ? "all" : Number(e.target.value) as Grade })}>
                 <option value="all">Tất cả các lớp</option>
-                {[6, 7, 8, 9].map((g) => <option key={g} value={g}>Lớp {g}</option>)}
+                {[6, 7, 8, 9].map((g) => <option key={g} value={g}>Lớp {g} ({PAPER_EXAMS.filter((e) => e.grade === g).length} đề)</option>)}
               </select>
             </label>
             <label className="text-xs font-bold text-slate-600 space-y-1">Kỳ thi
               <select aria-label="Kỳ thi" className={field} value={filter.term} onChange={(e) => setFilter({ ...filter, term: e.target.value as PaperTerm | "all" })}>
                 <option value="all">Tất cả các kỳ</option>
-                {Object.entries(PAPER_TERMS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                {Object.entries(PAPER_TERMS).map(([k, v]) => <option key={k} value={k}>{v} ({PAPER_EXAMS.filter((e) => e.term === k && (filter.grade === "all" || e.grade === filter.grade)).length} đề)</option>)}
               </select>
             </label>
             <label className="text-xs font-bold text-slate-600 space-y-1">Trường / đơn vị tham khảo
@@ -507,7 +526,7 @@ export const ExamLibraryPage: React.FC<Props> = ({ user, submissions, onRecordSu
                 <p className="text-sm text-slate-600 flex items-start gap-2"><School className="w-4 h-4 mt-0.5 shrink-0" />{e.school}</p>
                 <p className="text-sm text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="inline-flex items-center gap-1"><Clock className="w-4 h-4" />{e.durationMinutes} phút</span>
-                  <span>{e.questions.length} câu tự luận</span><span>10 điểm</span>
+                  <span>{e.questions.some((q) => q.prompt.startsWith("Trắc nghiệm.")) ? e.questions.filter((q) => q.prompt.startsWith("Trắc nghiệm.")).length + " câu trắc nghiệm + " + e.questions.filter((q) => !q.prompt.startsWith("Trắc nghiệm.")).length + " câu tự luận" : e.questions.length + " câu tự luận"}</span><span>10 điểm</span>
                   {done.length > 0 && <span className="font-bold text-emerald-700">Đã làm {done.length} lần · Gần nhất {fmt(done[0].score10)}/10</span>}
                 </p>
                 <div className="mt-auto pt-2 flex flex-wrap gap-2">
