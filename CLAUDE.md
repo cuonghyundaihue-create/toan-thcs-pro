@@ -2,7 +2,7 @@
 
 ## Tổng quan dự án
 - **Tên sản phẩm:** Toán THCS Pro (phần mềm Windows học Toán cấp 2, Lớp 6–9 theo chương trình GDPT 2018 Việt Nam).
-- **Phiên bản hiện tại:** `v1.0.10` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
+- **Phiên bản hiện tại:** `v1.0.11` (nội dung đã sẵn sàng; xem GitHub Releases để biết bản đã phát hành).
 - **Repo GitHub:** `https://github.com/cuonghyundaihue-create/toan-thcs-pro`
 - **Ngôn ngữ giao diện:** Tiếng Việt 100%.
 - **Tài khoản dùng thử tích hợp sẵn:** `hocsinh` / `123456`.

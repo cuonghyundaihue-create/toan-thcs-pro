@@ -151,6 +151,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Có gì mới ở từng bản
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.11 (28/12/2026):</strong> Bổ sung <strong>11 ví dụ mẫu có lời giải từng bước</strong> cho cả 5 chương Toán lớp 7, trong đó <strong>9 ví dụ</strong> thuộc các chương của đề Cuối kỳ 1. Lớp 7 hiện có 21 ví dụ mẫu; tiến độ học cũ được giữ nguyên.</div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.10 (27/12/2026):</strong> Bổ sung <strong>26 đề Toán lớp 7</strong>, trong đó có <strong>14 đề Cuối kỳ 1</strong>. Lớp 7 hiện có 34 đề, riêng Cuối kỳ 1 có 15 đề; toàn bộ kho có 59 đề. Thêm nút lọc nhanh đề Cuối kỳ 1 lớp 7.</div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80"><strong>v1.0.9 (27/12/2026):</strong> <strong>Kho đề thi chọn lọc</strong> gồm 33 đề lớp 6–9, có lời giải và barem từng ý. <strong>Làm bài ra giấy</strong>, chụp hoặc tải ảnh lên để chấm bằng AI hay chấm ngoại tuyến; kết quả được lưu vào lịch sử, Sổ tay câu sai và Báo cáo phụ huynh.</div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80"><strong>v1.0.8 (27/12/2026):</strong> <strong>Phòng thí nghiệm Toán</strong> với 6 mô hình hình học và đồ thị tương tác cho lớp 6–9, kèm thử thách khám phá. <strong>Báo cáo cho phụ huynh</strong> theo tuần và tháng, xem được chi tiết từng bài, in hoặc lưu thành PDF.

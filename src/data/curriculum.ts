@@ -1,4 +1,5 @@
 import { Chapter, Grade } from "../types";
+import { GRADE7_EXTRA_EXAMPLES } from "./grade7Examples";
 
 export const CURRICULUM_CHAPTERS: Chapter[] = [
   // ==================== LỚP 6 ====================
@@ -799,6 +800,11 @@ export const CURRICULUM_CHAPTERS: Chapter[] = [
     ]
   }
 ];
+
+for (const chapter of CURRICULUM_CHAPTERS) {
+  const extra = GRADE7_EXTRA_EXAMPLES[chapter.id];
+  if (extra) chapter.workedExamples.push(...extra);
+}
 
 export function getChaptersByGrade(grade: Grade): Chapter[] {
   return CURRICULUM_CHAPTERS.filter((c) => c.grade === grade).sort((a, b) => a.order - b.order);

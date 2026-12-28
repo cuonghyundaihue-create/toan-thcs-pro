@@ -5,7 +5,7 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 
 ## Ưu tiên
 
-1. **Bài học đầy đủ hơn.** Mỗi chương mới có 2 ví dụ mẫu; cần phủ hết các ý trong phần giới thiệu chương.
+1. **Bài học đầy đủ hơn.** Lớp 7 đã bổ sung ví dụ ở v1.0.11; các chương lớp 6, 8, 9 mới có 2 ví dụ mẫu; cần phủ hết các ý trong phần giới thiệu chương.
 2. **Lỗi hay mắc cho kho bổ sung.** Các câu trong `src/data/bank/` chưa có lý do sai cho từng phương án; thêm vào `src/data/questionMistakes.ts`.
 3. **Bản đồ kiến thức nền.** Nối mỗi chương với chương cần biết trước; sai nhiều thì gợi ý ôn đúng chỗ hổng.
 4. **Hình vẽ khớp đề.** Các hình hiện là hình minh họa chung. Vẽ theo số liệu của từng câu, thêm hình góc kề bù, tứ giác, tiếp tuyến, tứ giác nội tiếp.
@@ -14,6 +14,9 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 7. **Dạng bài thứ ba cho mỗi mức**, kèm lời giải độc lập như `tests/templates2.test.ts`.
 
 ## Đã làm
+
+- **v1.0.11:** Thêm 11 ví dụ mẫu cho 5 chương lớp 7, ưu tiên ôn Cuối kỳ 1.
+- **v1.0.10:** Thêm 26 đề Toán lớp 7, ưu tiên 14 đề Cuối kỳ 1; nút lọc nhanh Cuối kỳ 1 lớp 7.
 
 - **v1.0.8:** Phòng thí nghiệm hình học và đồ thị tương tác; báo cáo tuần/tháng cho phụ huynh, in và xuất PDF.
 - **v1.0.9:** Kho 33 đề thi chọn lọc lớp 6–9; làm bài ra giấy, chụp hoặc tải ảnh để chấm bằng AI hay chấm ngoại tuyến.
@@ -32,4 +35,3 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 - [Math Academy](https://mathacademy.com/how-our-ai-works): kiểm tra đầu vào thích ứng, ôn ngắt quãng, độ khó sao cho đúng khoảng 80%. Đây là mô tả của hãng.
 - [Nghiên cứu luyện tập xen kẽ, lớp 7](https://ies.ed.gov/ncee/wwc/Study/89950): 63 học sinh, sau 30 ngày nhóm xen kẽ đạt 65 so với 29 ở bài hệ số góc và 84 so với 54 ở bài đồ thị. Một nghiên cứu nhỏ, nhưng thiết kế đạt chuẩn của WWC.
 - HOCMAI: chưa xem được trang đánh giá.
-- **v1.0.10:** Thêm 26 đề Toán lớp 7, ưu tiên 14 đề Cuối kỳ 1; nút lọc nhanh Cuối kỳ 1 lớp 7.
