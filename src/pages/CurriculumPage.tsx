@@ -5,6 +5,8 @@ import { getChaptersByGrade } from "../data/curriculum";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
 import { labForChapter } from "./MathLabPage";
+import { FlashcardsView } from "../components/FlashcardsView";
+import { Layers } from "lucide-react";
 
 interface CurriculumPageProps {
   user: UserProfile;
@@ -14,6 +16,8 @@ interface CurriculumPageProps {
   onStartPractice: (grade: Grade, chapterId: string) => void;
   onStartChapterExam: (grade: Grade, chapterId: string) => void;
   onOpenLab?: (chapterId: string) => void;
+  initialFlashcards?: boolean;
+  onRateFlashcard?: (id: string, remembered: boolean) => Promise<void>;
 }
 
 export const CurriculumPage: React.FC<CurriculumPageProps> = ({
@@ -23,16 +27,37 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
   onCompleteLesson,
   onStartPractice,
   onStartChapterExam,
-  onOpenLab
+  onOpenLab,
+  initialFlashcards = false,
+  onRateFlashcard
 }) => {
   const [selectedGrade, setSelectedGrade] = useState<Grade>(initialGrade || user.grade);
   const chapters = getChaptersByGrade(selectedGrade);
+  const [flashcards, setFlashcards] = useState<{ scope?: string } | null>(initialFlashcards ? {} : null);
   const [activeChapter, setActiveChapter] = useState<Chapter | null>(() => {
     if (initialChapterId) {
       return chapters.find((c) => c.id === initialChapterId) || null;
     }
     return null;
   });
+
+  if (flashcards && onRateFlashcard) {
+    return (
+      <FlashcardsView
+        user={user}
+        initialGrade={selectedGrade}
+        initialScope={flashcards.scope}
+        onRate={onRateFlashcard}
+        onClose={(g) => { setSelectedGrade(g); setFlashcards(null); setActiveChapter(null); }}
+        onOpenLesson={(g, id) => {
+          setSelectedGrade(g);
+          setFlashcards(null);
+          setActiveChapter(getChaptersByGrade(g).find((c) => c.id === id) || null);
+        }}
+        onPractice={onStartPractice}
+      />
+    );
+  }
 
   if (activeChapter) {
     const isDone = user.completedChapterIds.includes(activeChapter.id);
@@ -46,6 +71,14 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
             <ArrowLeft className="w-4 h-4" /> Quay lại danh sách Lớp {activeChapter.grade}
           </button>
           <div className="flex flex-wrap items-center gap-2">
+            {onRateFlashcard && (
+              <button
+                onClick={() => setFlashcards({ scope: activeChapter.id })}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-sm font-bold transition"
+              >
+                <Layers className="w-4 h-4" /> Thẻ ghi nhớ chương này
+              </button>
+            )}
             {onOpenLab && labForChapter(activeChapter.id) && (
               <button
                 onClick={() => onOpenLab(activeChapter.id)}
@@ -202,6 +235,22 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
           ))}
         </div>
       </div>
+
+      {onRateFlashcard && (
+        <div className="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-base font-extrabold text-indigo-950 flex items-center gap-2">
+              <Layers className="w-5 h-5 text-indigo-600 shrink-0" />
+              {selectedGrade === 7 ? "Thẻ ghi nhớ ôn Cuối kỳ 1 lớp 7" : "Thẻ ghi nhớ công thức lớp " + selectedGrade}
+            </h3>
+            <p className="text-sm text-slate-600 mt-1">Tự nhớ lại định nghĩa, công thức trước khi xem đáp án. Ứng dụng lưu riêng tiến độ của từng học sinh.</p>
+          </div>
+          <button type="button" onClick={() => setFlashcards({})}
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shrink-0">
+            Mở thẻ ghi nhớ
+          </button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {chapters.map((ch) => {

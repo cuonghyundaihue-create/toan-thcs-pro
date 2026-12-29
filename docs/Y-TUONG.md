@@ -11,9 +11,12 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 4. **Hình vẽ khớp đề.** Các hình hiện là hình minh họa chung. Vẽ theo số liệu của từng câu, thêm hình góc kề bù, tứ giác, tiếp tuyến, tứ giác nội tiếp.
 5. **Máy đọc được đáp số dạng biểu thức** trong bài tự luận, để bớt phần học sinh tự đối chiếu.
 6. **Gợi ý riêng cho từng câu và chỉ ra lỗi trong bài tự luận.** Hiện gợi ý tầng 1 của câu biên soạn sẵn còn dùng chung một câu.
-7. **Dạng bài thứ ba cho mỗi mức**, kèm lời giải độc lập như `tests/templates2.test.ts`.
+7. **Thẻ ghi nhớ chi tiết cho lớp 6, 8, 9.** Bổ sung ví dụ và lỗi hay mắc cho thẻ của các lớp này; cho phép in bảng ôn tập từ các thẻ chưa nhớ.
+8. **Dạng bài thứ ba cho mỗi mức**, kèm lời giải độc lập như `tests/templates2.test.ts`.
 
 ## Đã làm
+
+- **v1.0.12:** Thẻ ghi nhớ định nghĩa, công thức; 27 thẻ lớp 7 ưu tiên Cuối kỳ 1 và 36 thẻ công thức lớp 6, 8, 9.
 
 - **v1.0.11:** Thêm 11 ví dụ mẫu cho 5 chương lớp 7, ưu tiên ôn Cuối kỳ 1.
 - **v1.0.10:** Thêm 26 đề Toán lớp 7, ưu tiên 14 đề Cuối kỳ 1; nút lọc nhanh Cuối kỳ 1 lớp 7.

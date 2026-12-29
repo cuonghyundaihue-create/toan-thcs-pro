@@ -10,7 +10,19 @@ const CHROME =
   process.env.CHROME_PATH ||
   ["/opt/pw-browsers/chromium", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 
-const PORT = 4179;
+// Dùng cổng 4179; nếu chương trình khác đang dùng cổng này thì chọn một cổng trống.
+const PORT = await (async () => {
+  const net = await import("node:net");
+  const available = (port) => new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.once("error", (e) => e.code === "EADDRINUSE" ? resolve(0) : reject(e));
+    s.listen(port, "127.0.0.1", () => {
+      const chosen = s.address().port;
+      s.close(() => resolve(chosen));
+    });
+  });
+  return (await available(4179)) || (await available(0));
+})();
 const URL = `http://127.0.0.1:${PORT}`;
 const OUT_DIR = path.join(ROOT, "screenshots");
 

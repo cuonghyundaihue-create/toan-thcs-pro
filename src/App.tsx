@@ -22,6 +22,7 @@ import { bumpStreak, changePassword, loadDatabase,
 import { computeLevel, evaluateStudent } from "./engine/analytics";
 import { buildMistakeNotebook } from "./engine/mistakes";
 import { gapChapters } from "./engine/placement";
+import { rateCard } from "./engine/flashcards";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DailyPage } from "./pages/DailyPage";
@@ -43,8 +44,8 @@ export const App: React.FC = () => {
   const [db, setDb] = useState<DatabaseState | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<NavTab>("dashboard");
-  const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string }>({});
-  const [appVersion, setAppVersion] = useState("1.0.11");
+  const [navPayload, setNavPayload] = useState<{ grade?: Grade; chapterId?: string; drilldown?: string; flashcards?: boolean }>({});
+  const [appVersion, setAppVersion] = useState("1.0.12");
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
     status: "idle",
     message: "Sẵn sàng kiểm tra tự động khi mở ứng dụng."
@@ -142,7 +143,7 @@ export const App: React.FC = () => {
     return <AuthPage onLogin={handleLogin} onRegister={handleRegister} />;
   }
 
-  const navigate = (nextTab: string, payload?: { grade?: Grade; chapterId?: string; drilldown?: string }) => {
+  const navigate = (nextTab: string, payload?: { grade?: Grade; chapterId?: string; drilldown?: string; flashcards?: boolean }) => {
     setNavPayload(payload || {});
     setTab(nextTab as NavTab);
   };
@@ -211,6 +212,16 @@ export const App: React.FC = () => {
     };
     setDb(next);
     await saveDatabase(next);
+  };
+
+  const handleRateFlashcard = async (id: string, remembered: boolean) => {
+    const flashcards = rateCard(currentUser.flashcards, id, remembered);
+    const next: DatabaseState = {
+      ...db,
+      users: db.users.map((u) => (u.id === currentUser.id ? { ...u, flashcards } : u))
+    };
+    await saveDatabase(next);
+    setDb(next);
   };
 
   const handleChangePassword = async (input: { current: string; next: string; confirm: string }): Promise<string | null> => {
@@ -364,7 +375,9 @@ export const App: React.FC = () => {
           )}
           {tab === "curriculum" && (
             <CurriculumPage
-              key={`cur-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "list"}`}
+              key={`cur-${currentUser.id}-${navPayload.grade || currentUser.grade}-${navPayload.chapterId || "list"}-${navPayload.flashcards ? "cards" : ""}`}
+              initialFlashcards={navPayload.flashcards}
+              onRateFlashcard={handleRateFlashcard}
               user={currentUser}
               initialGrade={navPayload.grade}
               initialChapterId={navPayload.chapterId}

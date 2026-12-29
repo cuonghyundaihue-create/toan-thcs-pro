@@ -162,6 +162,25 @@ export interface PlacementResult {
   level: PlacementLevel;
 }
 
+export interface Flashcard {
+  id: string;
+  grade: Grade;
+  chapterId: string;
+  title: string;
+  question: string;
+  answer: string;
+  example: string;
+  warning: string;
+}
+
+export interface FlashcardProgress {
+  remembered: boolean;
+  streak: number;
+  due: string; // YYYY-MM-DD
+  lastReviewed: string; // YYYY-MM-DD
+  [key: string]: unknown;
+}
+
 export interface UserProfile {
   id: string;
   username: string;
@@ -187,6 +206,8 @@ export interface UserProfile {
   placementDate?: string; // YYYY-MM-DD, lần kiểm tra đầu vào gần nhất
   placementResults?: PlacementResult[];
   xpWeekKey?: string; // Tuần (ngày thứ Hai) mà weeklyXp đang đếm
+  // Có từ v1.0.12. Hồ sơ cũ chưa có trường này: mọi thẻ được coi là chưa học.
+  flashcards?: Record<string, FlashcardProgress>;
   xpMonthKey?: string; // Tháng (YYYY-MM) mà monthlyXp đang đếm
 }
 
