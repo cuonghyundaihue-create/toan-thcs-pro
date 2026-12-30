@@ -1,4 +1,4 @@
-import { CommonMistake, Difficulty, Grade, Question, QuestionType, RubricCriterion } from "../types";
+import { CommonMistake, Difficulty, Grade, Question, QuestionFigure, QuestionType, RubricCriterion } from "../types";
 import { getChapterById } from "./curriculum";
 import { BANK_NUMBER_MISTAKES, BANK_OPTION_MISTAKES, NUMBER_MISTAKES, OPTION_MISTAKES } from "./questionMistakes";
 import questionHints from "./questionHints.json";
@@ -21,6 +21,7 @@ interface RawQ {
   steps: string[];
   rubric?: RubricCriterion[];
   diagramId?: string;
+  fig?: QuestionFigure;
 }
 
 function makeRubric(s1: string, k1: string[], s2: string, k2: string[], ans: string): RubricCriterion[] {
@@ -1007,6 +1008,7 @@ export const CURATED_QUESTIONS: Question[] = [...RAW_QUESTIONS, ...BANK_QUESTION
     finalAnswerDisplay: raw.ansDisplay,
     rubric: raw.rubric,
     diagramId: raw.diagramId,
+    figure: raw.fig,
     maxPoints: raw.t === "essay" || raw.t === "handwriting" ? 2 : 1,
     isGenerated: false,
     commonMistakes: commonMistakesOf(raw)

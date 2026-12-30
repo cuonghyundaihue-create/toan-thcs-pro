@@ -1,0 +1,316 @@
+import React from "react";
+import type { AxisFigure, BarsFigure, FigPoint, GeoFigure, GraphFigure, QuestionFigure as Fig } from "../types";
+import { fnValue, layoutGeo } from "../engine/figure";
+
+/** Vẽ hình theo đúng số liệu của câu hỏi (từ v1.0.14). */
+
+const INK = "#0f172a";
+const LINE = "#4f46e5";
+const SOFT = "#eef2ff";
+const LABEL = "#b45309";
+
+type XY = [number, number];
+const sub = (a: XY, b: XY): XY => [a[0] - b[0], a[1] - b[1]];
+const add = (a: XY, b: XY): XY => [a[0] + b[0], a[1] + b[1]];
+const mul = (a: XY, k: number): XY => [a[0] * k, a[1] * k];
+const len = (a: XY) => Math.hypot(a[0], a[1]) || 1;
+const norm = (a: XY): XY => mul(a, 1 / len(a));
+
+function GeoView({ fig }: { fig: GeoFigure }) {
+  const L = layoutGeo(fig);
+  const S = (name: string): XY => L.map(fig.pts[name] as FigPoint);
+  const hide = new Set(fig.hide ?? []);
+  const away = (mid: XY, dir: XY): XY => {
+    // pháp tuyến của đoạn, hướng ra xa tâm hình
+    let n: XY = norm([-dir[1], dir[0]]);
+    if ((mid[0] - L.center[0]) * n[0] + (mid[1] - L.center[1]) * n[1] < 0) n = mul(n, -1);
+    return n;
+  };
+  const far = (from: XY, through: XY): XY => add(through, mul(norm(sub(through, from)), Math.max(L.width, L.height) * 0.35));
+
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} className="w-full h-auto" style={{ maxWidth: Math.max(L.width, 220) }} role="img" aria-label="Hình vẽ của câu hỏi">
+      {(fig.polys ?? []).map((pl, i) => (
+        <polygon key={`p${i}`} points={pl.map((n) => S(n).join(",")).join(" ")} fill={SOFT} stroke="none" />
+      ))}
+      {(fig.circles ?? []).map((c, i) => {
+        const o = S(c.c);
+        return <circle key={`c${i}`} cx={o[0]} cy={o[1]} r={c.r * L.unit} fill="none" stroke={LINE} strokeWidth={2} />;
+      })}
+      {(fig.lines ?? []).map((l, i) => {
+        const a = S(l[0]);
+        const b = S(l[1]);
+        const p = far(b, a);
+        const q = far(a, b);
+        return <line key={`l${i}`} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={INK} strokeWidth={1.8} />;
+      })}
+      {(fig.rays ?? []).map((r, i) => {
+        const a = S(r[0]);
+        const q = far(a, S(r[1]));
+        return <line key={`r${i}`} x1={a[0]} y1={a[1]} x2={q[0]} y2={q[1]} stroke={INK} strokeWidth={1.8} />;
+      })}
+      {(fig.dashed ?? []).map((d, i) => {
+        const a = S(d[0]);
+        const b = S(d[1]);
+        return <line key={`d${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#64748b" strokeWidth={1.6} strokeDasharray="5 4" />;
+      })}
+      {(fig.segs ?? []).map((s, i) => {
+        const a = S(s[0]);
+        const b = S(s[1]);
+        return <line key={`s${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={LINE} strokeWidth={2.2} strokeLinecap="round" />;
+      })}
+      {(fig.ticks ?? []).map((t, i) => {
+        const a = S(t[0]);
+        const b = S(t[1]);
+        const mid = mul(add(a, b), 0.5);
+        const dir = norm(sub(b, a));
+        const n: XY = [-dir[1], dir[0]];
+        const count = Number(t[2]) || 1;
+        return (
+          <g key={`t${i}`}>
+            {Array.from({ length: count }, (_, k) => {
+              const c = add(mid, mul(dir, (k - (count - 1) / 2) * 5));
+              const p = add(c, mul(n, 6));
+              const q = add(c, mul(n, -6));
+              return <line key={k} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={INK} strokeWidth={1.6} />;
+            })}
+          </g>
+        );
+      })}
+      {(fig.rights ?? []).map((r, i) => {
+        const o = S(r[1]);
+        const u = norm(sub(S(r[0]), o));
+        const v = norm(sub(S(r[2]), o));
+        const p1 = add(o, mul(u, 11));
+        const p2 = add(add(o, mul(u, 11)), mul(v, 11));
+        const p3 = add(o, mul(v, 11));
+        return <polyline key={`q${i}`} points={`${p1.join(",")} ${p2.join(",")} ${p3.join(",")}`} fill="none" stroke={INK} strokeWidth={1.5} />;
+      })}
+      {(fig.angles ?? []).map((a, i) => {
+        const o = S(a[1]);
+        const u = norm(sub(S(a[0]), o));
+        const v = norm(sub(S(a[2]), o));
+        const r = 20;
+        const p = add(o, mul(u, r));
+        const q = add(o, mul(v, r));
+        const sweep = u[0] * v[1] - u[1] * v[0] > 0 ? 1 : 0;
+        let bis = norm(add(u, v));
+        if (Math.abs(u[0] + v[0]) + Math.abs(u[1] + v[1]) < 1e-6) bis = [-u[1], u[0]];
+        const t = add(o, mul(bis, 36));
+        return (
+          <g key={`a${i}`}>
+            <path d={`M ${p[0]} ${p[1]} A ${r} ${r} 0 0 ${sweep} ${q[0]} ${q[1]}`} fill="none" stroke={LABEL} strokeWidth={1.6} />
+            {a[3] && (
+              <text x={t[0]} y={t[1] + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={LABEL}>
+                {a[3]}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {(fig.segs ?? []).map((s, i) => {
+        if (!s[2]) return null;
+        const a = S(s[0]);
+        const b = S(s[1]);
+        const mid = mul(add(a, b), 0.5);
+        const t = add(mid, mul(away(mid, sub(b, a)), 13));
+        return (
+          <text key={`sl${i}`} x={t[0]} y={t[1] + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={LINE} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
+            {s[2]}
+          </text>
+        );
+      })}
+      {Object.keys(fig.pts).map((name) => {
+        if (hide.has(name)) return null;
+        const p = S(name);
+        let d = sub(p, L.center);
+        if (len(d) < 1) d = [0, -1];
+        const t = add(p, mul(norm(d), 13));
+        return (
+          <g key={`n${name}`}>
+            <circle cx={p[0]} cy={p[1]} r={2.8} fill={INK} />
+            <text x={t[0]} y={t[1] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill={INK}>
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      {fig.noScale && (
+        <text x={L.width - 4} y={L.height - 4} textAnchor="end" fontSize={10} fill="#64748b">
+          Hình minh họa, không theo tỉ lệ
+        </text>
+      )}
+    </svg>
+  );
+}
+
+function GraphView({ fig }: { fig: GraphFigure }) {
+  const W = 320;
+  const H = 250;
+  const pad = 26;
+  const [x0, x1] = fig.x;
+  const [y0, y1] = fig.y;
+  const unit = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  const w = Math.round((x1 - x0) * unit + 2 * pad);
+  const h = Math.round((y1 - y0) * unit + 2 * pad);
+  const X = (x: number) => pad + (x - x0) * unit;
+  const Y = (y: number) => h - pad - (y - y0) * unit;
+  const step = x1 - x0 > 14 ? 2 : 1;
+  const ticksX: number[] = [];
+  for (let v = Math.ceil(x0); v <= x1; v += 1) if (v % step === 0) ticksX.push(v);
+  const ticksY: number[] = [];
+  for (let v = Math.ceil(y0); v <= y1; v += 1) if (v % step === 0) ticksY.push(v);
+  const colors = [LINE, "#059669", "#dc2626"];
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ maxWidth: Math.max(w, 220) }} role="img" aria-label="Đồ thị của câu hỏi">
+      {ticksX.map((v) => (
+        <line key={`gx${v}`} x1={X(v)} y1={Y(y0)} x2={X(v)} y2={Y(y1)} stroke="#e2e8f0" strokeWidth={1} />
+      ))}
+      {ticksY.map((v) => (
+        <line key={`gy${v}`} x1={X(x0)} y1={Y(v)} x2={X(x1)} y2={Y(v)} stroke="#e2e8f0" strokeWidth={1} />
+      ))}
+      <line x1={X(x0)} y1={Y(0)} x2={X(x1) + 8} y2={Y(0)} stroke="#475569" strokeWidth={1.6} />
+      <line x1={X(0)} y1={Y(y0)} x2={X(0)} y2={Y(y1) - 8} stroke="#475569" strokeWidth={1.6} />
+      <polygon points={`${X(x1) + 8},${Y(0)} ${X(x1)},${Y(0) - 4} ${X(x1)},${Y(0) + 4}`} fill="#475569" />
+      <polygon points={`${X(0)},${Y(y1) - 8} ${X(0) - 4},${Y(y1)} ${X(0) + 4},${Y(y1)}`} fill="#475569" />
+      <text x={X(x1) + 4} y={Y(0) - 8} fontSize={12} fontWeight={700} fill="#475569">x</text>
+      <text x={X(0) + 8} y={Y(y1) - 2} fontSize={12} fontWeight={700} fill="#475569">y</text>
+      <text x={X(0) - 4} y={Y(0) + 13} textAnchor="end" fontSize={10} fill="#475569">O</text>
+      {ticksX.filter((v) => v !== 0).map((v) => (
+        <text key={`tx${v}`} x={X(v)} y={Y(0) + 13} textAnchor="middle" fontSize={10} fill="#475569">{v}</text>
+      ))}
+      {ticksY.filter((v) => v !== 0).map((v) => (
+        <text key={`ty${v}`} x={X(0) - 4} y={Y(v) + 3} textAnchor="end" fontSize={10} fill="#475569">{v}</text>
+      ))}
+      {fig.fns.map((f, i) => {
+        const segs: string[] = [];
+        let cur = "";
+        const n = 160;
+        let last: [number, number] | null = null;
+        for (let k = 0; k <= n; k++) {
+          const x = x0 + ((x1 - x0) * k) / n;
+          const y = fnValue(f, x);
+          if (y < y0 - 1e-9 || y > y1 + 1e-9) {
+            if (cur) segs.push(cur);
+            cur = "";
+            continue;
+          }
+          cur += `${cur ? " L" : "M"} ${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+          last = [X(x), Y(y)];
+        }
+        if (cur) segs.push(cur);
+        return (
+          <g key={`f${i}`}>
+            <path d={segs.join(" ")} fill="none" stroke={colors[i % 3]} strokeWidth={2.4} />
+            {f.label && last && (
+              <text x={Math.min(last[0], w - 4)} y={Math.max(12, last[1] - 8)} textAnchor="end" fontSize={12} fontWeight={700} fill={colors[i % 3]}>
+                {f.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {(fig.pts ?? []).map((p, i) => (
+        <g key={`p${i}`}>
+          {p.guide && (
+            <>
+              <line x1={X(p.x)} y1={Y(p.y)} x2={X(p.x)} y2={Y(0)} stroke="#64748b" strokeDasharray="4 3" />
+              <line x1={X(p.x)} y1={Y(p.y)} x2={X(0)} y2={Y(p.y)} stroke="#64748b" strokeDasharray="4 3" />
+            </>
+          )}
+          <circle cx={X(p.x)} cy={Y(p.y)} r={3.2} fill={INK} />
+          <text x={X(p.x) + 6} y={Y(p.y) - 6} fontSize={12} fontWeight={700} fill={INK}>{p.label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function BarsView({ fig }: { fig: BarsFigure }) {
+  const n = fig.values.length;
+  const W = Math.max(260, 70 + n * 52);
+  const H = 230;
+  const left = 40;
+  const top = fig.title ? 34 : 18;
+  const bottom = 40;
+  const maxV = Math.max(...fig.values, 1);
+  const pow = Math.pow(10, Math.floor(Math.log10(maxV)));
+  const stepV = [1, 2, 5, 10].map((k) => k * pow).find((s) => maxV / s <= 5) ?? pow * 10;
+  const top_ = Math.ceil(maxV / stepV) * stepV;
+  const plotH = H - top - bottom;
+  const Y = (v: number) => top + plotH - (v / top_) * plotH;
+  const bw = Math.min(36, (W - left - 10) / n - 14);
+  const gridVals: number[] = [];
+  for (let v = 0; v <= top_ + 1e-9; v += stepV) gridVals.push(+v.toFixed(6));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label="Biểu đồ cột của câu hỏi">
+      {fig.title && (
+        <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INK}>{fig.title}</text>
+      )}
+      {gridVals.map((v) => (
+        <g key={`g${v}`}>
+          <line x1={left} y1={Y(v)} x2={W - 8} y2={Y(v)} stroke="#e2e8f0" />
+          <text x={left - 5} y={Y(v) + 3} textAnchor="end" fontSize={10} fill="#475569">{String(v).replace(".", ",")}</text>
+        </g>
+      ))}
+      <line x1={left} y1={top - 6} x2={left} y2={Y(0)} stroke="#475569" strokeWidth={1.4} />
+      <line x1={left} y1={Y(0)} x2={W - 8} y2={Y(0)} stroke="#475569" strokeWidth={1.4} />
+      {fig.unit && <text x={left + 4} y={top - 8} fontSize={10} fill="#475569">({fig.unit})</text>}
+      {fig.values.map((v, i) => {
+        const cx = left + ((W - left - 8) * (i + 0.5)) / n;
+        return (
+          <g key={`b${i}`}>
+            <rect x={cx - bw / 2} y={Y(v)} width={bw} height={Y(0) - Y(v)} fill="#818cf8" stroke={LINE} />
+            <text x={cx} y={Y(v) - 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={INK}>{String(v).replace(".", ",")}</text>
+            <text x={cx} y={Y(0) + 14} textAnchor="middle" fontSize={11} fill={INK}>{fig.labels[i]}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function AxisView({ fig }: { fig: AxisFigure }) {
+  const step = fig.step ?? 1;
+  const count = Math.round((fig.max - fig.min) / step);
+  const W = 340;
+  const H = 86;
+  const pad = 22;
+  const X = (v: number) => pad + ((v - fig.min) / (fig.max - fig.min)) * (W - 2 * pad - 10);
+  const every = count > 14 ? 2 : 1;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label="Trục số của câu hỏi">
+      <line x1={pad - 10} y1={50} x2={W - 8} y2={50} stroke="#334155" strokeWidth={2} />
+      <polygon points={`${W - 8},50 ${W - 17},45 ${W - 17},55`} fill="#334155" />
+      {Array.from({ length: count + 1 }, (_, i) => {
+        const v = +(fig.min + i * step).toFixed(6);
+        return (
+          <g key={i}>
+            <line x1={X(v)} y1={44} x2={X(v)} y2={56} stroke={v === 0 ? LINE : "#475569"} strokeWidth={v === 0 ? 2.4 : 1.4} />
+            {i % every === 0 && (
+              <text x={X(v)} y={72} textAnchor="middle" fontSize={11} fill="#334155">{String(v).replace(".", ",")}</text>
+            )}
+          </g>
+        );
+      })}
+      {fig.pts.map((p, i) => (
+        <g key={`p${i}`}>
+          <circle cx={X(p.v)} cy={50} r={4.5} fill="#e11d48" />
+          <text x={X(p.v)} y={30} textAnchor="middle" fontSize={12} fontWeight={700} fill="#e11d48">{p.label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export const QuestionFigure: React.FC<{ figure?: Fig; className?: string }> = ({ figure, className = "" }) => {
+  if (!figure) return null;
+  return (
+    <div className={`rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-center ${className}`}>
+      {figure.k === "geo" && <GeoView fig={figure} />}
+      {figure.k === "graph" && <GraphView fig={figure} />}
+      {figure.k === "bars" && <BarsView fig={figure} />}
+      {figure.k === "axis" && <AxisView fig={figure} />}
+    </div>
+  );
+};

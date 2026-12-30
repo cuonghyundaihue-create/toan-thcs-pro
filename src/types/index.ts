@@ -67,6 +67,51 @@ export interface CommonMistake {
   why: string;
 }
 
+/** Hình vẽ theo đúng số liệu của một câu (từ v1.0.14). Tọa độ theo đơn vị của đề, trục y hướng lên. */
+export type FigPoint = [number, number];
+
+export interface GeoFigure {
+  k: "geo";
+  pts: Record<string, FigPoint>;
+  polys?: string[][]; // đa giác tô nền
+  segs?: (string[])[]; // [P, Q] hoặc [P, Q, nhãn]
+  dashed?: (string[])[]; // [P, Q] nét đứt
+  rays?: (string[])[]; // [P, Q]: tia từ P qua Q, kéo dài
+  lines?: (string[])[]; // [P, Q]: đường thẳng qua P, Q, kéo dài hai phía
+  angles?: (string[])[]; // [P, O, Q, nhãn]: góc POQ
+  rights?: (string[])[]; // [P, O, Q]: góc vuông tại O
+  ticks?: (string[])[]; // [P, Q, "1"|"2"]: vạch đánh dấu đoạn bằng nhau
+  circles?: { c: string; r: number; on?: string[] }[];
+  hide?: string[]; // điểm không ghi tên
+  noScale?: boolean; // hình không theo tỉ lệ (chỉ minh họa vị trí)
+}
+
+export interface GraphFigure {
+  k: "graph";
+  x: [number, number];
+  y: [number, number];
+  fns: { q?: number; a?: number; b?: number; label?: string }[]; // y = q·x² + a·x + b
+  pts?: { x: number; y: number; label: string; guide?: boolean }[];
+}
+
+export interface BarsFigure {
+  k: "bars";
+  labels: string[];
+  values: number[];
+  unit?: string;
+  title?: string;
+}
+
+export interface AxisFigure {
+  k: "axis";
+  min: number;
+  max: number;
+  step?: number;
+  pts: { v: number; label: string }[];
+}
+
+export type QuestionFigure = GeoFigure | GraphFigure | BarsFigure | AxisFigure;
+
 export interface Question {
   id: string;
   grade: Grade;
@@ -84,6 +129,7 @@ export interface Question {
   finalAnswerDisplay: string;
   rubric?: RubricCriterion[];
   diagramId?: string;
+  figure?: QuestionFigure;
   maxPoints: number;
   isGenerated?: boolean;
   commonMistakes?: CommonMistake[];

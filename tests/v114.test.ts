@@ -1,0 +1,137 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CURATED_QUESTIONS } from "../src/data/questionBank";
+import { CURRICULUM_CHAPTERS } from "../src/data/curriculum";
+import { BANK_NUMBER_MISTAKES, BANK_OPTION_MISTAKES } from "../src/data/questionMistakes";
+import { checkGeoFigure, figureNumbers, fnValue, angleDeg, dist, labelNumber } from "../src/engine/figure";
+import { QuestionFigure } from "../src/components/QuestionFigure";
+import type { GeoFigure } from "../src/types";
+
+const NEW = CURATED_QUESTIONS.filter((q) => /-t1\d\d$/.test(q.id));
+const numbersIn = (text: string) => (text.replace(/(\d),(\d)/g, "$1.$2").match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+const has = (list: number[], v: number) => list.some((n) => Math.abs(Math.abs(n) - Math.abs(v)) < 1e-9);
+
+/** Giá trị số của phương án đúng (cùng cách đọc như tests/bankFiles.test.ts, rút gọn). */
+function answerValue(q: (typeof NEW)[number]): number | null {
+  if (q.type === "short_answer") return q.expectedNumeric!;
+  let s = q.options![q.correctOptionIndex!].replace(/\$/g, "").replace(/\\text\{[^}]*\}(\^2)?/g, "").replace(/\^\\circ|\\%|%/g, "").replace(/^\s*[a-zA-Z]\s*=/, "");
+  s = s.replace(/\s*(cm|m|km|giờ|học sinh|mét|vòng|cây)?[²³]?\s*$/, "").replace(/,(?=\d)/g, ".").trim();
+  const frac = s.match(/^(-?)\\frac\{(-?\d+)\}\{(-?\d+)\}$/);
+  if (frac) return ((frac[1] ? -1 : 1) * +frac[2]) / +frac[3];
+  return /^-?\d+(\.\d+)?$/.test(s) ? +s : null;
+}
+
+describe("v1.0.14 — 300 câu kho mới", () => {
+  it("đủ 300 câu: 15 câu mỗi chương cho cả 20 chương, mỗi chương đủ 4 mức theo 4/5/4/2", () => {
+    expect(NEW).toHaveLength(300);
+    expect(CURRICULUM_CHAPTERS).toHaveLength(20);
+    for (const ch of CURRICULUM_CHAPTERS) {
+      const list = NEW.filter((q) => q.chapterId === ch.id);
+      expect(list.map((q) => q.id).sort(), ch.id).toEqual(Array.from({ length: 15 }, (_, i) => `q-${ch.id.replace("-", "")}-t${101 + i}`));
+      expect([1, 2, 3, 4].map((d) => list.filter((q) => q.difficulty === d).length), ch.id).toEqual([4, 5, 4, 2]);
+    }
+    expect(NEW.filter((q) => q.type === "mcq")).toHaveLength(181);
+    expect(NEW.filter((q) => q.type === "short_answer")).toHaveLength(119);
+  });
+
+  it("mỗi câu mới có lời giải, gợi ý riêng và lỗi hay mắc", () => {
+    for (const q of NEW) {
+      expect(q.solutionSteps.length, q.id).toBeGreaterThan(0);
+      expect(q.hint, q.id).toBeTruthy();
+      if (q.type === "mcq") expect(BANK_OPTION_MISTAKES[q.id]?.filter(Boolean), q.id).toHaveLength(3);
+      else expect(BANK_NUMBER_MISTAKES[q.id]?.length, q.id).toBeGreaterThan(0);
+    }
+    expect(new Set(NEW.map((q) => q.hint)).size).toBe(300);
+  });
+
+  it("gợi ý không lộ đáp số và không nêu phương án đúng", () => {
+    for (const q of NEW) {
+      if (q.type === "mcq") expect(q.hint!.includes(q.options![q.correctOptionIndex!]), q.id).toBe(false);
+      const v = answerValue(q);
+      if (v !== null && !has(numbersIn(q.prompt), v)) expect(has(numbersIn(q.hint!), v), `${q.id}: ${q.hint}`).toBe(false);
+    }
+  });
+
+  it("thuật ngữ theo SGK 2018 trong câu mới", () => {
+    for (const q of NEW) {
+      const all = [q.prompt, q.hint!, ...q.solutionSteps, ...(q.options ?? []), ...(q.commonMistakes ?? []).map((m) => m.why)].join(" ");
+      expect(all, q.id).not.toMatch(/định lý|Vi-ét|Pitago|Talet/i);
+    }
+  });
+});
+
+describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
+  const FIG = NEW.filter((q) => q.figure);
+
+  it("ít nhất 150 câu mới có hình; mỗi chương hình học có ít nhất 14 câu có hình", () => {
+    expect(FIG.length).toBeGreaterThanOrEqual(150);
+    for (const id of ["g6-c4", "g7-c4", "g7-c5", "g8-c4", "g8-c5", "g9-c4", "g9-c5"]) {
+      expect(FIG.filter((q) => q.chapterId === id).length, id).toBeGreaterThanOrEqual(14);
+    }
+    expect(FIG.filter((q) => q.chapterId === "g6-c5" && q.figure!.k === "bars").length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("hình hình học đúng tỉ lệ: độ dài ghi số cùng một tỉ lệ, góc ghi số và góc vuông đo đúng, điểm nằm trên đường tròn", () => {
+    for (const q of FIG.filter((x) => x.figure!.k === "geo")) expect(checkGeoFigure(q.figure as GeoFigure), q.id).toEqual([]);
+  });
+
+  it("bộ đo hình bắt được hình sai", () => {
+    const wrong: GeoFigure = { k: "geo", pts: { A: [0, 0], B: [4, 0], C: [0, 3] }, segs: [["A", "B", "4 cm"], ["A", "C", "5 cm"]], angles: [["B", "A", "C", "60°"]], rights: [["A", "B", "C"]] };
+    const errs = checkGeoFigure(wrong);
+    expect(errs.some((e) => e.includes("tỉ lệ"))).toBe(true);
+    expect(errs.some((e) => e.includes("60°"))).toBe(true);
+    expect(errs.some((e) => e.includes("vuông"))).toBe(true);
+    expect(angleDeg([1, 0], [0, 0], [0, 1])).toBeCloseTo(90, 9);
+    expect(dist([0, 0], [3, 4])).toBe(5);
+    expect(labelNumber("2,5 cm")).toBe(2.5);
+    expect(labelNumber("x")).toBeNull();
+  });
+
+  it("mọi số ghi trên hình đều có trong đề, hình không ghi đáp số", () => {
+    for (const q of FIG) {
+      const f = q.figure!;
+      const inPrompt = numbersIn(q.prompt);
+      if (f.k === "bars") {
+        expect(q.prompt, q.id).toMatch(/biểu đồ/i);
+        expect(f.values.length, q.id).toBe(f.labels.length);
+        continue;
+      }
+      for (const v of figureNumbers(f)) expect(has(inPrompt, v), `${q.id}: số ${v} trên hình`).toBe(true);
+      const ans = answerValue(q);
+      if (ans !== null && f.k !== "axis" && !has(inPrompt, ans)) expect(has(figureNumbers(f), ans), q.id).toBe(false);
+    }
+  });
+
+  it("đồ thị: điểm nằm trong khung; điểm đặt trên đường vẽ thì đúng tọa độ", () => {
+    for (const q of FIG.filter((x) => x.figure!.k === "graph")) {
+      const f = q.figure!;
+      if (f.k !== "graph") continue;
+      expect(f.x[0], q.id).toBeLessThan(f.x[1]);
+      expect(f.y[0], q.id).toBeLessThan(f.y[1]);
+      for (const p of f.pts ?? []) {
+        expect(p.x >= f.x[0] && p.x <= f.x[1] && p.y >= f.y[0] && p.y <= f.y[1], `${q.id} ${p.label}`).toBe(true);
+      }
+      expect(f.fns.every((fn) => Number.isFinite(fnValue(fn, 1))), q.id).toBe(true);
+    }
+  });
+
+  it("app vẽ được mọi hình: SVG có tên điểm, nhãn, không có số lỗi", () => {
+    const out = process.env.VE_HINH ? path.resolve(process.env.VE_HINH) : null;
+    if (out) fs.mkdirSync(out, { recursive: true });
+    for (const q of FIG) {
+      const html = renderToStaticMarkup(React.createElement(QuestionFigure, { figure: q.figure }));
+      expect(html, q.id).toContain("<svg");
+      expect(html, q.id).not.toMatch(/NaN|Infinity|undefined/);
+      const f = q.figure!;
+      if (f.k === "geo") {
+        for (const name of Object.keys(f.pts)) if (!(f.hide ?? []).includes(name)) expect(html, `${q.id} ${name}`).toContain(`>${name}</text>`);
+        for (const s of f.segs ?? []) if (s[2]) expect(html, `${q.id} ${s[2]}`).toContain(s[2]);
+      }
+      if (f.k === "bars") for (const l of f.labels) expect(html, q.id).toContain(l);
+      if (out) fs.writeFileSync(path.join(out, `${q.id}.svg`), html.replace(/^<div[^>]*>/, "").replace(/<\/div>$/, "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" style="background:#fff" '));
+    }
+  });
+});

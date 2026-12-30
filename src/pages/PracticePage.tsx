@@ -27,6 +27,7 @@ import { elapsedSeconds } from "../engine/daily";
 import { buildProgressiveHints, computePracticeXp, regradeSingle } from "../engine/hints";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
+import { QuestionFigure } from "../components/QuestionFigure";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
 import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
@@ -319,6 +320,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
           </div>
 
           {currentQ.diagramId && <GeometryDiagram diagramId={currentQ.diagramId} className="max-w-md" />}
+          {currentQ.figure && <QuestionFigure figure={currentQ.figure} className="max-w-md" />}
 
           <ProgressiveHintPanel
             hints={progressiveHints}

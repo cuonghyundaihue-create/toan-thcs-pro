@@ -1,0 +1,26 @@
+name: Xuất hình câu hỏi để xem
+
+# Chỉ chạy tay. Vẽ mọi hình của câu hỏi ra tệp SVG để người kiểm xem bằng mắt; không đóng gói, không phát hành.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hinh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vitest run tests/v114.test.ts
+        env:
+          VE_HINH: hinh-ve
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hinh-ve
+          path: hinh-ve
+          retention-days: 3

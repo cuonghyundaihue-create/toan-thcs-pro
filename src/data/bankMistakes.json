@@ -539,6 +539,1092 @@
    null,
    "Bạn đã thay $x^2$ bằng $2$ thay vì $2^2 = 4$: $2a - 10 + 6 = 0$.",
    "Thử lại: $3 \\cdot 4 - 10 + 6 = 8 \\neq 0$."
+  ],
+  "q-g6c1-t101": [
+   null,
+   "Bạn đã đếm cả chữ số lặp lại. Trong một tập hợp, mỗi phần tử chỉ được kể một lần, nên chữ số $2$ xuất hiện hai lần vẫn chỉ tính là một phần tử.",
+   "Bạn đã bỏ sót chữ số $0$. Chữ số $0$ cũng là một chữ số của số đã cho nên cũng là một phần tử của $D$.",
+   "Bạn đã cộng các chữ số lại. Đề hỏi số phần tử, tức là đếm xem tập hợp có bao nhiêu chữ số khác nhau."
+  ],
+  "q-g6c1-t102": [
+   "Bạn đã đổi chỗ cơ số và số mũ. Cơ số là thừa số được nhân lặp lại ($7$), số mũ là số thừa số.",
+   "Bạn đã đếm số dấu nhân thay vì đếm số thừa số. Có bao nhiêu chữ số $7$ được nhân với nhau thì số mũ bằng bấy nhiêu.",
+   "Bạn đã nhân cơ số với số thừa số. Lũy thừa là nhân lặp lại cùng một số, không phải phép nhân $7$ với số lần.",
+   null
+  ],
+  "q-g6c1-t103": [
+   "Số có chữ số tận cùng là $5$ chỉ chia hết cho $5$, không chia hết cho $2$ vì là số lẻ. Số chia hết cho cả $2$ và $5$ phải có chữ số tận cùng là $0$.",
+   "Số có chữ số tận cùng là $2$ chia hết cho $2$ nhưng không chia hết cho $5$. Bạn cần số có chữ số tận cùng là $0$.",
+   null,
+   "Bạn đã nhìn thấy chữ số $0$ ở giữa. Dấu hiệu chia hết cho $2$ và $5$ chỉ xét chữ số tận cùng, phải là $0$."
+  ],
+  "q-g6c1-t105": [
+   null,
+   "Bạn đã làm phép trừ trước. Thứ tự đúng: lũy thừa trước, rồi nhân, sau cùng mới trừ.",
+   "Bạn đã tính $3^2$ thành $3 \\cdot 2$. Lũy thừa $3^2$ là $3 \\cdot 3$.",
+   "Bạn đã nhân $4$ với $3$ rồi mới bình phương. Số mũ $2$ chỉ gắn với cơ số $3$, phải tính $3^2$ trước rồi nhân với $4$."
+  ],
+  "q-g6c1-t107": [
+   "$\\{1\\}$ là một tập hợp, không phải một phần tử. Giữa tập hợp với tập hợp ta dùng kí hiệu $\\subset$, còn $\\in$ dùng cho phần tử.",
+   "Tập con phải có mọi phần tử đều thuộc $A$. Phần tử $4$ không thuộc $A$ nên cách viết này sai.",
+   null,
+   "$7$ là một phần tử nên phải dùng kí hiệu $\\in$. Kí hiệu $\\subset$ chỉ dùng giữa hai tập hợp."
+  ],
+  "q-g6c1-t108": [
+   "Bạn đã nhân hai số mũ. Khi nhân hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ.",
+   null,
+   "Bạn đã nhân hai cơ số với nhau. Hai lũy thừa cùng cơ số thì giữ nguyên cơ số $3$.",
+   "Bạn đã cộng hai cơ số. Cơ số được giữ nguyên, chỉ có số mũ được cộng lại."
+  ],
+  "q-g6c1-t111": [
+   "Bạn đã cộng $12$ và $18$ phút. Thời điểm hai tuyến cùng xuất bến phải là bội chung của $12$ và $18$; lần gần nhất ứng với BCNN.",
+   "Bạn đã nhân $12 \\cdot 18$ phút. Tích là một bội chung nhưng chưa phải nhỏ nhất; cần tìm BCNN của $12$ và $18$.",
+   null,
+   "Bạn đã tìm ƯCLN của $12$ và $18$. Sau đó tuyến nào cũng chưa đến chuyến kế tiếp; cần tìm BCNN."
+  ],
+  "q-g6c1-t112": [
+   "Bạn đã cộng $15$ vào $45$. Muốn tìm số hạng chưa biết ta lấy tổng trừ đi số hạng đã biết: $3 \\cdot (x - 4) = 45 - 15$.",
+   null,
+   "Bạn mới tìm được giá trị của $x - 4$. Còn phải cộng thêm $4$ để tìm $x$.",
+   "Bạn đã lấy $30$ trừ $3$. Từ $3 \\cdot (x - 4) = 30$ phải chia cho $3$ để tìm $x - 4$."
+  ],
+  "q-g6c1-t115": [
+   "Đó là số chia hết cho cả $4$, $6$, $9$. Số cần tìm chia đều dư $1$ nên còn phải cộng thêm $1$.",
+   "Bạn đã nhân $4 \\cdot 6 \\cdot 9$. Tích này là bội chung nhưng không nhỏ nhất vì ba số có ước chung; cần dùng BCNN.",
+   null,
+   "Bạn đã trừ $1$ thay vì cộng $1$. Số chia cho $4$, $6$, $9$ đều dư $1$ thì $n - 1$ chia hết cho cả ba số."
+  ],
+  "q-g6c2-t101": [
+   "Bạn đã so sánh phần số tự nhiên như với số dương. Với hai số nguyên âm, số nào nằm gần $0$ hơn (bên phải hơn) thì lớn hơn.",
+   "Điểm $C$ biểu diễn số $0$, mà $0$ không phải là số nguyên âm.",
+   null,
+   "Điểm $D$ nằm bên phải $0$ nên biểu diễn số nguyên dương, không phải số âm."
+  ],
+  "q-g6c2-t103": [
+   null,
+   "Bạn quên dấu của tích. Nhân hai số nguyên khác dấu ta được số nguyên âm.",
+   "Bạn đã cộng hai số thay vì nhân.",
+   "Bạn đã trừ $7$ thay vì nhân với $7$. Hãy nhân phần số tự nhiên $6 \\cdot 7$ rồi đặt dấu âm."
+  ],
+  "q-g6c2-t105": [
+   "Bạn đã cộng hai số tại $A$ và $B$. Khoảng cách là số đơn vị giữa hai điểm, bằng số lớn trừ số nhỏ.",
+   "Bạn đã bỏ dấu âm của số tại $A$, coi hai điểm cùng nằm một phía của $0$. Hai điểm nằm hai phía nên các khoảng cộng dồn qua điểm $0$.",
+   null,
+   "Bạn đã lấy số nhỏ trừ số lớn. Khoảng cách luôn không âm: lấy số lớn trừ số nhỏ."
+  ],
+  "q-g6c2-t106": [
+   "Bạn chỉ đổi dấu số hạng đầu trong ngoặc. Bỏ ngoặc có dấu $-$ phải đổi dấu tất cả các số hạng: $-(15 - 28) = -15 + 28$.",
+   null,
+   "Bạn đã bỏ qua dấu $-$ trước ngoặc. Trong ngoặc bằng $-13$, còn phải lấy số đối của nó.",
+   "Bạn đã đổi dấu cả số $-13$ nằm ngoài ngoặc. Quy tắc dấu ngoặc chỉ áp dụng cho các số hạng trong ngoặc."
+  ],
+  "q-g6c2-t107": [
+   null,
+   "Bạn đã coi cả hai lần đều là đi xuống. Đi lên ứng với cộng, đi xuống ứng với trừ: $4 - 7 + 2$.",
+   "Bạn đã cộng cả số tầng đi xuống. Đi xuống $7$ tầng phải trừ $7$.",
+   "Bạn đã lấy số lớn trừ số nhỏ cho dễ tính, làm sai thứ tự và mất dấu. Hãy tính đúng $4 - 7 + 2$ từ trái sang phải."
+  ],
+  "q-g6c2-t109": [
+   "Bạn quên số $0$. Số $0$ là bội của mọi số nguyên khác $0$.",
+   "Bạn đã tính cả $-12$ và $12$. Dấu $<$ cho biết không lấy hai số đầu mút.",
+   null,
+   "Bạn chỉ đếm các bội dương. Bội của $4$ còn có các số nguyên âm và số $0$."
+  ],
+  "q-g6c2-t111": [
+   null,
+   "Bạn đã tính đúng phần số nhưng sai dấu. Tổng $12 + (-5) + (-9)$ là số âm, tức là lỗ.",
+   "Bạn đã cộng cả tiền lỗ như tiền lãi. Lỗ ứng với số nguyên âm: $-5$ và $-9$.",
+   "Bạn chỉ cộng hai tháng lỗ mà quên tháng thứ nhất có lãi $12$ triệu đồng."
+  ],
+  "q-g6c2-t112": [
+   "Bạn quên dấu. Tích của $-17$ với số dương là số âm.",
+   "Bạn đã trừ $63 - 37$ khi đặt thừa số chung. Giữa hai tích là dấu cộng nên trong ngoặc là $63 + 37$.",
+   "Bạn đã cộng $-17$ với $100$. Sau khi đặt thừa số chung phải nhân: $(-17) \\cdot (63 + 37)$.",
+   null
+  ],
+  "q-g6c2-t115": [
+   null,
+   "Bạn đã tính cả $-7$. Dấu $<$ ở bên trái cho biết không lấy $-7$.",
+   "Bạn đã bỏ số $9$. Dấu $\\le$ cho biết có lấy $9$.",
+   "Bạn quên các số nguyên âm. Trong khoảng còn có $-6; -5; \\dots; -1$."
+  ],
+  "q-g6c3-t101": [
+   null,
+   "Bạn đã lấy số ô tô màu chia cho số ô không tô màu. Mẫu số phải là tổng số ô của cả hình.",
+   "Đó là phần không tô màu. Đề hỏi phần được tô màu.",
+   "Bạn đã chia cho số ô của một hàng. Hình có hai hàng, mẫu số là số ô của cả hình chữ nhật."
+  ],
+  "q-g6c3-t102": [
+   "Bạn chỉ đếm một chữ số sau dấu phẩy. Số $3,07$ có hai chữ số thập phân nên mẫu là $100$.",
+   "Bạn đã đếm cả chữ số phần nguyên. Số chữ số $0$ ở mẫu bằng số chữ số sau dấu phẩy.",
+   "Bạn đã bỏ chữ số $0$ ở hàng phần mười, coi số này như $3,7$. Chữ số $0$ đứng sau dấu phẩy vẫn giữ chỗ cho hàng phần mười.",
+   null
+  ],
+  "q-g6c3-t104": [
+   "Bạn đã cắt bỏ các chữ số phía sau mà không làm tròn. Chữ số ngay sau hàng phần mười là $6 \\ge 5$ nên phải tăng hàng phần mười thêm $1$.",
+   null,
+   "Đó là làm tròn đến hàng phần trăm (giữ hai chữ số thập phân). Hàng phần mười chỉ giữ một chữ số sau dấu phẩy.",
+   "Đó là làm tròn đến hàng đơn vị. Hàng phần mười là chữ số đầu tiên sau dấu phẩy."
+  ],
+  "q-g6c3-t105": [
+   null,
+   "Bạn đã cộng tử với tử, mẫu với mẫu. Phải quy đồng mẫu số rồi cộng các tử số.",
+   "Bạn đã bỏ dấu âm của phân số thứ nhất. Tử số $-3$ là số âm nên sau khi quy đồng tử mới là $-9$.",
+   "Bạn đã quy đồng mẫu thành $12$ nhưng quên nhân tử số với cùng thừa số phụ."
+  ],
+  "q-g6c3-t107": [
+   "Bạn đã nhân hai phân số. Muốn chia cho một phân số, ta nhân với phân số nghịch đảo của số chia.",
+   "Bạn đã đảo ngược số bị chia. Chỉ đảo ngược số chia $\\frac{2}{3}$.",
+   null,
+   "Bạn đã đảo ngược cả hai phân số. Số bị chia giữ nguyên, chỉ số chia được đảo ngược."
+  ],
+  "q-g6c3-t109": [
+   null,
+   "Bạn đã ghép chữ số phần nguyên $2$ với tử số $3$. Hai hình tô đủ ứng với $2 = \\frac{10}{5}$, cộng thêm $\\frac{3}{5}$.",
+   "Bạn chỉ đếm hình cuối cùng. Hai hình phía trên được tô kín, mỗi hình là một đơn vị.",
+   "Bạn đã lấy mẫu là tổng số ô của cả ba hình. Mỗi hình là một đơn vị nên mẫu số là số phần của một hình."
+  ],
+  "q-g6c3-t111": [
+   "Đó là diện tích trồng lúa ($\\frac{3}{5}$ thửa ruộng). Phần trồng rau là $1 - \\frac{3}{5}$ thửa ruộng.",
+   "Bạn đã lấy $\\frac{2}{5}$ của chu vi. Phần trồng rau là một phần của diện tích, nên phải tính diện tích thửa ruộng trước.",
+   null,
+   "Bạn chỉ lấy $\\frac{2}{5}$ của chiều dài. Còn phải nhân với chiều rộng để được diện tích."
+  ],
+  "q-g6c3-t112": [
+   "Bạn đã chuyển $\\frac{1}{2}$ sang vế phải mà không đổi dấu. Ta có $\\frac{2}{3}x = \\frac{5}{6} + \\frac{1}{2}$.",
+   null,
+   "Bạn đã nhân với $\\frac{2}{3}$. Muốn tìm thừa số chưa biết phải chia cho $\\frac{2}{3}$.",
+   "Bạn mới tìm được $\\frac{2}{3}x$. Còn phải chia cho $\\frac{2}{3}$ để tìm $x$."
+  ],
+  "q-g6c3-t115": [
+   "Bạn đã cộng tử với tử, mẫu với mẫu. Phải quy đồng mẫu rồi cộng tử.",
+   "Tổng này chưa bằng $1$: sau mỗi lần cộng vẫn còn thiếu đúng phân số cuối cùng mới đủ $1$.",
+   null,
+   "Bạn đã lấy mẫu chung $32$ nhưng giữ nguyên các tử bằng $1$. Phải nhân tử với cùng thừa số phụ như mẫu."
+  ],
+  "q-g6c4-t101": [
+   "Góc vuông có số đo đúng bằng $90^\\circ$. Góc này có số đo nhỏ hơn $90^\\circ$.",
+   "Góc tù có số đo lớn hơn $90^\\circ$ và nhỏ hơn $180^\\circ$. Hãy so sánh số đo đã cho với $90^\\circ$.",
+   null,
+   "Góc bẹt có hai cạnh là hai tia đối nhau, số đo $180^\\circ$. Hai cạnh của góc này không nằm trên một đường thẳng."
+  ],
+  "q-g6c4-t103": [
+   null,
+   "Bạn đã tính $5 \\cdot 5$, đó là số đo diện tích (đơn vị $\\text{cm}^2$). Chu vi là tổng độ dài bốn cạnh.",
+   "Bạn đã nhân cạnh với $2$. Hình vuông có bốn cạnh bằng nhau nên chu vi bằng cạnh nhân $4$.",
+   "Bạn chỉ cộng ba cạnh. Chu vi là tổng độ dài cả bốn cạnh."
+  ],
+  "q-g6c4-t105": [
+   "Bạn chỉ đếm các đoạn nối hai điểm liền nhau. Còn các đoạn như $AC$, $AD$, $BD$ nữa.",
+   "Bạn đã đếm số điểm. Mỗi đoạn thẳng được xác định bởi một cặp điểm.",
+   null,
+   "Bạn đã đếm mỗi đoạn hai lần ($AB$ và $BA$ là cùng một đoạn thẳng)."
+  ],
+  "q-g6c4-t107": [
+   null,
+   "Bạn quên cạnh bên $BC$. Hình thang cân có hai cạnh bên bằng nhau nên $BC = AD$.",
+   "Bạn chỉ cộng hai đáy. Chu vi là tổng độ dài cả bốn cạnh.",
+   "Bạn đã tính như hình bình hành, coi hai đáy bằng nhau. Hình thang cân có hai đáy khác nhau, chỉ hai cạnh bên bằng nhau."
+  ],
+  "q-g6c4-t108": [
+   "Tia $Ox$ trùng với tia $OA$ vì điểm $A$ nằm trên tia $Ox$. Tia đối phải có cùng gốc $O$ và đi theo hướng ngược lại.",
+   "Tia $AO$ có gốc là $A$. Hai tia đối nhau phải chung gốc $O$.",
+   "Tia $BO$ có gốc là $B$. Hai tia đối nhau phải chung gốc và tạo thành một đường thẳng.",
+   null
+  ],
+  "q-g6c4-t110": [
+   "Bạn đã chia $360^\\circ$ cho $5$. Mặt đồng hồ chia thành $12$ khoảng bằng nhau, mỗi khoảng $360^\\circ : 12$.",
+   null,
+   "Đó là phần góc còn lại của cả vòng tròn. Góc giữa hai kim là góc không quá $180^\\circ$.",
+   "Đó chỉ là góc giữa hai số liền nhau. Từ số $12$ đến số $5$ có $5$ khoảng như vậy."
+  ],
+  "q-g6c4-t111": [
+   null,
+   "Bạn quên chia $2$ khi tính diện tích hình thoi. Diện tích hình thoi bằng nửa tích hai đường chéo.",
+   "Bạn đổi $6\\text{ m}^2$ sai thành $600\\text{ cm}^2$. Vì $1\\text{ m}^2 = 10\\,000\\text{ cm}^2$.",
+   "Bạn đổi $6\\text{ m}^2$ sai thành $6\\,000\\text{ cm}^2$. Vì $1\\text{ m} = 100$ cm nên $1\\text{ m}^2 = 100 \\cdot 100\\text{ cm}^2$."
+  ],
+  "q-g6c4-t113": [
+   "Đó là diện tích cái ao. Phần trồng cỏ bằng diện tích mảnh đất trừ diện tích ao.",
+   "Bạn đã trừ chu vi của ao. Phải trừ diện tích ao, bằng cạnh nhân cạnh.",
+   null,
+   "Bạn đã tính diện tích ao là $6 \\cdot 2$. Diện tích hình vuông là cạnh nhân cạnh."
+  ],
+  "q-g6c4-t115": [
+   null,
+   "Bạn đã chia cả chu vi cho $4$ phần. Chu vi gồm hai lần (dài + rộng), nên lấy nửa chu vi chia cho $3 + 1 = 4$ phần.",
+   "Bạn đã chia nửa chu vi cho $3$ phần. Chiều dài $3$ phần cộng chiều rộng $1$ phần là $4$ phần bằng nhau.",
+   "Bạn đã coi mảnh vườn là hình vuông có chu vi $48$ m. Chiều dài gấp $3$ lần chiều rộng nên hai kích thước khác nhau."
+  ],
+  "q-g6c5-t101": [
+   null,
+   "Bạn đã chọn cột thấp nhất. Môn được nhiều bạn chọn nhất ứng với cột cao nhất.",
+   "Bạn đã chọn môn ghi đầu tiên trên biểu đồ. Thứ tự các cột không cho biết nhiều hay ít; phải so sánh chiều cao các cột.",
+   "Bạn chưa so sánh hết các cột. Cột Cờ vua cao nhưng vẫn còn một cột cao hơn."
+  ],
+  "q-g6c5-t102": [
+   "Đó là khả năng theo lí thuyết của xúc xắc cân đối. Xác suất thực nghiệm tính từ kết quả các lần gieo thật.",
+   "Bạn đã chia cho số lần không xuất hiện mặt $6$ chấm. Mẫu phải là tổng số lần gieo.",
+   "Bạn đã đảo ngược tỉ số. Xác suất thực nghiệm là số lần sự kiện xảy ra chia tổng số lần thử, luôn không vượt quá $1$.",
+   null
+  ],
+  "q-g6c5-t103": [
+   "Bạn đã cộng hai tháng. Muốn biết nhiều hơn bao nhiêu phải lấy hiệu.",
+   "Bạn đã so tháng 2 với tháng 3. Đề hỏi so với tháng 1.",
+   null,
+   "Bạn đã lấy cột tháng 3 thay cho tháng 2."
+  ],
+  "q-g6c5-t105": [
+   null,
+   "Bạn đã bỏ các bạn đạt đúng $8$ điểm. \"Từ $8$ điểm trở lên\" gồm cả điểm $8$.",
+   "Bạn đã viết số học sinh thành phần trăm. Phải chia số học sinh đạt yêu cầu cho tổng số học sinh rồi nhân $100\\%$.",
+   "Bạn đã tính cả các bạn đạt $7$ điểm. Chỉ lấy các mức $8$, $9$, $10$."
+  ],
+  "q-g6c5-t107": [
+   "Bạn đã chia đều cho ba màu. Xác suất thực nghiệm phải tính từ số lần rút thật, không phải từ số màu.",
+   "Bạn đã chia cho số lần rút không được thẻ xanh. Mẫu phải là tổng số lần rút.",
+   null,
+   "Bạn đã đảo ngược tỉ số. Lấy số lần rút được thẻ xanh chia cho tổng số lần rút; kết quả không vượt quá $1$."
+  ],
+  "q-g6c5-t109": [
+   null,
+   "Đó là khả năng theo lí thuyết khi đồng xu cân đối. Xác suất thực nghiệm tính từ số lần tung thật.",
+   "Đó là xác suất thực nghiệm của mặt Sấp. Đề hỏi mặt Ngửa.",
+   "Bạn đã chia cho số lần xuất hiện mặt Sấp. Mẫu phải là tổng số lần tung."
+  ],
+  "q-g6c5-t111": [
+   "Đó là khả năng theo lí thuyết (ba mặt chẵn trên sáu mặt). Xác suất thực nghiệm phải dùng số lần gieo thật.",
+   "Bạn đã cộng các mặt lẻ $1$, $3$, $5$. Số chấm chẵn là $2$, $4$, $6$.",
+   null,
+   "Bạn chỉ lấy mặt $2$ chấm. Sự kiện số chẵn gồm cả mặt $4$ và mặt $6$ chấm."
+  ],
+  "q-g6c5-t113": [
+   null,
+   "Bạn đã tính cả ngày có số lượt khách bằng đúng trung bình. Đề hỏi các ngày lớn hơn trung bình.",
+   "Bạn đã đếm các ngày có số lượt khách nhỏ hơn trung bình.",
+   "Đó là số lượt khách trung bình mỗi ngày. Đề hỏi số ngày vượt mức đó."
+  ],
+  "q-g6c5-t115": [
+   "Đó là xác suất thực nghiệm của sự kiện khách trả bằng tiền mặt. Sự kiện đề hỏi gồm các khách chuyển khoản và trả thẻ.",
+   "Bạn đã coi ba cách thanh toán có khả năng như nhau. Xác suất thực nghiệm phải dùng số khách thật trên biểu đồ.",
+   null,
+   "Bạn chỉ tính khách chuyển khoản. Khách trả bằng thẻ cũng không trả tiền mặt."
+  ],
+  "q-g7c1-t101": [
+   null,
+   "Điểm $A$ nằm bên trái điểm $0$ nên biểu diễn số âm. Bạn đã bỏ mất dấu trừ.",
+   "Bạn đã đếm khoảng cách từ $A$ tới vạch $-1$ rồi coi như khoảng cách tới $0$. Hãy đếm số phần từ điểm $0$ sang trái tới điểm $A$.",
+   "Bạn coi mỗi vạch chia là $\\frac{1}{2}$ đơn vị. Đơn vị được chia thành bốn phần nên mỗi vạch là một phần tư."
+  ],
+  "q-g7c1-t102": [
+   "$9$ là số chính phương nên căn bậc hai số học của nó là một số tự nhiên. Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.",
+   "Đây là số thập phân vô hạn tuần hoàn, viết được thành phân số nên là số hữu tỉ. Số vô tỉ là số thập phân vô hạn không tuần hoàn.",
+   "Một phân số có tử và mẫu là số nguyên, mẫu khác $0$, luôn là số hữu tỉ, kể cả khi mang dấu trừ.",
+   null
+  ],
+  "q-g7c1-t104": [
+   "Bạn đã so sánh giá trị tuyệt đối. Mọi số âm đều nhỏ hơn số dương, nên chỉ cần so sánh hai số dương.",
+   null,
+   "Bạn chưa đổi về cùng một dạng. Đổi $\\frac{5}{8}$ ra số thập phân rồi mới so sánh với $0,6$.",
+   "Bạn đã bỏ qua dấu trừ của phân số. Số âm luôn nhỏ hơn $0$ nên không thể là số lớn nhất ở đây."
+  ],
+  "q-g7c1-t106": [
+   "Giá trị tuyệt đối là khoảng cách từ điểm đến $0$ nên không bao giờ âm. Bạn đã giữ nguyên dấu của $x$.",
+   "Bạn chỉ đọc vạch số nguyên gần $0$ hơn ở bên phải $M$. Điểm $M$ nằm giữa hai vạch nên còn thêm nửa đơn vị.",
+   "Bạn chỉ đọc vạch số nguyên ở bên trái $M$. Điểm $M$ nằm chính giữa hai vạch, hãy lấy giá trị ở giữa.",
+   null
+  ],
+  "q-g7c1-t108": [
+   "Điểm $B$ nằm bên phải $0$ nên biểu diễn số dương $\\frac{5}{4}$. Số $-\\frac{5}{4}$ phải nằm bên trái $0$.",
+   null,
+   "Bạn đã đếm $5$ phần từ vạch $-2$ sang phải. Cần đếm $5$ phần bắt đầu từ $0$ sang trái.",
+   "Bạn chỉ lấy phần nguyên $-1$ của hỗn số $-1\\frac{1}{4}$ mà bỏ phần $\\frac{1}{4}$. Hãy đi thêm một phần nữa sang trái."
+  ],
+  "q-g7c1-t109": [
+   null,
+   "Bạn đã cho cả nhóm $416$ lặp lại. Khi chia $5$ cho $12$, chỉ có chữ số $6$ lặp lại mãi, chữ số $4$ và $1$ không lặp.",
+   "Bạn đã chia ngược, lấy $12$ chia cho $5$. Phân số $\\frac{5}{12}$ nghĩa là $5 : 12$.",
+   "Bạn đã dừng phép chia khi vẫn còn dư. Phép chia $5 : 12$ không bao giờ hết nên kết quả là số thập phân vô hạn tuần hoàn."
+  ],
+  "q-g7c1-t111": [
+   "Bạn đã cộng hai nhiệt độ. Mức tăng là nhiệt độ lúc sau trừ nhiệt độ lúc đầu.",
+   "Bạn đã lấy nhiệt độ buổi sáng trừ nhiệt độ buổi trưa. Mức tăng bằng nhiệt độ lúc sau trừ nhiệt độ lúc đầu.",
+   null,
+   "Bạn đã đọc điểm $A$ thành một số nguyên. Điểm $A$ nằm chính giữa hai vạch nên có thêm nửa độ."
+  ],
+  "q-g7c1-t112": [
+   "Bạn quên trường hợp âm. Hai số đối nhau có cùng bình phương nên $x - \\frac{1}{2}$ có thể bằng $\\frac{3}{4}$ hoặc $-\\frac{3}{4}$.",
+   null,
+   "Bạn đã chia $\\frac{9}{16}$ cho $2$ thay vì tìm số có bình phương bằng $\\frac{9}{16}$. Bình phương không phải là nhân với $2$.",
+   "Bạn chuyển $-\\frac{1}{2}$ sang vế phải mà không đổi dấu. Từ $x - \\frac{1}{2} = \\frac{3}{4}$ ta có $x = \\frac{3}{4} + \\frac{1}{2}$."
+  ],
+  "q-g7c1-t114": [
+   "Bạn chỉ giữ lại số hạng cuối $\\frac{1}{50}$ mà quên số hạng đầu. Sau khi tách và rút gọn, còn lại $1 - \\frac{1}{50}$.",
+   "Bạn tách $\\frac{1}{n(n+1)}$ thành tổng $\\frac{1}{n} + \\frac{1}{n+1}$. Cách tách đúng là hiệu $\\frac{1}{n} - \\frac{1}{n+1}$.",
+   "Bạn dừng ở số hạng $\\frac{1}{49}$. Số hạng cuối là $\\frac{1}{49} - \\frac{1}{50}$ nên còn lại phân số có mẫu $50$.",
+   null
+  ],
+  "q-g7c2-t101": [
+   "Bạn đã lấy hoành độ chia tung độ. Từ $y = ax$ ta có $a = \\frac{y}{x}$, tung độ đứng trên.",
+   "Bạn đã lấy tung độ trừ hoành độ. Với $y = ax$, tung độ bằng $a$ nhân hoành độ nên phải chia.",
+   null,
+   "Bạn đã nhân tung độ với hoành độ. Thay tọa độ của $A$ vào $y = ax$ rồi chia hai vế cho hoành độ."
+  ],
+  "q-g7c2-t103": [
+   null,
+   "Bạn đã nhân $12$ với $x$ như đại lượng tỉ lệ thuận. Tỉ lệ nghịch có $x \\cdot y = 12$ nên $y = \\frac{12}{x}$.",
+   "Bạn bỏ mất dấu âm của $x$. Một số dương chia cho một số âm thì được số âm.",
+   "Bạn đã lấy $x$ chia cho hệ số. Từ $x \\cdot y = 12$ ta có $y$ bằng hệ số chia cho $x$."
+  ],
+  "q-g7c2-t104": [
+   "Ở tỉ lệ thức này tích chéo là $2 \\cdot 6$ và $5 \\cdot 15$, không bằng nhau. Hai số ở cùng một vế của đẳng thức tích phải nằm chéo nhau.",
+   "Bạn đã đặt hai số của cùng một tích thành một phân số. Kiểm tra tích chéo: $2 \\cdot 6$ khác $15 \\cdot 5$.",
+   "Bạn đã ghép $2$ và $6$ thành một phân số nhưng đặt $15$ lên tử ở vế kia. Tích chéo $2 \\cdot 5$ khác $6 \\cdot 15$.",
+   null
+  ],
+  "q-g7c2-t105": [
+   "Bạn quên dấu trừ của hệ số: với $x = -2$ thì $y = -0,5 \\cdot (-2)$ là số dương. Hãy thay hoành độ vào công thức và giữ đúng dấu.",
+   "Bạn đã đổi vai trò của $x$ và $y$: với $x = 2$ thì $y = -0,5 \\cdot 2$. Luôn thay hoành độ (số đứng trước) vào công thức.",
+   null,
+   "Điểm này có hoành độ và tung độ cùng dấu, nhưng đồ thị $y = -0,5x$ chỉ đi qua góc phần tư thứ II và thứ IV."
+  ],
+  "q-g7c2-t107": [
+   null,
+   "Bạn đã coi số tiền tỉ lệ nghịch với số ki-lô-gam. Mua nhiều gạo hơn thì phải trả nhiều tiền hơn, đây là tỉ lệ thuận.",
+   "Bạn chỉ cộng thêm $3$ nghìn đồng cho $3$ kg mua thêm. Hãy tính giá $1$ kg rồi nhân với số ki-lô-gam.",
+   "Đây mới là giá của $1$ kg gạo. Còn phải nhân với $8$ kg."
+  ],
+  "q-g7c2-t109": [
+   "Bạn đã coi thời gian tỉ lệ thuận với vận tốc. Trên cùng một quãng đường, đi nhanh hơn thì mất ít thời gian hơn, đây là tỉ lệ nghịch.",
+   "Bạn đã lấy tỉ số hai vận tốc $60 : 40$ làm thời gian. Tỉ số đó cho biết thời gian giảm đi bao nhiêu lần.",
+   null,
+   "Đây là độ dài quãng đường. Còn phải chia quãng đường cho vận tốc mới để được thời gian."
+  ],
+  "q-g7c2-t111": [
+   null,
+   "Đây là số ngày đội $18$ người làm phần việc còn lại. Còn phải so với số ngày còn lại theo dự định.",
+   "Bạn đã so số ngày làm phần còn lại với cả $10$ ngày dự định. Phải so với số ngày dự định còn lại sau $4$ ngày đầu.",
+   "Bạn tính như thể $18$ người làm từ ngày đầu. Trong $4$ ngày đầu chỉ có $12$ người, nên chỉ tính lại phần việc còn lại."
+  ],
+  "q-g7c2-t112": [
+   "Bạn đã nhân tung độ với hệ số để tìm hoành độ. Từ $y = 2x$ ta có $x = \\frac{y}{2}$, phải chia cho hệ số.",
+   "Bạn đã cộng hai hoành độ. $M$ và $N$ nằm trên cùng một đường nằm ngang nên $MN$ bằng hiệu hai hoành độ.",
+   "Bạn lấy hoành độ nhỏ trừ hoành độ lớn nên ra số âm. Độ dài đoạn thẳng luôn dương, hãy lấy số lớn trừ số nhỏ.",
+   null
+  ],
+  "q-g7c2-t114": [
+   "Bạn bỏ mất dấu: $k^3 = -8$ thì $k$ là số âm, vì lập phương của số dương luôn dương.",
+   null,
+   "Bạn đã coi $k = -8$, tức là quên rằng $x \\cdot y \\cdot z = 30k^3$. Cần tìm số $k$ có lập phương bằng $-8$.",
+   "Đây mới là giá trị của $z$. Đề hỏi tổng $x + y + z$."
+  ],
+  "q-g7c3-t101": [
+   null,
+   "Bạn bỏ mất dấu trừ đứng trước $5x^2$. Hệ số đi kèm cả dấu của hạng tử.",
+   "$3$ là hệ số của $x$, hạng tử viết đầu tiên. Hãy tìm đúng hạng tử chứa $x^2$.",
+   "$1$ là hệ số của $x^3$, đó là hệ số cao nhất. Đề hỏi hệ số của hạng tử chứa $x^2$."
+  ],
+  "q-g7c3-t102": [
+   "Bạn mới tính tổng chiều dài và chiều rộng. Chu vi bằng hai lần tổng đó.",
+   "Đó là biểu thức diện tích. Chu vi là hai lần tổng chiều dài và chiều rộng.",
+   "Bạn chỉ nhân $2$ với $x + x$ mà quên nhân $2$ với $-3$. Phải nhân $2$ với cả tổng $x + (x - 3)$.",
+   null
+  ],
+  "q-g7c3-t104": [
+   "Thay $x = 3$ được $3 + 3 = 6$, khác $0$. Đa thức này có nghiệm là số đối của $3$.",
+   null,
+   "Thay $x = 3$ được $9 - 3 = 6$, khác $0$. Bạn đã quên bình phương số $3$ khi thay vào.",
+   "Thay $x = 3$ được $9$, khác $0$. Thấy số $3$ trong đa thức không có nghĩa $3$ là nghiệm."
+  ],
+  "q-g7c3-t105": [
+   null,
+   "Bạn đã cộng $-5x$ với $-2x$. Hạng tử là $+2x$ nên $-5x + 2x = -3x$.",
+   "Bạn quên cộng hạng tử $x^2$ (hệ số $1$) vào $3x^2$.",
+   "Bạn đã cộng cả số mũ khi cộng các hạng tử đồng dạng. Khi cộng, chỉ cộng hệ số, giữ nguyên lũy thừa của biến."
+  ],
+  "q-g7c3-t107": [
+   "Bạn quên quy tắc dấu: $-2x \\cdot (-3x)$ là tích hai số âm nên mang dấu dương.",
+   "Bạn quên nhân $-2x$ với hạng tử cuối $1$. Phải nhân đơn thức với mọi hạng tử trong ngoặc.",
+   null,
+   "Bạn chỉ nhân hệ số $-2$ mà quên nhân thêm biến $x$. Khi nhân $x$ với $x^2$, số mũ cộng lại."
+  ],
+  "q-g7c3-t109": [
+   null,
+   "Bạn chỉ nhân $x$ với $2x$ mà quên nhân $x$ với $3$. Phải nhân $x$ với cả hai hạng tử.",
+   "Đó là chu vi thửa ruộng. Diện tích bằng chiều dài nhân chiều rộng.",
+   "Bạn đã cộng chiều dài với chiều rộng. Diện tích hình chữ nhật là tích của chúng."
+  ],
+  "q-g7c3-t110": [
+   "Bạn bỏ sót hạng tử $3x : 3x$. Thương này bằng $1$, không bằng $0$.",
+   "Bạn chỉ chia hệ số mà giữ nguyên số mũ. Chia $x^3$ cho $x$ thì số mũ giảm đi $1$.",
+   "Bạn bỏ mất dấu trừ của $-9x^2$. Thương $-9x^2 : 3x$ mang dấu âm.",
+   null
+  ],
+  "q-g7c3-t112": [
+   "Bạn tính $-2 \\cdot 4 = 8$. Tích của số âm với số dương là số âm.",
+   null,
+   "Bạn quên nhân $-2$ với $x^2$, nên hạng tử $2x^2$ không bị triệt tiêu.",
+   "Bạn nhân $-2$ với $x^2$ và $2x$ nhưng giữ dấu cộng. Tích có thừa số $-2$ phải mang dấu trừ."
+  ],
+  "q-g7c3-t115": [
+   "Bạn đã bỏ quên hạng tử tự do, chỉ giải $x^2 + 2x = 0$. Thử lại: $P(0) = 2$, khác $0$.",
+   "Tại $x = -1$ thì $(x + 1)^2 = 0$ nhưng $P(-1) = 1$, khác $0$. Hãy viết $P(x) = (x + 1)^2 + 1$.",
+   null,
+   "Bậc của đa thức chỉ cho biết số nghiệm nhiều nhất, không bảo đảm có đủ nghiệm. Hãy xét dấu của $P(x)$."
+  ],
+  "q-g7c4-t101": [
+   "Đó là số đo của góc kề bù với $\\widehat{xOy}$. Góc $x'Oy'$ đối đỉnh với $\\widehat{xOy}$.",
+   "Bạn đã lấy $90^\\circ$ trừ đi góc đã cho. Hai góc đối đỉnh thì bằng nhau, không phụ nhau.",
+   null,
+   "Bạn đã cộng hai lần góc đã cho. Góc $x'Oy'$ chỉ đối đỉnh với một góc $xOy$ nên bằng đúng góc đó."
+  ],
+  "q-g7c4-t103": [
+   null,
+   "Bạn nghĩ hai góc bù nhau như hai góc trong cùng phía. $\\widehat{MAB}$ và $\\widehat{ABQ}$ nằm so le nhau nên bằng nhau.",
+   "Bạn đã lấy $90^\\circ$ trừ đi góc đã cho. Hai góc so le trong tạo bởi cát tuyến với hai đường song song thì bằng nhau.",
+   "Bạn nghĩ cát tuyến vuông góc với hai đường thẳng song song. Trên hình, $EF$ cắt xiên, hãy dùng tính chất góc so le trong."
+  ],
+  "q-g7c4-t104": [
+   "Hai góc $EAN$ và $ABQ$ ở vị trí đồng vị và bằng nhau, đó chính là dấu hiệu nhận biết hai đường thẳng song song.",
+   "Hai đường thẳng vuông góc thì phải cắt nhau. Một cặp góc đồng vị bằng nhau cho biết hai đường thẳng không cắt nhau.",
+   "Góc tạo bởi $MN$ và $EF$ là góc nhọn đã cho, không phải góc vuông. Hãy xét vị trí của cặp góc bằng nhau.",
+   null
+  ],
+  "q-g7c4-t106": [
+   "Bạn đã chia đôi góc $xOt$. Tia phân giác chia góc $xOy$ thành hai góc bằng nhau nên góc $xOy$ gấp đôi góc $xOt$.",
+   null,
+   "Bạn coi góc $xOy$ bằng góc $xOt$. Góc $xOy$ gồm hai góc $xOt$ và $tOy$ bằng nhau.",
+   "Bạn lấy góc bù của góc $xOt$. Tia $Ot$ nằm giữa hai tia $Ox$, $Oy$ nên $\\widehat{xOy} = \\widehat{xOt} + \\widehat{tOy}$."
+  ],
+  "q-g7c4-t107": [
+   null,
+   "Bạn dừng ở góc đồng vị $\\widehat{ABQ}$. Góc $PBA$ kề bù với góc $ABQ$ nên còn phải lấy $180^\\circ$ trừ đi.",
+   "Bạn đã lấy $90^\\circ$ trừ đi. Góc $PBA$ kề bù với góc $ABQ$, tổng của chúng là $180^\\circ$.",
+   "Bạn đã cộng $180^\\circ$ với góc đã cho. Hai góc kề bù có tổng $180^\\circ$ nên phải trừ."
+  ],
+  "q-g7c4-t109": [
+   "Đó là số đo góc $yOx'$. Góc $x'Oy'$ đối đỉnh với góc $xOy$, là góc lớn.",
+   "Bạn đã chia $180^\\circ$ cho $3$. Tổng hai góc kề bù gồm $3 + 1$ phần bằng nhau, nên phải chia cho $4$.",
+   null,
+   "Bạn chia $180^\\circ$ thành $3$ phần thay vì $4$ phần rồi lấy phần còn lại. Hãy đặt góc nhỏ là một phần, góc lớn là ba phần."
+  ],
+  "q-g7c4-t111": [
+   null,
+   "Bạn coi góc $ACB$ bằng góc $EAN$. Góc $ACB$ so le trong với góc $NAC$, là một nửa của góc $NAB$.",
+   "Bạn đã chia đôi góc $EAN$. Tia phân giác chia đôi góc $NAB$, mà góc $NAB$ kề bù với góc $EAN$.",
+   "Đó là số đo cả góc $NAB$. Tia $AC$ là tia phân giác nên góc $NAC$ chỉ bằng một nửa."
+  ],
+  "q-g7c4-t113": [
+   "Bạn coi hai góc này bù nhau. Góc $MCD$ và góc $CDQ$ là cặp so le trong, chúng bằng nhau khi $MN \\parallel PQ$.",
+   "Bạn lấy nhầm góc ở đường cắt $EF$. Góc cần tìm nằm ở đường cắt $CD$, hãy so với góc $MCD$.",
+   null,
+   "Bạn đã lấy $90^\\circ$ trừ đi. Hai góc so le trong tạo bởi đường cắt với hai đường song song thì bằng nhau."
+  ],
+  "q-g7c4-t115": [
+   null,
+   "Bạn quên chia đôi góc $NAB$. Tia $AI$ là tia phân giác nên góc $NAI$ chỉ bằng một nửa góc $NAB$.",
+   "Bạn quên chia đôi góc $ABQ$. Tia $BI$ là tia phân giác nên góc $IBQ$ chỉ bằng một nửa góc $ABQ$.",
+   "Bạn đã lấy hiệu hai nửa góc. Kẻ qua $I$ đường song song với $MN$ thì góc $AIB$ bằng tổng hai góc so le trong."
+  ],
+  "q-g7c5-t101": [
+   null,
+   "Bạn mới cộng hai góc đã biết. Tổng ba góc là $180^\\circ$ nên phải lấy $180^\\circ$ trừ đi tổng đó.",
+   "Bạn đã dùng tổng $360^\\circ$. Tổng ba góc của một tam giác là $180^\\circ$.",
+   "Bạn chỉ trừ một góc đã biết. Phải trừ cả hai góc $B$ và $C$."
+  ],
+  "q-g7c5-t102": [
+   "Đó là góc trong $\\widehat{ACB}$ của tam giác. Góc ngoài tại $C$ kề bù với góc này.",
+   "Bạn chỉ lấy $180^\\circ$ trừ góc $A$. Góc ngoài tại $C$ bằng tổng hai góc trong không kề với nó.",
+   "Bạn chỉ lấy $180^\\circ$ trừ góc $B$. Góc ngoài tại $C$ bằng tổng của góc $A$ và góc $B$.",
+   null
+  ],
+  "q-g7c5-t104": [
+   "Khi $BC$ bằng hiệu hai cạnh kia thì ba điểm thẳng hàng. Cạnh $BC$ phải lớn hơn hiệu $7 - 3$ thật sự.",
+   null,
+   "Khi $BC$ bằng tổng hai cạnh kia thì không tạo thành tam giác. Mỗi cạnh phải nhỏ hơn tổng hai cạnh còn lại.",
+   "Cạnh $BC$ lớn hơn tổng $3 + 7$ nên vi phạm bất đẳng thức tam giác."
+  ],
+  "q-g7c5-t105": [
+   null,
+   "Đó là số đo góc $BAC$ ở đỉnh. Góc $ABC$ là góc ở đáy.",
+   "Bạn đã chia đôi góc $BAC$. Hai góc ở đáy bằng nhau và có tổng bằng góc ngoài tại $A$.",
+   "Bạn coi góc $B$ bằng góc ngoài tại $A$. Góc ngoài bằng tổng của hai góc $B$ và $C$."
+  ],
+  "q-g7c5-t107": [
+   "Đề chưa cho biết góc nào bằng nhau. Hãy đếm các cặp cạnh bằng nhau, kể cả cạnh chung $AC$.",
+   "Đề không cho cặp góc nào bằng nhau. Ba cặp cạnh tương ứng bằng nhau là đủ kết luận.",
+   null,
+   "Bạn quên cạnh chung $AC$. Cùng với hai cặp cạnh đã cho, hai tam giác có ba cặp cạnh bằng nhau."
+  ],
+  "q-g7c5-t109": [
+   null,
+   "Góc $B$ đối diện cạnh $CA$, không phải cạnh lớn nhất. Góc lớn nhất đối diện cạnh lớn nhất $BC$.",
+   "Góc $C$ đối diện cạnh $AB$, là cạnh nhỏ nhất, nên góc $C$ là góc nhỏ nhất.",
+   "Ba góc bằng nhau khi ba cạnh bằng nhau. Ở đây ba cạnh khác nhau nên ba góc khác nhau."
+  ],
+  "q-g7c5-t110": [
+   "Bạn sắp xếp ngược. Cạnh đối diện góc lớn hơn thì lớn hơn, nên cạnh đối diện góc $A$ là lớn nhất.",
+   "Bạn chưa tính góc $C$ mà đoán nó lớn. Góc $C$ bằng $180^\\circ$ trừ hai góc kia, là góc nhỏ nhất.",
+   "Bạn ghép mỗi góc với cạnh kề nó. Phải ghép mỗi góc với cạnh đối diện: góc $A$ đối diện $BC$, góc $B$ đối diện $AC$.",
+   null
+  ],
+  "q-g7c5-t112": [
+   "Bạn ghép nhầm cặp góc tương ứng. Từ $\\triangle OAC = \\triangle OBD$, góc $ODB$ ứng với góc $OCA$, không phải góc $OAC$.",
+   null,
+   "Đó là góc $BOD$, đối đỉnh với góc $AOC$. Đề hỏi góc ở đỉnh $D$.",
+   "Bạn quên trừ góc $OAC$. Trong tam giác $OAC$, góc $OCA$ bằng $180^\\circ$ trừ cả hai góc đã biết."
+  ],
+  "q-g7c5-t114": [
+   "Bạn chọn hai cạnh bên dài $3$ cm. Khi đó $3 + 3 < 7$, vi phạm bất đẳng thức tam giác.",
+   "Bạn chưa loại trường hợp cạnh bên bằng $3$ cm. Hãy kiểm tra bất đẳng thức tam giác cho từng trường hợp.",
+   "Bạn chỉ cộng hai cạnh đã cho. Tam giác có ba cạnh, cạnh thứ ba bằng một trong hai cạnh đã cho.",
+   null
+  ],
+  "q-g8c1-t101": [
+   null,
+   "Bạn chỉ lấy số mũ lớn nhất của một biến ($y^3$). Bậc của một hạng tử là tổng số mũ của tất cả các biến trong hạng tử đó.",
+   "Bạn đã cộng số mũ của mọi hạng tử lại với nhau. Bậc của đa thức là bậc lớn nhất trong các hạng tử, không phải tổng.",
+   "Bạn chỉ xét bậc theo biến $x$. Đề hỏi bậc của đa thức theo cả hai biến: lấy tổng số mũ của $x$ và $y$ trong từng hạng tử."
+  ],
+  "q-g8c1-t102": [
+   "Bạn chỉ bình phương từng số hạng mà bỏ mất hạng tử $-2AB$. Dùng $(A - B)^2 = A^2 - 2AB + B^2$.",
+   "Bạn quên nhân $2$ ở hạng tử giữa: $2AB = 2 \\cdot 2x \\cdot 3$.",
+   "Bạn quên bình phương hệ số: $(2x)^2 = 2^2 x^2$, không phải $2x^2$.",
+   null
+  ],
+  "q-g8c1-t103": [
+   "Bạn chỉ cộng diện tích hai hình vuông, quên hai hình chữ nhật. Mỗi hình chữ nhật có kích thước $x$ và $3$.",
+   "Bạn chỉ tính một hình chữ nhật. Trên hình có hai hình chữ nhật, mỗi hình diện tích $3x$.",
+   null,
+   "Bạn tính diện tích hình vuông nhỏ là $3 \\cdot 2$. Hình vuông cạnh $3$ có diện tích $3 \\cdot 3$."
+  ],
+  "q-g8c1-t104": [
+   "Bạn chưa lấy căn của hệ số. Viết $9x^2 = (3x)^2$ và $4y^2 = (2y)^2$ rồi dùng hiệu hai bình phương.",
+   null,
+   "Bạn nhầm với bình phương của một hiệu; $(3x - 2y)^2$ còn có hạng tử $-12xy$. Ở đây là hiệu hai bình phương $A^2 - B^2 = (A - B)(A + B)$.",
+   "Bạn lấy căn của $9$ nhưng quên lấy căn của $4$. Viết $4y^2 = (2y)^2$."
+  ],
+  "q-g8c1-t106": [
+   "Bạn trừ $2ab$ như khi biết $a + b$. Từ $(a - b)^2 = a^2 - 2ab + b^2$ phải cộng thêm $2ab$ để được $a^2 + b^2$.",
+   "Bạn cộng $ab$ thay vì $2ab$. Trong $(a - b)^2$ hạng tử giữa là $-2ab$.",
+   "Bạn chỉ bình phương $a - b$. $(a - b)^2$ còn chứa $-2ab$, nên $a^2 + b^2 = (a - b)^2 + 2ab$.",
+   null
+  ],
+  "q-g8c1-t108": [
+   "Bạn đổi dấu sai khi đặt nhân tử chung. $x^2 - xy = x(x - y)$ và $3x - 3y = 3(x - y)$, nhân tử chung là $x - y$.",
+   null,
+   "Bạn đặt $-3$ ra ngoài nhóm $3x - 3y$. Nhóm này bằng $3(x - y)$, hệ số là $+3$.",
+   "Bạn giữ lại $y$ sau khi đặt $3$ ra ngoài. $3x - 3y = 3(x - y)$, phần còn lại chỉ là $3$."
+  ],
+  "q-g8c1-t110": [
+   "Bạn quên nhân với $x + y$. Đúng là $x^3 + y^3 = (x + y)^3 - 3xy(x + y)$.",
+   "Bạn cộng $3xy(x + y)$. Vì $(x + y)^3 = x^3 + y^3 + 3xy(x + y)$ nên phải trừ đi.",
+   "Bạn coi $x^3 + y^3$ bằng $(x + y)^3$. Lập phương của một tổng còn chứa $3x^2y + 3xy^2$.",
+   null
+  ],
+  "q-g8c1-t112": [
+   "Tích này khai triển ra $x^2 + 5x + 6$, sai dấu hạng tử giữa. Cần hai số có tích $6$ và tổng $-5$.",
+   null,
+   "Hai số $1$ và $6$ có tích $6$ nhưng tổng là $7$. Cần hai số có tích $6$ và tổng $5$.",
+   "Tích này khai triển ra $x^2 - 5x - 6$, sai dấu hệ số tự do. Hai số cần tìm có tích bằng $+6$."
+  ],
+  "q-g8c1-t115": [
+   "Khai triển $(x^2 + 2)^2 = x^4 + 4x^2 + 4$, thừa $4x^2$. Hãy thêm và bớt $4x^2$ để có hiệu hai bình phương.",
+   "Tích này bằng $x^4 - 4$, là hiệu hai bình phương. Đề cho tổng $x^4 + 4$, cần thêm bớt $4x^2$.",
+   null,
+   "Bạn lấy $4x$ làm số hạng thứ hai. Phần bớt đi là $4x^2 = (2x)^2$, nên số hạng ấy là $2x$."
+  ],
+  "q-g8c2-t101": [
+   "Bạn chuyển vế sai dấu. Giải $2x + 6 = 0$: $2x = -6$ rồi chia cho $2$.",
+   "Bạn xét tử thức $3x$. Phân thức xác định khi mẫu thức khác $0$, tử thức bằng $0$ vẫn được.",
+   null,
+   "Bạn quên chia cho hệ số $2$. Từ $2x = -6$ phải chia hai vế cho $2$."
+  ],
+  "q-g8c2-t102": [
+   "Tại $x = -1$ mẫu thức bằng $0$, phân thức không xác định. Phân thức bằng $0$ khi tử bằng $0$ và mẫu khác $0$.",
+   null,
+   "Bạn giải $x - 3 = 0$ sai dấu. Chuyển $-3$ sang vế phải thành $+3$.",
+   "Bạn giải mẫu $x + 1 = 0$ và còn sai dấu. Phân thức bằng $0$ khi tử thức bằng $0$ (mẫu khác $0$)."
+  ],
+  "q-g8c2-t103": [
+   null,
+   "Bạn cộng cả hai mẫu. Hai phân thức cùng mẫu: cộng các tử thức và giữ nguyên mẫu thức.",
+   "Bạn chép $3 - x$ thành $3 + x$. Tử thức là $2x + 1 + 3 - x$.",
+   "Bạn lấy tử thứ nhất trừ tử thứ hai. Đây là phép cộng: $2x + 1 + (3 - x)$."
+  ],
+  "q-g8c2-t105": [
+   "Bạn nhân hai mẫu với nhau. Mẫu thức chung đơn giản nhất lấy bội chung nhỏ nhất của hệ số và mỗi biến với số mũ lớn nhất.",
+   "Bạn lấy số mũ nhỏ nhất của mỗi biến. Mẫu chung phải chia hết cho cả hai mẫu, nên lấy số mũ lớn nhất.",
+   null,
+   "Bạn lấy tích $4 \\cdot 6$ của hai hệ số. Hệ số của mẫu chung là bội chung nhỏ nhất của $4$ và $6$."
+  ],
+  "q-g8c2-t107": [
+   null,
+   "Bạn phân tích sai tử thức. $x^2 - 1 = (x - 1)(x + 1)$, chia cho $x + 1$ còn lại $x - 1$.",
+   "Bạn chia $4x^2$ cho $2x$ được $x$, quên hệ số. $\\frac{4x^2}{2x} = 2x$.",
+   "Bạn đã rút gọn $x + 1$ nhưng quên chia cho mẫu $2x$ của phân thức thứ nhất."
+  ],
+  "q-g8c2-t108": [
+   "Bạn nhân thẳng hai phân thức. Muốn chia, nhân phân thức thứ nhất với nghịch đảo của phân thức thứ hai.",
+   "Bạn lấy nghịch đảo của phân thức thứ nhất. Phải giữ phân thức bị chia và đảo ngược phân thức chia.",
+   "Bạn coi $x^2 - 4 = (x - 2)^2$. Thực ra $x^2 - 4 = (x - 2)(x + 2)$.",
+   null
+  ],
+  "q-g8c2-t109": [
+   "Bạn trừ tử với tử, mẫu với mẫu. Phải quy đồng mẫu thức chung $x(x + 1)$ rồi mới trừ các tử.",
+   "Bạn cộng hai tử sau khi quy đồng. Đây là phép trừ: $(x + 1) - x$.",
+   null,
+   "Bạn trừ ngược: $x - (x + 1)$. Tử của phân thức thứ nhất sau quy đồng là $x + 1$, của phân thức thứ hai là $x$."
+  ],
+  "q-g8c2-t111": [
+   null,
+   "Bạn đổi mẫu $2 - x$ thành $x - 2$ mà không đổi dấu phân thức. $\\frac{4}{2 - x} = -\\frac{4}{x - 2}$.",
+   "Bạn rút gọn sai. $x^2 - 4 = (x - 2)(x + 2)$, chia cho $x - 2$ thì còn lại nhân tử kia.",
+   "Bạn quên chia cho mẫu $x - 2$. Sau khi cộng được $\\frac{x^2 - 4}{x - 2}$ cần rút gọn tiếp."
+  ],
+  "q-g8c2-t113": [
+   "Bạn chỉ giữ hạng tử cuối. Sau khi các hạng tử ở giữa triệt tiêu, còn lại hạng tử đầu $1$ trừ hạng tử cuối.",
+   "Bạn cộng hạng tử cuối. Hạng tử cuối mang dấu trừ: $-\\frac{1}{10}$.",
+   null,
+   "Bạn bỏ mất hạng tử cuối. Hạng tử $-\\frac{1}{10}$ không có hạng tử nào triệt tiêu nó."
+  ],
+  "q-g8c2-t115": [
+   null,
+   "Bạn coi $x^3 + \\frac{1}{x^3}$ bằng lập phương của $x + \\frac{1}{x}$. Lập phương của một tổng còn chứa $3\\left(x + \\frac{1}{x}\\right)$.",
+   "Bạn trừ $3$ mà quên nhân với $x + \\frac{1}{x}$. Hạng tử cần trừ là $3 \\cdot x \\cdot \\frac{1}{x} \\cdot \\left(x + \\frac{1}{x}\\right)$.",
+   "Bạn cộng thay vì trừ. Từ $\\left(x + \\frac{1}{x}\\right)^3 = x^3 + \\frac{1}{x^3} + 3\\left(x + \\frac{1}{x}\\right)$ phải chuyển vế."
+  ],
+  "q-g8c3-t101": [
+   null,
+   "Bạn đã chuyển vế sai dấu. Giải $2x - 3 = 0$: $2x = 3$ rồi chia hai vế cho $2$.",
+   "$-3$ là tung độ giao điểm với trục tung (khi $x = 0$). Giao điểm với trục hoành có $y = 0$.",
+   "Bạn quên chia cho hệ số $2$. Từ $2x = 3$ phải chia hai vế cho $2$."
+  ],
+  "q-g8c3-t102": [
+   "Bạn bỏ dấu trừ trước $x$: tại $x = 1$ thì $y = -1 + 2$, không phải $1 + 2$.",
+   "Tại $x = -1$ bạn tính $-x = -1$. Đúng là $-(-1) = 1$, nên $y = 1 + 2$.",
+   "Bạn đổi dấu hệ số tự do. Tại $x = 0$ thì $y = -0 + 2$.",
+   null
+  ],
+  "q-g8c3-t104": [
+   "Đường thẳng đi lên từ trái sang phải nên hệ số góc dương. Từ $A$ đến $B$, $x$ tăng $2$ thì $y$ tăng $4$.",
+   null,
+   "Bạn đổi dấu tung độ gốc. Đường thẳng cắt trục tung tại $A(0; -1)$ nên $b = -1$.",
+   "Bạn lấy độ tăng của $x$ chia độ tăng của $y$. Hệ số góc bằng độ tăng của $y$ chia độ tăng của $x$."
+  ],
+  "q-g8c3-t105": [
+   null,
+   "Ẩn $x$ có số mũ $2$ nên đây không phải phương trình bậc nhất. Phương trình bậc nhất có dạng $ax + b = 0$.",
+   "Hệ số của $x$ bằng $0$. Phương trình bậc nhất $ax + b = 0$ đòi hỏi $a \\neq 0$.",
+   "Ẩn nằm ở mẫu nên đây không có dạng $ax + b = 0$."
+  ],
+  "q-g8c3-t106": [
+   "Đường thẳng này có cùng hệ số góc $-2$ với $d$ nên song song với $d$, không cắt $d$.",
+   "Đường thẳng này trùng với $d$. Cần hệ số góc khác $-2$ và cùng tung độ gốc $3$.",
+   "Bạn đổi chỗ hệ số góc và tung độ gốc. Đường thẳng này cắt trục tung tại điểm có tung độ $-2$.",
+   null
+  ],
+  "q-g8c3-t109": [
+   null,
+   "Bạn đổi chỗ hoành độ và tung độ. Tọa độ viết theo thứ tự $(x; y)$.",
+   "Từ $x + 1 = -x + 3$ bạn được $2x = 4$. Chuyển $1$ sang vế phải phải đổi dấu: $2x = 3 - 1$.",
+   "Đó là giao điểm của $y = x + 1$ với trục hoành. Giao điểm hai đường thẳng có hoành độ là nghiệm của $x + 1 = -x + 3$."
+  ],
+  "q-g8c3-t111": [
+   "Bạn coi hệ số góc là $m$. Hệ số góc của đường thẳng thứ nhất là $m - 1$.",
+   "Bạn giải $m - 1 = 2$ sai dấu. Chuyển $-1$ sang vế phải thành $+1$.",
+   null,
+   "Bạn cho hệ số góc $m - 1$ bằng tung độ gốc $3$. Hai đường thẳng song song khi hai hệ số góc bằng nhau."
+  ],
+  "q-g8c3-t113": [
+   null,
+   "Bạn quên chia $2$. Tam giác $OAB$ vuông tại $O$, diện tích bằng nửa tích hai cạnh góc vuông.",
+   "Bạn cộng hai cạnh góc vuông. Diện tích tam giác vuông bằng nửa tích hai cạnh góc vuông.",
+   "Bạn giải $2x + 4 = 0$ bằng cách lấy $2$ chia $4$. Đúng là $x = -\\frac{4}{2}$."
+  ],
+  "q-g8c3-t115": [
+   "Bạn đổi chỗ hoành độ và tung độ của giao điểm khi thay vào $y = mx + 1$. Thay $x$ bằng hoành độ, $y$ bằng tung độ.",
+   "Bạn quên tung độ gốc $1$ của đường thẳng thứ ba. Thay vào $y = mx + 1$ chứ không phải $y = mx$.",
+   null,
+   "Bạn giải $2x - 1 = -x + 5$ sai thành $3x = 4$. Chuyển vế đổi dấu: $3x = 5 + 1$."
+  ],
+  "q-g8c4-t101": [
+   "Bạn nghĩ hai góc $A$ và $D$ bằng nhau. Hai góc kề một cạnh bên của hình thang là hai góc trong cùng phía nên bù nhau.",
+   "Bạn lấy $90^\\circ - 65^\\circ$. Hai góc $A$ và $D$ có tổng $180^\\circ$, không phải $90^\\circ$.",
+   null,
+   "Bạn lấy $360^\\circ$ trừ góc $A$. Tổng $360^\\circ$ là của cả bốn góc; hai góc kề cạnh bên $AD$ có tổng $180^\\circ$."
+  ],
+  "q-g8c4-t103": [
+   null,
+   "Bạn quên chia $2$. Đường trung bình của hình thang bằng nửa tổng hai đáy.",
+   "Bạn lấy hiệu hai đáy. Đường trung bình của hình thang bằng nửa tổng hai đáy.",
+   "Bạn lấy nửa hiệu hai đáy. Đường trung bình của hình thang bằng nửa tổng hai đáy."
+  ],
+  "q-g8c4-t104": [
+   "Bạn lấy cả đường chéo. Hai đường chéo hình chữ nhật bằng nhau và cắt nhau tại trung điểm mỗi đường, nên $OB$ bằng nửa $BD$.",
+   "Bạn lấy nửa cạnh $BC$, đó là khoảng cách từ $O$ đến $AB$. $OB$ là nửa đường chéo $BD$.",
+   "Bạn lấy nửa cạnh $AB$, đó là khoảng cách từ $O$ đến $BC$. $OB$ là nửa đường chéo $BD$.",
+   null
+  ],
+  "q-g8c4-t106": [
+   "Đó là số đo góc $B$. Góc $C$ đối diện với góc $A$, nên $\\widehat{C} = \\widehat{A}$.",
+   null,
+   "Bạn chia đôi $180^\\circ$ mà bỏ qua chênh lệch $40^\\circ$. Giải hệ $\\widehat{A} + \\widehat{B} = 180^\\circ$, $\\widehat{A} - \\widehat{B} = 40^\\circ$.",
+   "Bạn lấy $180^\\circ - 40^\\circ$, đó là hai lần góc $B$. Cần chia $2$ để được góc $B$, rồi suy ra góc $A$."
+  ],
+  "q-g8c4-t107": [
+   null,
+   "Bạn lấy tỉ số $\\frac{AD}{DB}$. Hệ quả định lí Thalès dùng $\\frac{DE}{BC} = \\frac{AD}{AB}$ với $AB = AD + DB$.",
+   "Bạn so sánh $AD$ với $AE$. Định lí Thalès đảo so sánh hai tỉ số $\\frac{AD}{DB}$ và $\\frac{AE}{EC}$.",
+   "Bạn coi $DE$ là đường trung bình. $D$ không phải trung điểm $AB$ vì $AD \\neq DB$."
+  ],
+  "q-g8c4-t109": [
+   "Đó là độ dài $DH$. $AH$ là cạnh góc vuông còn lại của tam giác vuông $AHD$.",
+   "Bạn lấy $DH = AB$. Trong hình thang cân, $DH = \\frac{CD - AB}{2}$.",
+   null,
+   "Bạn cộng hai bình phương. $AD$ là cạnh huyền nên $AH^2 = AD^2 - DH^2$."
+  ],
+  "q-g8c4-t111": [
+   null,
+   "Bạn lấy $MN = BC$. $MN$ là đường trung bình nên bằng nửa $BC$.",
+   "Bạn lấy $BM = AB$ và $CN = AC$. $M$, $N$ là trung điểm nên $BM$, $CN$ bằng nửa các cạnh đó.",
+   "Đó là chu vi tam giác $AMN$. Tứ giác $BMNC$ gồm các cạnh $BM$, $MN$, $NC$, $CB$."
+  ],
+  "q-g8c4-t112": [
+   "Hình chữ nhật cần một góc vuông, mà góc $A$ của hình bình hành không nhất thiết vuông. Hãy so sánh các cạnh của $AMND$.",
+   "Hình vuông cần thêm một góc vuông; đề không cho góc nào vuông. Bốn cạnh bằng nhau mới chỉ đủ cho một loại tứ giác khác.",
+   "$AMND$ có hai cặp cạnh đối song song nên là hình bình hành, hơn nữa còn có hai cạnh kề bằng nhau.",
+   null
+  ],
+  "q-g8c4-t115": [
+   null,
+   "Bạn lấy $\\frac{CD}{CB} = \\frac{AB}{AB + AC}$. Đoạn $CD$ kề cạnh $AC$, nên $\\frac{CD}{CB} = \\frac{AC}{AB + AC}$.",
+   "Bạn coi $DE$ là đường trung bình. $D$ không phải trung điểm $BC$ vì $AB \\neq AC$.",
+   "Bạn dùng tỉ số $\\frac{DC}{DB}$. Trong tam giác $CAB$ có $DE \\parallel AB$ nên $\\frac{DE}{AB} = \\frac{CD}{CB}$."
+  ],
+  "q-g8c5-t101": [
+   null,
+   "Bạn cộng hai cạnh góc vuông. Định lí Pythagore cộng bình phương hai cạnh góc vuông rồi mới khai căn.",
+   "Bạn lấy $15^2 - 8^2$. $BC$ là cạnh huyền nên $BC^2 = AB^2 + AC^2$.",
+   "Đó là $BC^2$. Bạn quên khai căn bậc hai."
+  ],
+  "q-g8c5-t102": [
+   "$6^2 + 8^2 = 100$ còn $11^2 = 121$, không bằng nhau. Theo định lí Pythagore đảo, cần bình phương cạnh lớn nhất bằng tổng bình phương hai cạnh kia.",
+   "Bạn nhầm với bộ $9, 12, 15$. Ở đây $9^2 + 12^2 = 225$ còn $16^2 = 256$.",
+   "Ba độ dài này không tạo thành tam giác vì $2 + 3 = 5$; cũng có $2^2 + 3^2 \\neq 5^2$.",
+   null
+  ],
+  "q-g8c5-t103": [
+   "Bạn lấy $\\frac{DE}{AB}$, đó là tỉ số của $\\triangle DEF$ đối với $\\triangle ABC$. Tam giác nhắc trước đặt ở tử.",
+   "Bạn lấy hiệu hai cạnh. Tỉ số đồng dạng là thương hai cạnh tương ứng.",
+   null,
+   "Bạn chia $AB$ cho tổng $AB + DE$. Tỉ số đồng dạng là $\\frac{AB}{DE}$."
+  ],
+  "q-g8c5-t105": [
+   null,
+   "Bạn nhân với tỉ số đồng dạng $k$. Tỉ số diện tích hai tam giác đồng dạng bằng $k^2$.",
+   "Bạn chia cho $k^2$, tức là dùng tỉ số ngược. $\\triangle MNP$ nhỏ hơn nên diện tích của nó nhỏ hơn $24\\text{ cm}^2$.",
+   "Bạn chia cho $k$, vừa đảo tỉ số vừa quên bình phương. Tỉ số diện tích $\\frac{S_{MNP}}{S_{ABC}} = k^2$ với $k = \\frac{MN}{AB}$."
+  ],
+  "q-g8c5-t106": [
+   "Bạn ghép $AB$ với $DF$. Vì $\\frac{AB}{DE} = \\frac{AC}{DF}$ nên đỉnh $B$ ứng với $E$, đỉnh $C$ ứng với $F$.",
+   "Mới biết một cặp góc bằng nhau, chưa đủ cho trường hợp góc – góc. Ở đây có hai cặp cạnh tỉ lệ và góc xen giữa bằng nhau.",
+   "Các cạnh của hai tam giác khác nhau không có nghĩa là không đồng dạng. Hãy so sánh hai tỉ số $\\frac{AB}{DE}$ và $\\frac{AC}{DF}$.",
+   null
+  ],
+  "q-g8c5-t108": [
+   "Đó là độ dài $AH$. Từ $\\triangle HBA \\sim \\triangle ABC$ có $\\frac{BH}{AB} = \\frac{AB}{BC}$.",
+   null,
+   "Đó là độ dài $CH$. Đoạn $BH$ kề đỉnh $B$, nằm cạnh cạnh $AB$.",
+   "Bạn coi $H$ là trung điểm $BC$. Chân đường cao chỉ là trung điểm khi $AB = AC$."
+  ],
+  "q-g8c5-t110": [
+   "Đó là độ dài $AH$, vì $AH^2 = BH \\cdot CH$. Với cạnh $AB$ dùng $AB^2 = BH \\cdot BC$.",
+   "Đó là độ dài $AC$, vì $AC^2 = CH \\cdot BC$. Cạnh $AB$ đi với hình chiếu $BH$ của nó.",
+   "Bạn lấy nửa cạnh huyền, đó là độ dài đường trung tuyến ứng với cạnh huyền, không phải $AB$.",
+   null
+  ],
+  "q-g8c5-t112": [
+   "Bạn ghép đỉnh theo thứ tự tên. Cạnh nhỏ nhất ứng với cạnh nhỏ nhất: $AB$ ứng với $PM$, nên $A$ ứng với $P$, $B$ ứng với $M$.",
+   null,
+   "Bạn ghép $AB$ với $NP$. Xếp các cạnh theo thứ tự tăng dần rồi ghép: $AB$ với $PM$, $BC$ với $MN$, $CA$ với $NP$.",
+   "Bạn so sánh từng cạnh theo thứ tự tên. Xếp cạnh tăng dần thì $\\frac{4}{6} = \\frac{6}{9} = \\frac{8}{12}$."
+  ],
+  "q-g8c5-t115": [
+   "Đó là diện tích tam giác $AHD$, bạn đã dùng $DH$ thay cho $BH$. Trong $\\triangle HBA \\sim \\triangle ABD$, $BH = \\frac{AB^2}{BD}$.",
+   "Bạn quên chia $2$. Tam giác $AHB$ vuông tại $H$, diện tích bằng nửa tích $AH \\cdot BH$.",
+   null,
+   "Đó là diện tích tam giác $ABD$ (nửa hình chữ nhật). Tam giác $AHB$ chỉ là một phần của nó."
+  ],
+  "q-g9c1-t101": [
+   null,
+   "Bạn đã thay $x = 3$, $y = 1$ nhưng viết ngược thứ tự. Trong cặp $(x; y)$, số đứng trước là $x$; thay $x = 1$, $y = 3$ vào thì vế trái không bằng $7$.",
+   "Bạn đã chuyển vế sai dấu thành $y = 2x - 7$. Đúng là $y = 7 - 2x$; hãy thay lại cặp số vào vế trái để kiểm tra.",
+   "Bạn đã bỏ quên hệ số $2$ của $x$, chỉ kiểm tra $x + y = 7$. Phải tính $2x + y$ rồi so với $7$."
+  ],
+  "q-g9c1-t102": [
+   "Bạn đã đọc tung độ trước hoành độ. Từ $A$ dóng xuống trục hoành được $x$, dóng sang trục tung được $y$, rồi viết $(x; y)$.",
+   "Đó là chỗ đường thẳng $y = x + 1$ cắt trục tung, chỉ thuộc một đường. Nghiệm của hệ là giao điểm của cả hai đường thẳng.",
+   "Đó là chỗ đường thẳng $y = -x + 3$ cắt trục hoành, không thuộc đường còn lại. Hãy đọc tọa độ giao điểm $A$ của hai đường.",
+   null
+  ],
+  "q-g9c1-t103": [
+   "Phương trình $x^2 + y = 1$ có ẩn $x$ mũ hai nên không phải bậc nhất. Mỗi phương trình của hệ phải có dạng $ax + by = c$.",
+   "Phương trình $xy = 2$ chứa tích hai ẩn nên không có dạng $ax + by = c$. Hãy kiểm tra từng phương trình của hệ.",
+   null,
+   "Phương trình có $\\frac{1}{x}$ là ẩn nằm ở mẫu, không phải bậc nhất. Các ẩn chỉ được nhân với hằng số."
+  ],
+  "q-g9c1-t105": [
+   null,
+   "Hai đường thẳng chỉ cắt nhau khi hệ số góc khác nhau. Ở đây hai đường có cùng hệ số $a$ nhưng khác tung độ gốc, nên không có điểm chung.",
+   "Bạn thấy cùng hệ số $a$ nên nghĩ hai đường trùng nhau. Muốn trùng thì hệ số tự do $b$ cũng phải bằng nhau, ở đây hai số $b$ khác nhau.",
+   "Hai đường thẳng phân biệt có nhiều nhất một điểm chung, nên hệ bậc nhất hai ẩn không thể có đúng hai nghiệm."
+  ],
+  "q-g9c1-t106": [
+   "Bạn mới nhân $2$ với $2x$ mà quên nhân $2$ với $-3$. Khai triển đúng: $2(2x - 3) = 4x - 6$.",
+   "Bạn đã bỏ dấu ngoặc mà không nhân hệ số $2$, tức là viết $3x + 2x - 3$. Phải nhân $2$ với cả biểu thức $2x - 3$.",
+   "Bạn đã nhầm dấu khi nhân $2$ với $-3$. Tích của $2$ và $-3$ là số âm.",
+   null
+  ],
+  "q-g9c1-t108": [
+   "Bạn đã chuyển hằng số sai dấu. Nhân hai vế của $y = 0,5x + 1$ với $2$ được $2y = x + 2$, chuyển vế thì $x - 2y$ bằng số đối của $2$.",
+   null,
+   "Bạn đã chuyển $-x$ sang vế trái mà không đổi dấu. Từ $y = -x + 4$ chuyển vế được $x + y = 4$.",
+   "Bạn đã nhân $2$ vào hệ số của $x$ thay vì vào cả hai vế. Nhân cả hai vế với $2$: $2y = x + 2$."
+  ],
+  "q-g9c1-t110": [
+   "Bạn đã lập $x + y = 140$, quên rằng chu vi bằng hai lần tổng chiều dài và chiều rộng. Đúng là $2(x + y) = 140$.",
+   "Bạn đã lấy một nửa của nửa chu vi làm chiều rộng rồi cộng thêm $10$ m. Hãy giải hệ $x + y = 70$, $x - y = 10$ để tìm đúng hai cạnh.",
+   "Bạn đã chia đôi tích hai cạnh như diện tích tam giác. Diện tích hình chữ nhật bằng chiều dài nhân chiều rộng.",
+   null
+  ],
+  "q-g9c1-t112": [
+   "Bạn đã chuyển vế sai dấu. Từ $1 = 2m + 5$ phải có $2m = 1 - 5$.",
+   null,
+   "Bạn đã chuyển $5$ sang vế trái mà vẫn giữ dấu cộng. Khi chuyển vế, hạng tử $+5$ đổi thành $-5$.",
+   "Bạn đã đổi chỗ hoành độ và tung độ của $M$. Điểm $M$ có hoành độ là $x$, tung độ là $y$; thay đúng vào $y = mx + 5$."
+  ],
+  "q-g9c1-t114": [
+   "Bạn đã viết điều kiện để hệ có nghiệm duy nhất. Hệ vô nghiệm khi hai đường thẳng song song: tỉ số hệ số của $x$ bằng tỉ số hệ số của $y$ nhưng khác tỉ số hệ số tự do.",
+   "Bạn đã cho tỉ số hệ số của $x$ bằng tỉ số hai hệ số tự do. Phải so tỉ số hệ số của $x$ với tỉ số hệ số của $y$.",
+   "Bạn đã viết ngược tỉ số hệ số của $y$. Hai tỉ số phải cùng chiều: $\\frac{m}{2} = \\frac{2}{1}$.",
+   null
+  ],
+  "q-g9c2-t101": [
+   "Căn bậc hai số học luôn không âm. Số $-9$ cũng có bình phương bằng $81$ nhưng nó là căn bậc hai âm.",
+   "Đó là hai căn bậc hai của $81$. Căn bậc hai số học chỉ lấy giá trị không âm.",
+   null,
+   "Bạn đã chia $81$ cho $2$. Căn bậc hai của $a$ là số không âm có bình phương bằng $a$, không phải nửa của $a$."
+  ],
+  "q-g9c2-t102": [
+   "Bạn đã chia hai vế của $-2x \\ge -6$ cho số âm $-2$ mà không đổi chiều bất đẳng thức.",
+   null,
+   "Bạn đã chuyển $6$ sang vế phải mà giữ nguyên dấu. Từ $6 - 2x \\ge 0$ ta có $-2x \\ge -6$ rồi mới chia cho $-2$.",
+   "Bạn đã bỏ mất dấu bằng. Biểu thức dưới căn bằng $0$ thì căn vẫn xác định, nên điều kiện là lớn hơn hoặc bằng $0$."
+  ],
+  "q-g9c2-t103": [
+   null,
+   "Bạn đã bỏ mất dấu trừ. Lập phương của $4$ là $64$, còn lập phương của số âm mới ra $-64$.",
+   "Bạn nhầm với căn bậc hai. Mọi số thực đều có đúng một căn bậc ba, kể cả số âm.",
+   "Bạn đã khai căn bậc hai của $64$ rồi thêm dấu trừ. Căn bậc ba của $a$ là số có lập phương bằng $a$."
+  ],
+  "q-g9c2-t105": [
+   "Bạn đã đưa nhầm số $3$ ra ngoài. Viết $75 = 25 \\cdot 3$; số chính phương $25$ mới khai căn được và đưa ra ngoài.",
+   "Bạn đã đưa $25$ ra ngoài mà quên khai căn. Khi đưa ra ngoài dấu căn, $25$ trở thành $\\sqrt{25}$.",
+   null,
+   "Bạn đã tách $75 = 15 \\cdot 5$ rồi đưa $15$ ra ngoài, nhưng $15$ không phải số chính phương. Hãy tách thành tích có một thừa số chính phương."
+  ],
+  "q-g9c2-t106": [
+   "Bạn đã bỏ dấu giá trị tuyệt đối mà không xét dấu. Khi $x < 3$ thì $x - 3 < 0$, nên $|x - 3|$ là số đối của $x - 3$.",
+   null,
+   "Bạn đã nhầm hằng đẳng thức thành $(x + 3)^2$. Biểu thức có $-6x$ nên là bình phương của một hiệu.",
+   "Căn bậc hai số học chỉ cho một giá trị không âm. Dựa vào điều kiện $x < 3$ để chọn đúng một biểu thức."
+  ],
+  "q-g9c2-t108": [
+   "Bạn đã nhân tử với $\\sqrt{3}$ nhưng quên rằng mẫu trở thành $\\sqrt{3} \\cdot \\sqrt{3}$, phải chia tiếp cho mẫu đó.",
+   "Bạn đã coi $6$ như $\\sqrt{6}$ rồi chia hai căn. Tử là số $6$ chứ không phải $\\sqrt{6}$.",
+   "Bạn đã tính $\\sqrt{3} \\cdot \\sqrt{3} = 9$. Thực ra $\\sqrt{3} \\cdot \\sqrt{3} = 3$.",
+   null
+  ],
+  "q-g9c2-t110": [
+   "Bạn đã cộng tử với tử, mẫu với mẫu. Phải quy đồng với mẫu chung $(\\sqrt{x} - 1)(\\sqrt{x} + 1)$.",
+   null,
+   "Bạn đã tính $(\\sqrt{x} - 1)(\\sqrt{x} + 1) = x + 1$. Theo hằng đẳng thức hiệu hai bình phương, tích đó bằng $x - 1$.",
+   "Bạn đã cộng hai tử $(\\sqrt{x} + 1) + (\\sqrt{x} - 1)$ thành $2$. Hai hạng tử $1$ và $-1$ triệt tiêu, còn lại $2\\sqrt{x}$."
+  ],
+  "q-g9c2-t113": [
+   "Bạn chỉ so sánh các số dưới dấu căn mà bỏ qua thừa số đứng ngoài. Hãy đưa thừa số vào trong căn: $3\\sqrt{2} = \\sqrt{18}$.",
+   "Bạn cho rằng $\\sqrt{17}$ lớn nhất vì $17$ là số lớn nhất, nhưng chưa đưa thừa số vào trong căn để so với $3\\sqrt{2}$.",
+   null,
+   "Bạn đã viết các số từ lớn đến bé. Đề yêu cầu thứ tự tăng dần, số nhỏ nhất đứng đầu."
+  ],
+  "q-g9c2-t115": [
+   null,
+   "Bạn đã viết $\\sqrt{7 - 4\\sqrt{3}} = \\sqrt{3} - 2$, đó là số âm. Căn bậc hai số học không âm, phải là $|2 - \\sqrt{3}| = 2 - \\sqrt{3}$.",
+   "Bạn đã trừ hai biểu thức dưới dấu căn rồi bỏ luôn dấu căn. Hãy viết $7 + 4\\sqrt{3} = (2 + \\sqrt{3})^2$ trước.",
+   "Bạn đã coi $\\sqrt{A} - \\sqrt{B} = \\sqrt{A - B}$, điều này sai. Hãy đưa mỗi biểu thức dưới căn về một bình phương."
+  ],
+  "q-g9c3-t101": [
+   null,
+   "Bạn đã lấy tung độ chia cho hoành độ. Thay vào $y = ax^2$ thì phải chia tung độ cho bình phương của hoành độ.",
+   "Bạn đã chia ngược, lấy bình phương hoành độ chia cho tung độ. Từ $2 = a \\cdot 4$ suy ra $a$ bằng $2$ chia $4$.",
+   "Bạn đã nhầm dấu. Parabol nằm phía trên trục hoành nên hệ số $a$ dương."
+  ],
+  "q-g9c3-t102": [
+   "Đó là tính chất của hàm số $y = ax^2$ với $a > 0$. Ở đây $a = -1 < 0$, đồ thị đi lên rồi đi xuống khi $x$ tăng.",
+   "Với $a < 0$, mọi giá trị $-x^2$ đều nhỏ hơn hoặc bằng $0$, nên đồ thị nằm phía dưới trục hoành.",
+   "Bạn đã lấy hệ số $a$ làm giá trị lớn nhất. Giá trị lớn nhất đạt tại đỉnh $O$, khi $x = 0$.",
+   null
+  ],
+  "q-g9c3-t103": [
+   "Bạn đã cộng $4ac$ thay vì trừ. Công thức là $\\Delta = b^2 - 4ac$.",
+   "Bạn đã quên bình phương hệ số $b$. Trong công thức $\\Delta = b^2 - 4ac$, $b$ phải được bình phương.",
+   null,
+   "Bạn đã dùng $2ac$ thay cho $4ac$. Biệt thức là $\\Delta = b^2 - 4ac$."
+  ],
+  "q-g9c3-t105": [
+   null,
+   "Đó là $\\Delta = b^2 - 4ac$. Biệt thức thu gọn dùng $b' = \\frac{b}{2}$ và $\\Delta' = b'^2 - ac$.",
+   "Bạn đã cộng $ac$ thay vì trừ. Công thức là $\\Delta' = b'^2 - ac$.",
+   "Bạn đã dùng $b$ thay cho $b' = \\frac{b}{2}$. Phải chia hệ số $b$ cho $2$ trước khi bình phương."
+  ],
+  "q-g9c3-t107": [
+   "Bạn đã chuyển vế sai dấu, giải $x^2 + x - 2 = 0$. Từ $x^2 = x + 2$ chuyển vế được $x^2 - x - 2 = 0$.",
+   "Đó là tung độ của hai giao điểm. Đề hỏi hoành độ, tức là nghiệm của phương trình hoành độ giao điểm.",
+   null,
+   "Bạn đã giải $x^2 = 2$, bỏ quên hạng tử $x$ ở vế phải. Phải chuyển cả $x + 2$ sang vế trái."
+  ],
+  "q-g9c3-t108": [
+   "Bạn đã bỏ mất dấu của $c$. Khi $a + b + c = 0$, nghiệm còn lại là $\\frac{c}{a}$ với $c = -2$.",
+   null,
+   "Bạn đã lấy $\\frac{a}{c}$, viết ngược phân số. Nghiệm còn lại bằng $\\frac{c}{a}$.",
+   "Đó là tổng hai nghiệm $-\\frac{b}{a}$. Phải trừ đi nghiệm $x_1 = 1$, hoặc dùng tích $\\frac{c}{a}$."
+  ],
+  "q-g9c3-t110": [
+   "Bạn đã chuyển vế sai dấu, được $x^2 + 2x + m = 0$. Từ $x^2 = 2x + m$ phải có $x^2 - 2x - m = 0$.",
+   "Bạn đã dùng $b$ thay cho $b' = \\frac{b}{2}$ trong $\\Delta'$. Với $b = -2$ thì $b' = -1$.",
+   "Bạn cho đường thẳng đi qua đỉnh $O$ của parabol, nhưng đường thẳng $y = 2x$ vẫn cắt $(P)$ tại hai điểm. Tiếp xúc nghĩa là phương trình hoành độ giao điểm có nghiệm kép.",
+   null
+  ],
+  "q-g9c3-t112": [
+   "Đó là chiều dài. Bạn đặt ẩn là chiều rộng $x$ thì chiều dài là $x + 4$; đề hỏi chiều rộng.",
+   null,
+   "Đó là nghiệm âm của phương trình $x^2 + 4x - 96 = 0$, không thỏa mãn vì độ dài phải dương.",
+   "Bạn đã chia diện tích cho $4$. Phải lập phương trình $x(x + 4) = 96$ rồi giải."
+  ],
+  "q-g9c3-t114": [
+   "Bạn đã viết $x_1^2 + x_2^2 = S^2 + 2P$. Đúng là $(x_1 + x_2)^2 - 2x_1 x_2$; hơn nữa giá trị này làm $\\Delta' < 0$.",
+   "Bạn đã lấy tích hai nghiệm bằng $m$, quên số $-3$. Tích hai nghiệm là $\\frac{c}{a} = m - 3$.",
+   "Bạn đã quên bình phương tổng hai nghiệm. Công thức là $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2$.",
+   null
+  ],
+  "q-g9c4-t101": [
+   "Bạn đã lấy cạnh kề $AB$ chia cạnh huyền, đó là $\\cos B$. Với góc $B$, $\\sin B$ là cạnh đối $AC$ chia cạnh huyền $BC$.",
+   "Bạn đã lấy cạnh đối chia cạnh kề, đó là $\\tan B$. $\\sin B$ lấy cạnh đối chia cạnh huyền.",
+   null,
+   "Bạn đã lấy cạnh kề chia cạnh đối, đó là $\\cot B$. $\\sin B$ lấy cạnh đối $AC$ chia cạnh huyền $BC$."
+  ],
+  "q-g9c4-t103": [
+   null,
+   "Bạn đã lấy cạnh kề chia cạnh đối, đó là $\\cot C$. $\\tan C$ bằng cạnh đối $AB$ chia cạnh kề $AC$.",
+   "Bạn đã lấy cạnh đối chia cạnh huyền, đó là $\\sin C$. $\\tan C$ không dùng cạnh huyền.",
+   "Bạn đã lấy cạnh kề chia cạnh huyền, đó là $\\cos C$. $\\tan C$ bằng cạnh đối chia cạnh kề."
+  ],
+  "q-g9c4-t104": [
+   "Hai góc khác nhau thì sin khác nhau. Cạnh đối của góc $B$ chính là cạnh kề của góc $C$, nên sin góc này bằng cos góc kia.",
+   "Sin và cos của cùng một góc chỉ bằng nhau khi góc đó là $45^\\circ$. Hãy so sánh tỉ số của hai góc phụ nhau.",
+   "Với hai góc phụ nhau, tan góc này bằng cot góc kia chứ không bằng tan góc kia.",
+   null
+  ],
+  "q-g9c4-t106": [
+   "Bạn đã chia $AB$ cho $\\tan 60^\\circ$. Cạnh đối $AC$ bằng cạnh kề $AB$ nhân với $\\tan B$.",
+   null,
+   "Bạn đã nhân $AB$ với $\\sin 60^\\circ$, nhưng $AB$ là cạnh góc vuông chứ không phải cạnh huyền. Nối cạnh đối với cạnh kề phải dùng $\\tan$.",
+   "Bạn đã tính $\\frac{AB}{\\cos 60^\\circ}$, đó là cạnh huyền $BC$. Đề hỏi cạnh góc vuông $AC$."
+  ],
+  "q-g9c4-t107": [
+   null,
+   "Bạn đã dùng $\\sin B = \\frac{AB}{BC}$, nhưng $AB$ là cạnh kề của góc $B$. Cạnh kề chia cạnh huyền là $\\cos B$.",
+   "Bạn đã dùng $\\tan$ với cạnh huyền. $\\tan$ chỉ dùng hai cạnh góc vuông; ở đây có cạnh kề và cạnh huyền nên dùng $\\cos$.",
+   "Bạn đã lấy cạnh huyền chia cạnh kề rồi dùng $\\tan$. Hãy dùng $\\cos B = \\frac{AB}{BC}$."
+  ],
+  "q-g9c4-t109": [
+   "Bạn đã tính $BC \\cdot \\cos C$, đó là cạnh $AC$ kề góc $C$. Cạnh $AB$ đối diện góc $C$ nên dùng $\\sin C$.",
+   "Bạn đã chia cạnh huyền cho $\\sin C$. Cạnh góc vuông bằng cạnh huyền nhân với sin góc đối diện.",
+   null,
+   "Bạn đã nhân cạnh huyền với $\\tan C$. Tỉ số $\\tan$ nối hai cạnh góc vuông, không dùng với cạnh huyền."
+  ],
+  "q-g9c4-t111": [
+   null,
+   "Bạn mới tính phần tháp nằm trên tầm mắt mà quên cộng chiều cao từ mắt tới mặt đất.",
+   "Bạn đã dùng $\\sin 32^\\circ$, coi $50$ m là cạnh huyền. Khoảng cách $50$ m là cạnh kề của góc nâng nên dùng $\\tan$.",
+   "Bạn đã chia $50$ cho $\\tan 32^\\circ$. Phần chiều cao trên tầm mắt bằng $50$ nhân với $\\tan 32^\\circ$."
+  ],
+  "q-g9c4-t113": [
+   "Bạn đã dùng $\\cos 10^\\circ$, đó là quãng đường theo phương nằm ngang. Độ cao đối diện góc nghiêng nên dùng $\\sin$.",
+   "Bạn đã dùng $\\tan$, coi $120$ m là cạnh góc vuông. Mặt dốc $120$ m là cạnh huyền.",
+   null,
+   "Bạn đã chia $120$ cho $\\sin 10^\\circ$. Độ cao bằng chiều dài dốc nhân với $\\sin$ góc nghiêng."
+  ],
+  "q-g9c4-t114": [
+   "Bạn đã dùng $\\tan$ thay cho $\\cot$. Khoảng cách tới chân cột bằng $HT \\cdot \\cot$ góc nâng, nên $AB = HT(\\cot 30^\\circ - \\cot 45^\\circ)$.",
+   null,
+   "Bạn đã coi $AB$ là khoảng cách từ $A$ tới chân cột. Thực ra $A$ cách chân cột một đoạn chưa biết, cần lập phương trình từ cả hai góc nâng.",
+   "Bạn chỉ dùng tam giác có đỉnh $B$ và coi $BH = 20$ m. Đoạn $20$ m là $AB$; $BH = AB + AH$."
+  ],
+  "q-g9c5-t101": [
+   null,
+   "Bạn đã chia đôi như với góc nội tiếp. Số đo cung nhỏ bằng đúng số đo góc ở tâm chắn cung đó.",
+   "Bạn đã nhân đôi góc ở tâm. Góc ở tâm và cung bị chắn có cùng số đo.",
+   "Đó là số đo cung lớn $AB$. Đề hỏi cung nhỏ, là cung nằm bên trong góc ở tâm."
+  ],
+  "q-g9c5-t102": [
+   "Bạn cho cung bằng góc nội tiếp. Góc nội tiếp chỉ bằng nửa số đo cung bị chắn.",
+   "Bạn đã chia đôi góc nội tiếp. Phải làm ngược lại: số đo cung gấp đôi góc nội tiếp chắn nó.",
+   "Bạn đã lấy $180^\\circ$ trừ góc nội tiếp. Quan hệ này dùng cho hai góc đối của tứ giác nội tiếp, không dùng ở đây.",
+   null
+  ],
+  "q-g9c5-t103": [
+   "Bạn cho hai góc nhọn của tam giác $OAM$ bằng nhau. Tam giác này vuông tại $A$ nhưng không cân, hai góc nhọn phụ nhau.",
+   "Bạn đã lấy $180^\\circ$ trừ một góc mà quên góc vuông tại $A$. Tiếp tuyến vuông góc với bán kính tại tiếp điểm.",
+   null,
+   "Bạn đã chia đôi góc $\\widehat{AOM}$ như góc nội tiếp. Góc $\\widehat{AMO}$ không phải góc nội tiếp; hãy dùng tổng ba góc trong tam giác $OAM$."
+  ],
+  "q-g9c5-t105": [
+   null,
+   "Bạn đã lấy $180^\\circ$ trừ góc $A$, đó là góc $C$ đối diện với $A$. Góc $D$ đối diện góc $B$.",
+   "Bạn cho hai góc đối diện bằng nhau. Trong tứ giác nội tiếp, hai góc đối có tổng bằng $180^\\circ$.",
+   "Bạn đã coi hai góc còn lại bằng nhau rồi chia đôi phần còn lại của $360^\\circ$. Hãy dùng tính chất hai góc đối của tứ giác nội tiếp."
+  ],
+  "q-g9c5-t107": [
+   "Bạn cho hai góc nhọn của tam giác $ABC$ bằng nhau. Tam giác vuông tại $C$ chưa chắc cân, hai góc nhọn phụ nhau.",
+   "Bạn quên rằng góc $\\widehat{ACB}$ chắn nửa đường tròn nên là góc vuông. Tổng ba góc là $180^\\circ$, phải trừ cả góc vuông đó.",
+   null,
+   "Bạn đã nhân đôi góc $B$, đó là góc ở tâm $\\widehat{AOC}$. Đề hỏi góc $\\widehat{BAC}$ của tam giác $ABC$."
+  ],
+  "q-g9c5-t108": [
+   "Bạn đã dùng công thức độ dài cung $\\frac{\\pi R n}{180}$. Diện tích hình quạt là $\\frac{\\pi R^2 n}{360}$.",
+   null,
+   "Bạn đã chia cho $180$ thay vì $360$ trong công thức diện tích hình quạt.",
+   "Đó là diện tích cả hình tròn. Hình quạt $90^\\circ$ chỉ là một phần của hình tròn."
+  ],
+  "q-g9c5-t110": [
+   "Đó là góc ở tâm $\\widehat{AOB}$. Góc nội tiếp $\\widehat{ACB}$ chắn cung nhỏ $AB$ chỉ bằng một nửa góc ở tâm.",
+   "Bạn đã chia đôi góc $\\widehat{AMB}$, nhưng $M$ nằm ngoài đường tròn. Hãy tìm góc $\\widehat{AOB}$ từ tứ giác $MAOB$ trước.",
+   "Đó là góc nội tiếp có đỉnh trên cung nhỏ $AB$. Điểm $C$ nằm trên cung lớn nên góc chắn cung nhỏ.",
+   null
+  ],
+  "q-g9c5-t112": [
+   "Bạn cho góc ở tâm bằng góc nội tiếp cùng chắn cung $BC$. Góc ở tâm gấp đôi góc nội tiếp đó.",
+   null,
+   "Bạn đã nhân đôi góc $B$, nhưng góc $B$ chắn cung $AC$. Góc $\\widehat{BOC}$ chắn cung $BC$, cùng cung với góc $A$.",
+   "Bạn đã nhân đôi góc $C$, mà góc $C$ chắn cung $AB$. Hãy tìm góc nội tiếp chắn cung $BC$."
+  ],
+  "q-g9c5-t114": [
+   "Bạn mới cộng $MA + MB$ mà quên cạnh $AB$. Chu vi tam giác là tổng ba cạnh.",
+   "Bạn coi tam giác $MAB$ đều có cạnh bằng bán kính. Cạnh $MA$ phải tính bằng định lí Pythagore trong tam giác $OAM$.",
+   "Đó là độ dài một cạnh $MA$. Tam giác $MAB$ có ba cạnh, cần tìm góc $AMB$ để biết $AB$.",
+   null
   ]
  },
  "number": {
@@ -988,6 +2074,1272 @@
    [
     -4,
     "Bạn thêm dấu trừ. Tích hai nghiệm bằng $\\frac{c}{a} = k$."
+   ]
+  ],
+  "q-g6c1-t104": [
+   [
+    7.0,
+    "Bạn đã bỏ sót số $2$. Số $2$ là số nguyên tố chẵn duy nhất vì nó chỉ có hai ước là $1$ và $2$."
+   ],
+   [
+    9.0,
+    "Bạn đã tính cả số $1$. Số $1$ chỉ có một ước nên không phải số nguyên tố."
+   ]
+  ],
+  "q-g6c1-t106": [
+   [
+    540.0,
+    "Bạn đã nhân hai số với nhau. Tích chỉ là BCNN khi hai số nguyên tố cùng nhau; ở đây $18$ và $30$ có ước chung nên phải phân tích ra thừa số nguyên tố."
+   ],
+   [
+    6.0,
+    "Bạn đã tìm ƯCLN (lấy thừa số chung với số mũ nhỏ nhất). BCNN lấy cả thừa số chung và riêng, với số mũ lớn nhất."
+   ]
+  ],
+  "q-g6c1-t109": [
+   [
+    5.0,
+    "Bạn đã lấy thương và bỏ phần dư. Còn $20$ học sinh chưa có chỗ nên phải thêm một xe nữa."
+   ]
+  ],
+  "q-g6c1-t110": [
+   [
+    1440.0,
+    "Bạn đã tìm BCNN. Cạnh viên gạch phải là ước của cả hai kích thước nên cần tìm ƯCLN."
+   ],
+   [
+    40.0,
+    "Bạn đã bỏ sót thừa số nguyên tố chung $3$. ƯCLN phải lấy đủ mọi thừa số nguyên tố chung, mỗi thừa số với số mũ nhỏ nhất."
+   ]
+  ],
+  "q-g6c1-t113": [
+   [
+    0.0,
+    "Bạn mới xét điều kiện chia hết cho $5$. Với $a = 0$ tổng các chữ số là $7$, không chia hết cho $3$."
+   ],
+   [
+    2.0,
+    "Bạn mới xét điều kiện chia hết cho $3$. Số tận cùng bằng $2$ không chia hết cho $5$."
+   ]
+  ],
+  "q-g6c1-t114": [
+   [
+    18.0,
+    "Bạn đã tính riêng từng cạnh rồi cộng lại, nên mỗi cây ở góc bị đếm hai lần. Hãy tính trên cả chu vi khép kín."
+   ],
+   [
+    15.0,
+    "Bạn đã cộng thêm $1$ như khi trồng trên đoạn thẳng. Quanh sân là đường khép kín nên số cây bằng đúng số khoảng."
+   ],
+   [
+    6.0,
+    "Đó mới là khoảng cách giữa hai cây. Còn phải chia chu vi sân cho khoảng cách này để ra số cây."
+   ]
+  ],
+  "q-g6c2-t102": [
+   [
+    -11.0,
+    "Bạn đã trừ thay vì cộng. Nhiệt độ tăng thêm nên phải cộng: $-3 + 8$."
+   ],
+   [
+    11.0,
+    "Bạn đã bỏ dấu âm của $-3$. Nhiệt độ ban đầu dưới $0^\\circ$C nên phải tính $-3 + 8$."
+   ]
+  ],
+  "q-g6c2-t104": [
+   [
+    6.0,
+    "Bạn đã tính cả hai số tại $A$ và $B$. Đề chỉ hỏi các số nằm giữa, không kể hai đầu."
+   ],
+   [
+    5.0,
+    "Bạn đã lấy hiệu hai số, đó là số khoảng chia giữa $A$ và $B$. Số các số nguyên nằm giữa ít hơn số khoảng một đơn vị."
+   ]
+  ],
+  "q-g6c2-t108": [
+   [
+    -3.0,
+    "Bạn đã chuyển vế mà không đổi dấu số $7$. Chuyển $+7$ sang vế phải thành $-7$."
+   ],
+   [
+    -20.0,
+    "Bạn mới tìm được $2x$. Còn phải chia cho $2$ để tìm $x$."
+   ]
+  ],
+  "q-g6c2-t110": [
+   [
+    -15.0,
+    "Bạn đã trừ số âm mà không đổi dấu. Trừ $a$ khi $a$ âm là cộng với số đối của $a$."
+   ],
+   [
+    15.0,
+    "Bạn quên dấu của tích. Nhân hai số khác dấu được số âm."
+   ]
+  ],
+  "q-g6c2-t113": [
+   [
+    150.0,
+    "Bạn đã cộng điểm của câu sai. Mỗi câu sai bị trừ $5$ điểm nên phần này là $6 \\cdot (-5)$."
+   ],
+   [
+    80.0,
+    "Bạn đã coi mọi câu không đúng đều là câu sai. Hai câu bỏ qua được $0$ điểm, chỉ $6$ câu bị trừ điểm."
+   ]
+  ],
+  "q-g6c2-t114": [
+   [
+    13.0,
+    "Bạn đã coi mỗi lần bò tiến $2$ đơn vị. Phải ghép hai lần bò mới tiến $2$ đơn vị."
+   ],
+   [
+    3.0,
+    "Bạn quên lần bò thứ $9$ (sang phải $3$ đơn vị) sau $4$ cặp."
+   ],
+   [
+    14.0,
+    "Bạn đã cộng cả quãng bò sang trái. Sang trái ứng với số âm: mỗi cặp là $3 + (-1)$."
+   ]
+  ],
+  "q-g6c3-t103": [
+   [
+    1.6,
+    "Bạn quên dấu âm. Tích hai số nghịch đảo bằng $1$ (số dương) nên hai số phải cùng dấu."
+   ],
+   [
+    0.625,
+    "Đó là số đối (tổng bằng $0$). Số nghịch đảo có tích với số đã cho bằng $1$: đảo tử và mẫu."
+   ]
+  ],
+  "q-g6c3-t106": [
+   [
+    9.0,
+    "Đó là độ dài $AM$ (ba phần tính từ $A$). Đề hỏi đoạn $MB$, gồm các phần còn lại."
+   ],
+   [
+    3.0,
+    "Đó mới là độ dài một phần. Từ $M$ đến $B$ có nhiều hơn một phần."
+   ]
+  ],
+  "q-g6c3-t108": [
+   [
+    26.0,
+    "Đó là số học sinh không thích bóng đá ($65\\%$). Đề hỏi số học sinh thích bóng đá."
+   ],
+   [
+    1400.0,
+    "Bạn quên chia cho $100$. $35\\%$ nghĩa là $\\frac{35}{100}$."
+   ]
+  ],
+  "q-g6c3-t110": [
+   [
+    0.2,
+    "Bạn đã cộng tử với tử, mẫu với mẫu. Phải quy đồng mẫu rồi cộng tử."
+   ],
+   [
+    0.1,
+    "Bạn đã cộng số giờ rồi lấy nghịch đảo. Phải cộng phần bể mỗi vòi chảy được trong một giờ."
+   ]
+  ],
+  "q-g6c3-t113": [
+   [
+    35.25,
+    "Bạn quên nhân giá với số lượng. Minh mua $3$ quyển vở và $2$ cây bút."
+   ],
+   [
+    37.0,
+    "Bạn đã cộng tiền bút thay vì trừ. Cả tiền vở và tiền bút đều phải trừ khỏi $50$ nghìn đồng."
+   ]
+  ],
+  "q-g6c3-t114": [
+   [
+    180.0,
+    "Bạn đã coi $\\frac{2}{5}$ là phân số của số gạo ban đầu. Ngày thứ hai bán $\\frac{2}{5}$ của phần còn lại sau ngày thứ nhất."
+   ],
+   [
+    80.0,
+    "Bạn quên ngày thứ nhất. $48$ kg là phần còn lại sau cả hai ngày bán."
+   ]
+  ],
+  "q-g6c4-t102": [
+   [
+    1.75,
+    "Bạn đã chia $AM$ cho $2$. $AM$ là một nửa của $AB$, nên phải nhân đôi."
+   ],
+   [
+    3.5,
+    "Đó là độ dài $MB$ (bằng $AM$). Đề hỏi cả đoạn $AB$."
+   ]
+  ],
+  "q-g6c4-t104": [
+   [
+    30.0,
+    "Bạn đã tính chu vi. Diện tích là chiều dài nhân chiều rộng."
+   ],
+   [
+    15.0,
+    "Bạn đã cộng chiều dài với chiều rộng. Diện tích phải lấy tích hai kích thước."
+   ]
+  ],
+  "q-g6c4-t106": [
+   [
+    20.0,
+    "Bạn đã chia cho $2$ như công thức diện tích tam giác. Diện tích hình bình hành là đáy nhân chiều cao, không chia $2$."
+   ],
+   [
+    26.0,
+    "Bạn đã coi chiều cao là cạnh bên rồi tính chu vi. Đề hỏi diện tích: lấy đáy nhân chiều cao."
+   ]
+  ],
+  "q-g6c4-t109": [
+   [
+    144.0,
+    "Bạn đã lấy cả chu vi trừ chiều dài. Chu vi gồm hai chiều dài và hai chiều rộng, nên lấy nửa chu vi trừ chiều dài."
+   ],
+   [
+    104.0,
+    "Bạn đã coi nửa chu vi là chiều rộng. Nửa chu vi là tổng chiều dài và chiều rộng."
+   ]
+  ],
+  "q-g6c4-t112": [
+   [
+    8.0,
+    "Bạn đã cộng $OA$ với $OI$. Hai điểm $A$ và $I$ cùng nằm trên tia $Ox$ và $A$ nằm giữa $O$ và $I$, nên phải lấy hiệu."
+   ],
+   [
+    3.5,
+    "Bạn đã coi $I$ là trung điểm của $AB$. Đề cho $I$ là trung điểm của $OB$."
+   ]
+  ],
+  "q-g6c4-t114": [
+   [
+    41.0,
+    "Bạn đã cộng chu vi hai hình. Cạnh chung $BC$ nằm bên trong, không thuộc đường bao nên không được tính."
+   ],
+   [
+    36.0,
+    "Bạn mới bớt cạnh chung $BC$ một lần. Cạnh này có mặt trong chu vi của cả hai hình nên phải bớt hai lần."
+   ],
+   [
+    26.0,
+    "Bạn chỉ tính chu vi hình chữ nhật. Đường bao còn gồm hai cạnh $BE$ và $EC$ của tam giác đều."
+   ]
+  ],
+  "q-g6c5-t104": [
+   [
+    41.0,
+    "Bạn đã bỏ sót cột Tổ 3 (cột thấp nhất). Hãy cộng đủ cả bốn tổ."
+   ],
+   [
+    15.0,
+    "Đó là số cây của tổ trồng nhiều nhất. Đề hỏi tổng số cây của cả lớp."
+   ]
+  ],
+  "q-g6c5-t106": [
+   [
+    105.0,
+    "Đó là tổng số sách của cả năm ngày. Còn phải chia cho số ngày."
+   ],
+   [
+    20.0,
+    "Bạn đã lấy trung bình của ngày nhiều nhất và ngày ít nhất. Phải cộng đủ cả năm ngày rồi chia cho $5$."
+   ]
+  ],
+  "q-g6c5-t108": [
+   [
+    12.0,
+    "Đó là số học sinh đi xe buýt. Đề hỏi tỉ số phần trăm so với cả lớp."
+   ],
+   [
+    0.3,
+    "Bạn quên nhân với $100$ để đổi ra phần trăm."
+   ]
+  ],
+  "q-g6c5-t110": [
+   [
+    90.0,
+    "Đó là lượng điện tăng thêm (kWh). Còn phải chia cho lượng điện tháng 1 rồi nhân $100$."
+   ],
+   [
+    175.0,
+    "Đó là lượng điện tháng 4 bằng bao nhiêu phần trăm tháng 1. Phần trăm tăng phải lấy phần tăng thêm chia cho tháng 1."
+   ]
+  ],
+  "q-g6c5-t112": [
+   [
+    45.0,
+    "Đó là số lần lấy được bóng xanh trong lần thử đã làm. Số lần lấy mới là $300$ nên phải nhân xác suất thực nghiệm với $300$."
+   ],
+   [
+    100.0,
+    "Bạn đã chia đều cho ba màu. Phải dùng xác suất thực nghiệm từ biểu đồ."
+   ]
+  ],
+  "q-g6c5-t114": [
+   [
+    26.0,
+    "Bạn đã lấy bằng đúng số trung bình. Bốn tuần đầu có trung bình thấp hơn $26$ nên tuần thứ năm phải bù thêm."
+   ],
+   [
+    4.0,
+    "Bạn đã nhân $26$ với $4$. Trung bình tính trên cả năm tuần nên tổng cần có là $26 \\cdot 5$."
+   ]
+  ],
+  "q-g7c1-t103": [
+   [
+    0.12,
+    "Bạn đặt sai dấu phẩy: $0,12^2 = 0,0144$. Số cần tìm có bình phương đúng bằng $1,44$."
+   ],
+   [
+    0.72,
+    "Bạn đã chia $1,44$ cho $2$. Căn bậc hai là số mà bình phương lên được $1,44$, không phải một nửa của nó."
+   ]
+  ],
+  "q-g7c1-t105": [
+   [
+    1.3333333333333333,
+    "Bạn đã nhân cơ số với số mũ còn lại. Lũy thừa bậc hai nghĩa là nhân cơ số với chính nó hai lần."
+   ],
+   [
+    0.03901844231062338,
+    "Bạn đã cộng các số mũ, đó là quy tắc của phép nhân. Với phép chia, ta trừ số mũ."
+   ]
+  ],
+  "q-g7c1-t107": [
+   [
+    84.5,
+    "Bạn đã chia diện tích cho $2$. Cạnh hình vuông là số mà nhân với chính nó được diện tích, tức là căn bậc hai số học."
+   ],
+   [
+    42.25,
+    "Bạn đã chia cho $4$ như khi tính cạnh từ chu vi. Ở đây đề cho diện tích, nên cần lấy căn bậc hai số học."
+   ]
+  ],
+  "q-g7c1-t110": [
+   [
+    1.1666666666666667,
+    "Đây là nghiệm dương của trường hợp thứ nhất. Đề hỏi số $x$ âm, hãy xét trường hợp biểu thức trong dấu giá trị tuyệt đối bằng $-\\frac{5}{6}$."
+   ],
+   [
+    -1.1666666666666667,
+    "Bạn chuyển $-\\frac{1}{3}$ sang vế phải mà không đổi dấu. Chuyển vế thì phải đổi dấu thành $+\\frac{1}{3}$."
+   ],
+   [
+    0.5,
+    "Bạn đã lấy $\\frac{5}{6}$ trừ $\\frac{1}{3}$. Từ $x - \\frac{1}{3} = -\\frac{5}{6}$, cần cộng $\\frac{1}{3}$ vào vế phải."
+   ]
+  ],
+  "q-g7c1-t113": [
+   [
+    175.0,
+    "Bạn đã cộng hai mức giảm thành $30\\%$ một lần. Lần giảm thứ hai chỉ tính trên giá đã giảm, nên phải tính lần lượt từng lần."
+   ],
+   [
+    200.0,
+    "Bạn mới tính lần giảm thứ nhất. Còn phải giảm thêm $10\\%$ trên giá vừa tìm được."
+   ]
+  ],
+  "q-g7c1-t115": [
+   [
+    3.0,
+    "Bạn đã cộng $1$ và $-4$ hoặc lấy $4 - 1$. Hai điểm $-1$ và $4$ trên trục số cách nhau $4 - (-1)$ đơn vị."
+   ],
+   [
+    0.0,
+    "Bạn cho rằng cả hai giá trị tuyệt đối cùng bằng $0$, nhưng không có $x$ nào vừa bằng $-1$ vừa bằng $4$."
+   ]
+  ],
+  "q-g7c2-t102": [
+   [
+    2.88,
+    "Bạn đã nhân chéo nhầm cặp: nhân $2,4$ với $6$. Tích đúng phải là $2,4 \\cdot 5 = 6 \\cdot x$."
+   ],
+   [
+    12.5,
+    "Bạn đã lấy $6 \\cdot 5$ chia cho $2,4$, tức là ghép nhầm hai số không đứng chéo nhau. Hãy viết $6 \\cdot x = 2,4 \\cdot 5$ rồi chia cho $6$."
+   ]
+  ],
+  "q-g7c2-t106": [
+   [
+    24.0,
+    "Đó là phần của bác Nam, người góp $3$ phần. Bác Hùng góp $5$ phần nên nhận $5$ phần tiền lãi."
+   ],
+   [
+    12.8,
+    "Bạn đã chia $64$ cho $5$. Tổng số phần là $3 + 5$, cần chia tiền lãi cho tổng số phần trước."
+   ],
+   [
+    32.0,
+    "Bạn chia đôi tiền lãi. Lãi được chia theo tỉ lệ vốn góp $3 : 5$, không chia đều."
+   ]
+  ],
+  "q-g7c2-t108": [
+   [
+    6.0,
+    "Bạn bỏ mất dấu trừ của hệ số $a$. Tung độ của $A$ âm nên $a$ âm, và tung độ của $B$ cũng âm."
+   ],
+   [
+    -2.6666666666666665,
+    "Bạn tính $a$ bằng hoành độ chia tung độ. Từ $y = ax$ ta có $a = \\frac{y}{x}$."
+   ]
+  ],
+  "q-g7c2-t110": [
+   [
+    28.0,
+    "Bạn đã coi $k = 4$, tức là quên lấy căn bậc hai: từ $k^2 = 4$ suy ra $k = 2$ vì $k > 0$."
+   ],
+   [
+    6.0,
+    "Bạn mới tính được $x$. Đề hỏi tổng $x + y$, còn phải tính thêm $y = 4k$."
+   ]
+  ],
+  "q-g7c2-t113": [
+   [
+    -54.0,
+    "Bạn đã dùng $a - b$ mà quên hệ số $2$. Cần viết $\\frac{a}{5} = \\frac{2a}{10}$ rồi mới trừ với $\\frac{b}{7}$."
+   ],
+   [
+    3.0,
+    "Đây mới là giá trị chung của các tỉ số. Còn phải tính $a$, $b$ rồi cộng lại."
+   ]
+  ],
+  "q-g7c2-t115": [
+   [
+    18.0,
+    "Bạn đã coi số máy tỉ lệ thuận với số ngày. Đội làm lâu hơn là đội có ít máy hơn, nên đây là tỉ lệ nghịch."
+   ],
+   [
+    13.0,
+    "Bạn mới cộng các số $6 + 4 + 3$ mà chưa nhân với giá trị chung của dãy tỉ số."
+   ]
+  ],
+  "q-g7c3-t103": [
+   [
+    17.0,
+    "Bạn tính $(-2)^3 = 8$. Lũy thừa bậc lẻ của số âm là số âm nên $(-2)^3 = -8$."
+   ],
+   [
+    -7.0,
+    "Bạn tính $-2 \\cdot (-2) = -4$. Tích hai số âm là số dương."
+   ]
+  ],
+  "q-g7c3-t106": [
+   [
+    3.0,
+    "Bạn quên đổi dấu hạng tử $4x$ khi bỏ ngoặc sau dấu trừ. Phải là $-x - 4x$."
+   ],
+   [
+    5.0,
+    "Bạn đã tính $B(x) - A(x)$. Đề hỏi $A(x) - B(x)$, lấy hệ số của $A$ trừ hệ số của $B$."
+   ]
+  ],
+  "q-g7c3-t108": [
+   [
+    6.0,
+    "Bạn chuyển $3$ sang vế phải mà không đổi dấu. Chuyển vế thì $+3$ thành $-3$."
+   ],
+   [
+    -1.5,
+    "Bạn đã nhân $-3$ với $\\frac{1}{2}$. Để tìm $x$ phải chia cho hệ số $\\frac{1}{2}$."
+   ]
+  ],
+  "q-g7c3-t111": [
+   [
+    -4.0,
+    "Bạn tính $a \\cdot (-2) = 2a$, quên dấu. Tích của $a$ với số âm là $-2a$."
+   ],
+   [
+    -8.0,
+    "Bạn tính $3 \\cdot (-2)^2 = -12$. Bình phương của số âm là số dương."
+   ]
+  ],
+  "q-g7c3-t113": [
+   [
+    31.333333333333332,
+    "Bạn quên rằng bể đã có sẵn $200$ lít. Chỉ phần nước chảy thêm mới chia cho $15$."
+   ],
+   [
+    44.666666666666664,
+    "Bạn đã cộng $200$ vào $470$. Chuyển vế $200$ sang vế phải thì phải đổi dấu thành trừ."
+   ]
+  ],
+  "q-g7c3-t114": [
+   [
+    2.0,
+    "Đó là tổng $f(1) + f(-1)$ khi thay $x = 1$. Còn phải thay thêm $x = -1$ để tách riêng $f(1)$."
+   ],
+   [
+    0.0,
+    "Đó là hiệu $f(-1) - f(1)$ khi thay $x = -1$. Hãy kết hợp với đẳng thức khi thay $x = 1$."
+   ]
+  ],
+  "q-g7c4-t102": [
+   [
+    25.0,
+    "Bạn đã lấy $90^\\circ$ trừ đi. Hai góc kề bù có tổng $180^\\circ$, không phải $90^\\circ$."
+   ],
+   [
+    65.0,
+    "Bạn nghĩ hai góc bằng nhau như góc đối đỉnh. Hai góc này kề bù nên tổng của chúng là $180^\\circ$."
+   ],
+   [
+    295.0,
+    "Bạn đã lấy $360^\\circ$ trừ đi. Hai góc kề bù ghép lại thành góc bẹt $180^\\circ$."
+   ]
+  ],
+  "q-g7c4-t105": [
+   [
+    108.0,
+    "Bạn nghĩ hai góc bằng nhau như góc so le trong. Hai góc trong cùng phía thì bù nhau."
+   ],
+   [
+    18.0,
+    "Bạn đã trừ đi $90^\\circ$. Hai góc trong cùng phía có tổng $180^\\circ$."
+   ],
+   [
+    252.0,
+    "Bạn đã lấy $360^\\circ$ trừ đi. Tổng hai góc trong cùng phía là $180^\\circ$."
+   ]
+  ],
+  "q-g7c4-t108": [
+   [
+    115.0,
+    "Bạn nghĩ hai góc bằng nhau. Góc $NCD$ và góc $CDQ$ là hai góc trong cùng phía nên bù nhau."
+   ],
+   [
+    25.0,
+    "Bạn đã trừ đi góc vuông. Góc vuông nằm ở đường $EF$, còn hai góc tại $C$, $D$ trong cùng phía nên có tổng $180^\\circ$."
+   ]
+  ],
+  "q-g7c4-t110": [
+   [
+    140.0,
+    "Bạn đã cộng hai góc đã cho. Góc $AOB$ bằng tổng của góc ở $A$ và góc cần tìm, nên phải lấy hiệu."
+   ],
+   [
+    40.0,
+    "Bạn nghĩ góc $OBy$ bằng góc $xAO$. Hai góc này không phải cặp so le trong; hãy kẻ thêm đường song song qua $O$."
+   ]
+  ],
+  "q-g7c4-t112": [
+   [
+    110.0,
+    "Đó là góc lớn $NAB$. Góc $ABQ$ là góc nhỏ: lấy tổng trừ hiệu rồi chia $2$."
+   ],
+   [
+    140.0,
+    "Bạn quên chia $2$. Tổng trừ hiệu được hai lần góc nhỏ."
+   ]
+  ],
+  "q-g7c4-t114": [
+   [
+    270.0,
+    "Bạn đã cộng hai góc đã cho. Ở hình này điểm $C$ nằm phía ngược hướng hai tia, nên mỗi phần của góc $ACB$ bù với một góc đã cho."
+   ],
+   [
+    10.0,
+    "Bạn đã lấy hiệu hai góc đã cho. Hãy kẻ đường song song qua $C$ rồi dùng tính chất hai góc trong cùng phía bù nhau."
+   ]
+  ],
+  "q-g7c5-t103": [
+   [
+    8.0,
+    "Đó là độ dài $AG$. Đoạn $AM$ gồm cả $AG$ và $GM$."
+   ],
+   [
+    6.0,
+    "Bạn coi $GM = \\frac{2}{3}AM$. Thật ra $AG$ mới bằng $\\frac{2}{3}AM$, còn $GM$ chỉ bằng $\\frac{1}{3}AM$."
+   ]
+  ],
+  "q-g7c5-t106": [
+   [
+    67.5,
+    "Đó là số đo góc $B$. Đề hỏi góc $C$, góc nhỏ hơn."
+   ],
+   [
+    45.0,
+    "Bạn dùng tổng $180^\\circ$ cho hai góc nhọn mà quên góc vuông. Hai góc nhọn của tam giác vuông có tổng $90^\\circ$."
+   ]
+  ],
+  "q-g7c5-t108": [
+   [
+    15.0,
+    "Bạn coi $120^\\circ$ là góc trong tại $C$. Góc $ACx$ là góc ngoài, bằng tổng góc $A$ và góc $B$."
+   ],
+   [
+    165.0,
+    "Bạn đã cộng hai góc đã cho. Góc ngoài bằng tổng của góc $A$ và góc $B$, nên góc $B$ bằng hiệu."
+   ]
+  ],
+  "q-g7c5-t111": [
+   [
+    50.0,
+    "Đó là tổng $\\widehat{IBC} + \\widehat{ICB}$. Góc $BIC$ bằng $180^\\circ$ trừ đi tổng này."
+   ],
+   [
+    140.0,
+    "Bạn đã chia đôi góc $A$ rồi lấy $180^\\circ$ trừ đi. Các tia phân giác chia đôi góc $B$ và góc $C$, không phải góc $A$."
+   ]
+  ],
+  "q-g7c5-t113": [
+   [
+    50.0,
+    "Bạn đã nhân đôi $CD$. Hai tam giác $OAB$ và $OCD$ bằng nhau nên hai cạnh tương ứng $AB$ và $CD$ bằng nhau."
+   ],
+   [
+    12.5,
+    "Bạn đã chia đôi $CD$ như thể $O$ là trung điểm của nó. $AB$ là cạnh tương ứng với $CD$ nên hai đoạn bằng nhau."
+   ]
+  ],
+  "q-g7c5-t115": [
+   [
+    54.0,
+    "Bạn dùng cả hai trung tuyến làm cạnh góc vuông. Tam giác $ABG$ chỉ có cạnh $AG$ và $BG$, mỗi đoạn bằng hai phần ba trung tuyến."
+   ],
+   [
+    48.0,
+    "Bạn quên nhân $\\frac{1}{2}$. Diện tích tam giác vuông bằng nửa tích hai cạnh góc vuông."
+   ]
+  ],
+  "q-g8c1-t105": [
+   [
+    5018.0,
+    "Bạn chỉ cộng $47^2$ và $53^2$, bỏ mất hạng tử $2 \\cdot 47 \\cdot 53$. Cả ba hạng tử gộp lại thành $(47 + 53)^2$."
+   ],
+   [
+    36.0,
+    "Bạn dùng bình phương của một hiệu. Hạng tử giữa mang dấu cộng nên đây là bình phương của một tổng."
+   ]
+  ],
+  "q-g8c1-t107": [
+   [
+    100.0,
+    "Bạn tính $(25 - 15)^2$. Diện tích còn lại là $25^2 - 15^2$, mà $25^2 - 15^2 = (25 - 15)(25 + 15)$, không phải $(25 - 15)^2$."
+   ],
+   [
+    610.0,
+    "Bạn trừ cạnh $15$ thay vì trừ diện tích hình vuông nhỏ $15^2$."
+   ]
+  ],
+  "q-g8c1-t109": [
+   [
+    2.25,
+    "Bạn mới tìm được $x^2$ mà chưa lấy căn. Phân tích $(2x - 3)(2x + 3) = 0$ rồi giải từng nhân tử."
+   ],
+   [
+    0.75,
+    "Từ $2x - 3 = 0$ bạn chia $3$ cho $4$. Hệ số của $x$ trong nhân tử là $2$, nên chia cho $2$."
+   ]
+  ],
+  "q-g8c1-t111": [
+   [
+    40.0,
+    "Bạn quên chia $2$. $81 - 41$ là tổng diện tích của cả hai hình chữ nhật."
+   ],
+   [
+    61.0,
+    "Bạn cộng thay vì trừ. Hai hình chữ nhật là phần còn lại sau khi bỏ hai hình vuông nhỏ khỏi hình vuông lớn."
+   ]
+  ],
+  "q-g8c1-t113": [
+   [
+    1.0,
+    "Bạn lấy hệ số tự do làm giá trị lớn nhất. Cần đưa về dạng $-(x - m)^2 + k$ rồi mới đọc giá trị lớn nhất."
+   ],
+   [
+    -3.0,
+    "Bạn đổi dấu sai khi thêm bớt: $-(x^2 - 4x + 4)$ đã trừ đi $4$, nên phải cộng lại $4$."
+   ],
+   [
+    2.0,
+    "Đó là giá trị của $x$ làm $P$ lớn nhất. Đề hỏi giá trị lớn nhất của $P$."
+   ]
+  ],
+  "q-g8c1-t114": [
+   [
+    196.0,
+    "Bạn coi $a^4 + b^4 + c^4$ bằng $(a^2 + b^2 + c^2)^2$. Bình phương ấy còn chứa $2(a^2b^2 + b^2c^2 + c^2a^2)$ phải trừ đi."
+   ],
+   [
+    147.0,
+    "Bạn trừ $a^2b^2 + b^2c^2 + c^2a^2$ một lần. Khai triển $(a^2 + b^2 + c^2)^2$ có hệ số $2$ trước tổng đó."
+   ]
+  ],
+  "q-g8c2-t104": [
+   [
+    1.6666666666666667,
+    "Bạn tính $(-2)^2 = -4$. Bình phương của một số âm là số dương."
+   ],
+   [
+    0.6,
+    "Bạn tính $2 \\cdot (-2) = 4$, sai dấu. Tích của số dương với số âm là số âm."
+   ]
+  ],
+  "q-g8c2-t106": [
+   [
+    7.0,
+    "Bạn giữ lại nhân tử $x + 3$ ở tử. Sau khi chia cả tử và mẫu cho $x + 3$, tử còn $x - 3$."
+   ],
+   [
+    15.0,
+    "Bạn quên mẫu $3$. $3x + 9 = 3(x + 3)$, chia cho $x + 3$ thì mẫu còn $3$."
+   ]
+  ],
+  "q-g8c2-t110": [
+   [
+    0.2,
+    "Đó là thời gian tính theo giờ. Đề hỏi số phút, nhân thêm với $60$."
+   ],
+   [
+    60.0,
+    "Bạn tính thời gian chạy với vận tốc mới. Đề hỏi thời gian giảm được: lấy thời gian cũ trừ thời gian mới."
+   ]
+  ],
+  "q-g8c2-t112": [
+   [
+    0.5714285714285714,
+    "Bạn rút gọn nhầm nhân tử. $x^2 - 9 = (x - 3)(x + 3)$, chia cho $x - 3$ thì tử còn $x + 3$."
+   ],
+   [
+    -0.07142857142857142,
+    "Khi quy đồng bạn quên nhân tử $x$ của phân thức thứ nhất với $x$. Tử mới phải là $x \\cdot x$."
+   ]
+  ],
+  "q-g8c2-t114": [
+   [
+    2.0,
+    "Bạn chỉ lấy các ước dương của $3$. Ước của $3$ còn có $-1$ và $-3$."
+   ]
+  ],
+  "q-g8c3-t103": [
+   [
+    8.0,
+    "Bạn đổi dấu hệ số tự do. Công thức là $3x$ trừ $2$."
+   ],
+   [
+    6.0,
+    "Bạn mới tính $3x$ mà quên trừ $2$."
+   ]
+  ],
+  "q-g8c3-t107": [
+   [
+    3.0,
+    "Bạn chuyển $1$ sang vế trái mà không đổi dấu. Từ $2a + 1 = 5$ được $2a = 5 - 1$."
+   ],
+   [
+    2.5,
+    "Bạn quên trừ tung độ gốc $1$. Từ $5 = 2a + 1$ phải chuyển $1$ sang vế trái trước khi chia."
+   ]
+  ],
+  "q-g8c3-t108": [
+   [
+    3.0,
+    "Bạn chỉ nhân $3$ và $2$ với $x$, quên nhân với số hạng còn lại, nên được $3x - 1 = 2x + 2$. Phải nhân với cả tử: $3(x - 1) = 3x - 3$, $2(x + 2) = 2x + 4$."
+   ],
+   [
+    -8.0,
+    "Bạn nhân chéo nhầm: $2(x - 1) = 3(x + 2)$. Nhân hai vế với $6$ thì vế trái thành $3(x - 1)$, vế phải thành $2(x + 2)$."
+   ]
+  ],
+  "q-g8c3-t110": [
+   [
+    65.0,
+    "Bạn cho tổng chiều dài và chiều rộng bằng cả chu vi. Chu vi bằng hai lần tổng đó."
+   ],
+   [
+    40.0,
+    "Đó là chiều dài. Đề hỏi chiều rộng, là cạnh ngắn hơn."
+   ],
+   [
+    35.0,
+    "Bạn chia chu vi cho $4$ như hình vuông. Chiều dài hơn chiều rộng $10$ m."
+   ]
+  ],
+  "q-g8c3-t112": [
+   [
+    3.0,
+    "Đó là thời gian tính từ lúc xe máy xuất phát. Đề hỏi thời gian kể từ lúc ô tô xuất phát."
+   ],
+   [
+    0.4,
+    "Bạn cộng hai vận tốc như khi hai xe đi ngược chiều. Hai xe đi cùng chiều nên ô tô chỉ gần thêm $60 - 40$ km mỗi giờ."
+   ]
+  ],
+  "q-g8c3-t114": [
+   [
+    90.0,
+    "Bạn tính $\\frac{2}{5}$ của số xoài ban đầu. Ngày thứ hai bán $\\frac{2}{5}$ của số còn lại sau ngày thứ nhất."
+   ],
+   [
+    40.0,
+    "Bạn bỏ sót ngày thứ nhất. Số xoài lúc đầu còn bị bán $\\frac{1}{3}$ trước ngày thứ hai."
+   ]
+  ],
+  "q-g8c4-t102": [
+   [
+    7.5,
+    "Đó là độ dài $NC$. Đoạn $AN$ ứng với $AM$, nên $\\frac{AN}{AC} = \\frac{AM}{AB}$."
+   ],
+   [
+    7.2,
+    "Bạn lập $\\frac{AM}{MB} = \\frac{AN}{AC}$, ghép hai tỉ số không tương ứng. Dùng $\\frac{AM}{AB} = \\frac{AN}{AC}$."
+   ]
+  ],
+  "q-g8c4-t105": [
+   [
+    5.0,
+    "Đó là độ dài một cạnh. Chu vi hình thoi gấp $4$ lần cạnh."
+   ],
+   [
+    28.0,
+    "Bạn cộng các đường chéo như cạnh. Cạnh hình thoi là cạnh huyền của tam giác vuông $OAB$."
+   ]
+  ],
+  "q-g8c4-t108": [
+   [
+    6.0,
+    "Đó là độ dài $DC$. Đoạn $BD$ kề cạnh $AB$ nên $\\frac{BD}{BC} = \\frac{AB}{AB + AC}$."
+   ],
+   [
+    5.0,
+    "Bạn nghĩ phân giác đi qua trung điểm $BC$. Điều đó chỉ đúng khi $AB = AC$."
+   ],
+   [
+    6.666666666666667,
+    "Bạn lập $\\frac{BD}{BC} = \\frac{AB}{AC}$. Tỉ số $\\frac{AB}{AC}$ bằng $\\frac{BD}{DC}$, không phải $\\frac{BD}{BC}$."
+   ]
+  ],
+  "q-g8c4-t110": [
+   [
+    2.6666666666666665,
+    "Bạn lập $\\frac{AB}{BD} = \\frac{BC}{DE}$. Cạnh $DE$ ứng với cả đoạn $AD$, nên dùng $\\frac{AB}{AD} = \\frac{BC}{DE}$."
+   ],
+   [
+    12.0,
+    "Đó là độ dài $AD$. Chiều rộng mương là $AB = AD - BD$."
+   ]
+  ],
+  "q-g8c4-t113": [
+   [
+    2.5,
+    "Bạn đảo ngược tỉ số. $CD$ ứng với $OC$ và $AB$ ứng với $OA$, nên $\\frac{CD}{AB} = \\frac{OC}{OA}$."
+   ],
+   [
+    15.0,
+    "Bạn dùng cả đường chéo $AC$. Trong hai tam giác $OAB$ và $OCD$, các đoạn tương ứng là $OA$ và $OC$."
+   ]
+  ],
+  "q-g8c4-t114": [
+   [
+    10.0,
+    "Đó là độ dài cả đường trung bình $MN$ của hình thang. $IK$ chỉ là đoạn giữa hai đường chéo."
+   ],
+   [
+    3.0,
+    "Đó là độ dài $MI$. Cần tính thêm $MK$ trong tam giác $ACD$ rồi lấy hiệu."
+   ],
+   [
+    8.0,
+    "Bạn quên chia $2$. $MK = \\frac{CD}{2}$ và $MI = \\frac{AB}{2}$, nên hiệu bằng nửa hiệu hai đáy."
+   ]
+  ],
+  "q-g8c5-t104": [
+   [
+    1.0,
+    "Bạn trừ hai độ dài mà không bình phương. Đúng là $AB^2 = BC^2 - AC^2$."
+   ],
+   [
+    49.0,
+    "Đó là $AB^2$. Bạn quên khai căn bậc hai."
+   ]
+  ],
+  "q-g8c5-t107": [
+   [
+    8.0,
+    "Bạn ghép chiều cao cọc với bóng cột cờ. Tỉ số đúng: $\\frac{h}{6} = \\frac{1,5}{2}$ (chiều cao chia bóng của cùng một vật)."
+   ]
+  ],
+  "q-g8c5-t109": [
+   [
+    29.0,
+    "Đó là độ dài đường chéo. Đề hỏi đi theo đường chéo ngắn hơn đi theo hai cạnh bao nhiêu."
+   ],
+   [
+    41.0,
+    "Đó là quãng đường đi theo hai cạnh. Cần trừ đi độ dài đường chéo."
+   ]
+  ],
+  "q-g8c5-t111": [
+   [
+    5.0,
+    "Đó là độ dài phần ngọn bị gãy. Đề hỏi khoảng cách từ gốc đến điểm gãy."
+   ],
+   [
+    4.5,
+    "Bạn cho điểm gãy ở giữa thân cây. Phải lập phương trình từ định lí Pythagore với hai cạnh $x$ và $9 - x$."
+   ]
+  ],
+  "q-g8c5-t113": [
+   [
+    20.0,
+    "Bạn nhân với tỉ số đồng dạng mà quên bình phương. Tỉ số diện tích bằng bình phương tỉ số đồng dạng."
+   ],
+   [
+    1.28,
+    "Bạn đảo ngược tỉ số. Tam giác $OCD$ lớn hơn tam giác $OAB$ nên diện tích phải lớn hơn $8\\text{ cm}^2$."
+   ]
+  ],
+  "q-g8c5-t114": [
+   [
+    4.5,
+    "Bạn lấy trung bình cộng hai cạnh góc vuông. Cần lập tỉ số từ $\\triangle BDE \\sim \\triangle BAC$."
+   ],
+   [
+    3.0,
+    "Bạn coi $E$ là trung điểm $BC$. Khi đó $ADEF$ có các cạnh $\\frac{AB}{2}$ và $\\frac{AC}{2}$ khác nhau, không phải hình vuông."
+   ]
+  ],
+  "q-g9c1-t104": [
+   [
+    12.0,
+    "Bạn đã cộng đúng ra $2x = 12$ nhưng quên chia hai vế cho $2$."
+   ],
+   [
+    3.0,
+    "Bạn đã trừ từng vế nên khử mất $x$ và tìm ra $y$. Đề hỏi $x$: cộng từng vế để khử $y$."
+   ]
+  ],
+  "q-g9c1-t107": [
+   [
+    2.0,
+    "Đó là giá trị của $x$. Đề hỏi $y$: thay $x$ vừa tìm vào một phương trình để tính tiếp."
+   ],
+   [
+    6.0,
+    "Bạn mới tìm ra $2y = 6$ mà quên chia hai vế cho $2$."
+   ],
+   [
+    9.0,
+    "Bạn đã chuyển $6$ sang vế phải nhưng giữ dấu cộng. Từ $6 + 2y = 12$ phải có $2y = 12 - 6$."
+   ]
+  ],
+  "q-g9c1-t109": [
+   [
+    40.0,
+    "Đó là giá $1$ kg táo. Đề hỏi giá cam: kiểm tra lại ẩn nào ứng với cam."
+   ],
+   [
+    60.0,
+    "Đó là tổng giá $1$ kg cam và $1$ kg táo. Cần thêm hiệu của hai giá để tách ra giá cam."
+   ]
+  ],
+  "q-g9c1-t111": [
+   [
+    25.0,
+    "Đó là số người lớn. Đề hỏi số học sinh: xem lại ẩn nào ứng với vé giá $3$ nghìn đồng."
+   ],
+   [
+    80.0,
+    "Bạn đã tìm ra $4y = 80$ nhưng quên chia hai vế cho $4$."
+   ]
+  ],
+  "q-g9c1-t113": [
+   [
+    35.0,
+    "Đó là số học sinh lớp 9B. Kiểm tra lại ẩn ứng với lớp trồng $3$ cây mỗi bạn."
+   ],
+   [
+    125.0,
+    "Bạn đã trừ $205 - 80$ mà quên nhân phương trình $x + y = 80$ với $2$ trước. Kết quả còn lớn hơn cả tổng số học sinh."
+   ]
+  ],
+  "q-g9c1-t115": [
+   [
+    30.0,
+    "Đó là số ngày đội II làm một mình. Đề hỏi đội I: lấy năng suất chung trừ năng suất đội II."
+   ],
+   [
+    12.0,
+    "Đó là thời gian hai đội cùng làm. Một đội làm một mình phải lâu hơn; hãy lập hệ theo phần công việc mỗi ngày."
+   ]
+  ],
+  "q-g9c2-t104": [
+   [
+    -7.0,
+    "Bạn đã bỏ bình phương và dấu căn nhưng quên lấy giá trị tuyệt đối. Căn bậc hai số học không thể ra số âm."
+   ],
+   [
+    49.0,
+    "Bạn mới tính $(-7)^2 = 49$ mà quên khai căn bậc hai."
+   ]
+  ],
+  "q-g9c2-t107": [
+   [
+    3.0,
+    "Bạn đã đổi mẫu $8$ thành $16$ mà quên nhân tử số $3$ với $2$."
+   ],
+   [
+    24.0,
+    "Bạn đã nhân tử và mẫu với $8$ được $\\frac{\\sqrt{24}}{8}$, mẫu này khác mẫu $4$ của đề. Chỉ cần nhân với $2$ để mẫu thành $16$."
+   ]
+  ],
+  "q-g9c2-t109": [
+   [
+    4.0,
+    "Bạn đã đưa $\\sqrt{45}$ ra $3\\sqrt{5}$ nhưng quên nhân với hệ số $3$ đứng trước. Số hạng đó là $3 \\cdot 3\\sqrt{5}$."
+   ],
+   [
+    16.0,
+    "Bạn đã bỏ mất dấu trừ trước $3\\sqrt{45}$. Số hạng đó phải được trừ đi."
+   ]
+  ],
+  "q-g9c2-t111": [
+   [
+    7.0,
+    "Bạn đã bỏ căn thành $x - 2 = 5$ và chỉ tìm được một nghiệm. Đúng là $|x - 2| = 5$, còn trường hợp $x - 2 = -5$."
+   ],
+   [
+    10.0,
+    "Bạn đã giải $x - 2 = -5$ sai dấu. Chuyển $-2$ sang vế phải thành $+2$: $x = -5 + 2$."
+   ]
+  ],
+  "q-g9c2-t112": [
+   [
+    14.0,
+    "Bạn đã quên thừa số $2$ dưới dấu căn. Công thức là $\\sqrt{2gh}$."
+   ],
+   [
+    392.0,
+    "Bạn mới tính biểu thức dưới dấu căn mà quên khai căn bậc hai."
+   ],
+   [
+    88.5,
+    "Bạn chỉ khai căn $2g$ rồi nhân với $h$. Cả tích $2gh$ đều nằm dưới dấu căn."
+   ]
+  ],
+  "q-g9c2-t114": [
+   [
+    7.0,
+    "Bạn đã thử $x = 0$ rồi coi đó là nhỏ nhất. Khi $x$ tăng một chút thì $B$ còn giảm; hãy viết $B$ thành bình phương cộng hằng số."
+   ],
+   [
+    -9.0,
+    "Bạn đã ghép nhầm thành $(\\sqrt{x} - 4)^2$. Bình phương này có hạng tử $-8\\sqrt{x}$, không khớp với $-4\\sqrt{x}$."
+   ]
+  ],
+  "q-g9c3-t104": [
+   [
+    2.0,
+    "Bạn đã quên bình phương hoành độ. Phải tính $4^2$ trước rồi nhân với $0,5$."
+   ],
+   [
+    4.0,
+    "Bạn đã nhân $0,5$ với $4$ rồi mới bình phương. Chỉ có $x$ được bình phương, hệ số $0,5$ nhân sau."
+   ],
+   [
+    16.0,
+    "Bạn đã tính $4^2$ nhưng quên nhân với hệ số $0,5$."
+   ]
+  ],
+  "q-g9c3-t106": [
+   [
+    -3.5,
+    "Bạn đã quên dấu trừ trong công thức $-\\frac{b}{a}$. Với $b = -7$ thì $-b$ là số dương."
+   ],
+   [
+    7.0,
+    "Bạn đã quên chia cho hệ số $a = 2$."
+   ],
+   [
+    -2.0,
+    "Đó là tích hai nghiệm $\\frac{c}{a}$. Tổng hai nghiệm là $-\\frac{b}{a}$."
+   ]
+  ],
+  "q-g9c3-t109": [
+   [
+    16.0,
+    "Bạn mới tìm được $x^2 = 16$ mà quên khai căn để tìm $x$."
+   ],
+   [
+    2.0,
+    "Bạn đã nhân $-8$ với $-0,5$ thay vì chia. Từ $-8 = -0,5x^2$ phải chia hai vế cho $-0,5$."
+   ]
+  ],
+  "q-g9c3-t111": [
+   [
+    0.6,
+    "Bạn đã lấy tích chia tổng. Khi quy đồng, tử là $x_1 + x_2$ và mẫu là $x_1 x_2$."
+   ],
+   [
+    -1.6666666666666667,
+    "Bạn đã lấy tổng hai nghiệm bằng $b$ thay vì $-\\frac{b}{a}$, nên sai dấu."
+   ]
+  ],
+  "q-g9c3-t113": [
+   [
+    3.0,
+    "Bạn mới tính khoảng cách từ một chân cổng tới trục đối xứng. Hai chân cổng đối xứng nhau qua trục tung."
+   ],
+   [
+    9.0,
+    "Bạn mới tìm được $x^2 = 9$ mà quên khai căn để tìm hoành độ."
+   ],
+   [
+    4.5,
+    "Đó là chiều cao của cổng. Đề hỏi khoảng cách giữa hai chân cổng trên mặt đất."
+   ]
+  ],
+  "q-g9c3-t115": [
+   [
+    30.0,
+    "Bạn đã quên nhân với $\\frac{1}{2}$ khi tính diện tích tam giác."
+   ],
+   [
+    3.0,
+    "Bạn đã cộng hai hoành độ có dấu. Chiều cao của hai tam giác là khoảng cách tới trục tung, tức là giá trị tuyệt đối của hoành độ."
+   ]
+  ],
+  "q-g9c4-t102": [
+   [
+    6.9,
+    "Bạn đã dùng $\\sin$. Bóng $12$ m là cạnh kề chứ không phải cạnh huyền, nên dùng $\\tan 35^\\circ = \\frac{h}{12}$."
+   ],
+   [
+    9.8,
+    "Bạn đã dùng $\\cos$. Chiều cao đối diện góc $35^\\circ$, bóng kề góc đó, nên dùng $\\tan$."
+   ],
+   [
+    17.1,
+    "Bạn đã chia $12$ cho $\\tan 35^\\circ$. Từ $\\tan 35^\\circ = \\frac{h}{12}$ ta nhân: $h = 12 \\cdot \\tan 35^\\circ$."
+   ]
+  ],
+  "q-g9c4-t105": [
+   [
+    8.66,
+    "Bạn đã dùng $\\cos B$, đó là cách tính cạnh kề $AB$. Cạnh $AC$ đối diện góc $B$ nên dùng $\\sin B$."
+   ],
+   [
+    20.000000000000004,
+    "Bạn đã chia cạnh huyền cho $\\sin B$. Cạnh góc vuông nhỏ hơn cạnh huyền: phải nhân $BC$ với $\\sin B$."
+   ]
+  ],
+  "q-g9c4-t108": [
+   [
+    22.0,
+    "Bạn đã dùng $\\sin \\alpha = \\frac{1,5}{4}$, nhưng $1,5$ m là cạnh kề của góc $\\alpha$. Cạnh kề chia cạnh huyền là $\\cos$."
+   ],
+   [
+    21.0,
+    "Bạn đã dùng $\\tan$ với cạnh huyền $4$ m. $\\tan$ là tỉ số của hai cạnh góc vuông; ở đây dùng $\\cos$."
+   ]
+  ],
+  "q-g9c4-t110": [
+   [
+    9.2,
+    "Bạn đã nhân $12$ với $\\cos 40^\\circ$. Từ $\\cos C = \\frac{AC}{BC}$ thì $BC$ bằng $AC$ chia cho $\\cos C$."
+   ],
+   [
+    7.7,
+    "Bạn đã nhân với $\\sin 40^\\circ$. Cạnh huyền luôn dài hơn cạnh góc vuông; hãy dùng $\\cos C = \\frac{AC}{BC}$."
+   ],
+   [
+    18.7,
+    "Bạn đã chia cho $\\sin 40^\\circ$, tức coi $AC$ là cạnh đối của góc $C$. Thực ra $AC$ kề góc $C$."
+   ]
+  ],
+  "q-g9c4-t112": [
+   [
+    28.0,
+    "Bạn đã chia $40$ cho $\\tan 55^\\circ$. Từ $\\tan B = \\frac{AC}{AB}$ phải nhân $AB$ với $\\tan B$."
+   ],
+   [
+    32.8,
+    "Bạn đã nhân với $\\sin 55^\\circ$, coi $40$ m là cạnh huyền. Đoạn $AB$ là cạnh góc vuông kề góc $B$."
+   ],
+   [
+    69.7,
+    "Đó là độ dài $BC$ (cạnh huyền). Chiều rộng sông là cạnh góc vuông $AC$."
+   ]
+  ],
+  "q-g9c4-t115": [
+   [
+    16.4,
+    "Bạn đã nhân $AH$ với $\\tan$ của góc. $AH$ là cạnh đối của góc $B$, nên đoạn kề $BH$ bằng $AH \\cdot \\cot B$."
+   ],
+   [
+    15.4,
+    "Bạn đã tính $AB + AC$ (hai cạnh huyền của hai tam giác vuông). Cần $BH + HC$, hai cạnh góc vuông nằm trên $BC$."
+   ]
+  ],
+  "q-g9c5-t104": [
+   [
+    6.0,
+    "Bạn đã dùng công thức diện tích hình quạt $\\frac{\\pi R^2 n}{360}$. Độ dài cung là $\\frac{\\pi R n}{180}$."
+   ],
+   [
+    1.0,
+    "Bạn đã chia cho $360$. Trong công thức độ dài cung, mẫu số là $180$."
+   ]
+  ],
+  "q-g9c5-t106": [
+   [
+    8.66,
+    "Đó là độ dài tiếp tuyến $MA$ (cạnh góc vuông). Đề hỏi $OM$, cạnh huyền của tam giác $OAM$."
+   ],
+   [
+    5.77,
+    "Bạn đã dùng cả góc $AMB$ trong tam giác $OAM$. Tia $MO$ là phân giác nên chỉ dùng một nửa góc đó."
+   ]
+  ],
+  "q-g9c5-t109": [
+   [
+    4.0,
+    "Đó là nửa dây $HA$. Khoảng cách $OH$ là cạnh góc vuông còn lại của tam giác $OHA$."
+   ],
+   [
+    6.4,
+    "Bạn đã cộng hai bình phương. $OA$ là cạnh huyền nên $OH^2 = OA^2 - HA^2$."
+   ],
+   [
+    9.0,
+    "Bạn mới tính $OH^2 = 25 - 16$ mà quên khai căn."
+   ]
+  ],
+  "q-g9c5-t111": [
+   [
+    439.6,
+    "Bạn đã dùng $70$ cm như bán kính trong công thức $2\\pi R$. $70$ cm là đường kính, chu vi là $\\pi d$."
+   ],
+   [
+    109.9,
+    "Bạn đã tính $\\pi R$, chỉ là nửa chu vi. Chu vi là $2\\pi R$ hay $\\pi d$."
+   ],
+   [
+    21980.0,
+    "Bạn đã tính đúng nhưng ra đơn vị xăng-ti-mét. Đề hỏi số mét, cần chia cho $100$."
+   ]
+  ],
+  "q-g9c5-t113": [
+   [
+    18.84,
+    "Đó là diện tích cả hình quạt $OAB$. Phải trừ đi diện tích tam giác $OAB$."
+   ],
+   [
+    0.84,
+    "Bạn đã tính diện tích tam giác $OAB$ bằng $\\frac{1}{2} \\cdot 6 \\cdot 6$ như tam giác vuông. Tam giác $OAB$ là tam giác đều."
+   ]
+  ],
+  "q-g9c5-t115": [
+   [
+    12.67,
+    "Bạn đã lấy bán kính bằng nửa cạnh tam giác. Bán kính bằng $\\frac{2}{3}$ đường cao của tam giác đều."
+   ],
+   [
+    69.19,
+    "Bạn đã lấy bán kính bằng cả đường cao. Tâm $O$ là trọng tâm nên bán kính chỉ bằng $\\frac{2}{3}$ đường cao."
+   ],
+   [
+    37.68,
+    "Đó là diện tích cả hình tròn. Phải trừ đi diện tích tam giác $ABC$."
    ]
   ]
  }

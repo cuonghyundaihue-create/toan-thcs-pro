@@ -10,6 +10,7 @@ import { buildProgressiveHints, computePracticeXp } from "../engine/hints";
 import { todayStr } from "../services/storage";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
+import { QuestionFigure } from "../components/QuestionFigure";
 import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
 
 interface DailyPageProps {
@@ -385,6 +386,7 @@ export const DailyPage: React.FC<DailyPageProps> = ({
           <MathText text={q.prompt} />
         </div>
         {q.diagramId && <GeometryDiagram diagramId={q.diagramId} className="max-w-md" />}
+        {q.figure && <QuestionFigure figure={q.figure} className="max-w-md" />}
 
         {q.type === "mcq" && q.options ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

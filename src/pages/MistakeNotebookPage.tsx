@@ -33,6 +33,7 @@ import { resolveReviewQuestion } from "../engine/mistakes";
 import { PaperViewer } from "../components/PaperImages";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
+import { QuestionFigure } from "../components/QuestionFigure";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
 import { ProgressiveHintPanel } from "../components/ProgressiveHintPanel";
@@ -243,6 +244,7 @@ export const MistakeNotebookPage: React.FC<MistakeNotebookPageProps> = ({
           </div>
 
           {currentQuestion.diagramId && <GeometryDiagram diagramId={currentQuestion.diagramId} className="max-w-md" />}
+          {currentQuestion.figure && <QuestionFigure figure={currentQuestion.figure} className="max-w-md" />}
 
           {/* Progressive Hints */}
           <ProgressiveHintPanel

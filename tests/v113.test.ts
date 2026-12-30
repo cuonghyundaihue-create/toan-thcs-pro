@@ -23,9 +23,11 @@ const numbersIn = (text: string) => (text.replace(/(\d),(\d)/g, "$1.$2").match(/
 
 describe("v1.0.13 — Lỗi hay mắc cho kho bổ sung", () => {
   it("phủ đủ 134 câu kho: 90 trắc nghiệm, 44 điền đáp số", () => {
-    expect(BANK).toHaveLength(134);
-    expect(BANK.filter((q) => q.type === "mcq")).toHaveLength(90);
-    expect(BANK.filter((q) => q.type === "short_answer")).toHaveLength(44);
+    // Từ v1.0.14 kho có thêm câu t101–t115 (xem tests/v114.test.ts); ở đây đếm phần của v1.0.13.
+    const v113 = BANK.filter((q) => !/-t1\d\d$/.test(q.id));
+    expect(v113).toHaveLength(134);
+    expect(v113.filter((q) => q.type === "mcq")).toHaveLength(90);
+    expect(v113.filter((q) => q.type === "short_answer")).toHaveLength(44);
     const ids = new Set(BANK.map((q) => q.id));
     for (const id of [...Object.keys(BANK_OPTION_MISTAKES), ...Object.keys(BANK_NUMBER_MISTAKES)]) expect(ids.has(id), id).toBe(true);
   });

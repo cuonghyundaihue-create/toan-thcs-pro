@@ -26,6 +26,7 @@ import { buildExam } from "../engine/exam";
 import { gradeQuestion } from "../engine/grader";
 import { MathText } from "../components/MathText";
 import { GeometryDiagram } from "../components/GeometryDiagram";
+import { QuestionFigure } from "../components/QuestionFigure";
 import { EssayEditor } from "../components/EssayEditor";
 import { HandwritingCanvas } from "../components/HandwritingCanvas";
 import { RubricSelfCheck } from "../components/RubricSelfCheck";
@@ -373,6 +374,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({
             </div>
 
             {q.diagramId && <GeometryDiagram diagramId={q.diagramId} className="max-w-md" />}
+            {q.figure && <QuestionFigure figure={q.figure} className="max-w-md" />}
 
             {q.type === "mcq" && q.options && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
