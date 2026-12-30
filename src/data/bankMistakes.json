@@ -3,7 +3,7 @@
   "q-g6c1-t001": [
    null,
    "Bạn đã tính cả số $5$. “Lớn hơn 5” nghĩa là không lấy số $5$; hãy liệt kê lại các số $x$ với $5 < x \\le 10$.",
-   "$7$ phần tử là quá nhiều. Liệt kê các số lớn hơn $5$ và không vượt quá $10$ rồi đếm lại.",
+   "Bạn đã lấy dư hai số, chẳng hạn tính cả $5$ và $11$. Chỉ lấy các số $x$ với $5 < x \\le 10$ rồi đếm lại.",
    "Có thể bạn đã đếm các số từ $1$ đến $9$. Chỉ lấy các số $x$ thỏa mãn $5 < x \\le 10$."
   ],
   "q-g6c1-t002": [
@@ -22,7 +22,7 @@
    "Bạn đã viết $-(-25)$ thành $-25$. Trừ một số âm là cộng số đối của nó: $-(-25) = 25$.",
    "Bạn đã bỏ dấu trừ của $-15$, tính $15 - 25 + 12$. Viết lại $(-15) + 25 + 12$ rồi tính từ trái sang phải.",
    null,
-   "Kết quả quá lớn: $25 + 12 = 37$ rồi còn phải bớt $15$. Viết lại $(-15) + 25 + 12$ và tính lại."
+   "Bạn đã đổi dấu sai cả hai số, tính $15 + 25 - 12 = 28$. Đúng là $(-15) + 25 + 12$."
   ],
   "q-g6c2-t005": [
    "Bạn đã lấy $20 - 15$. Số trừ bằng số bị trừ trừ hiệu: $x = 15 - 20$. Thử lại: $15 - 5 = 10 \\ne 20$.",
@@ -44,7 +44,7 @@
   ],
   "q-g6c2-t010": [
    "Bạn chỉ xét các ước dương $1$ và $5$. Ước nguyên của $5$ còn có $-1$ và $-5$.",
-   "Ước nguyên của $5$ là $-5; -1; 1; 5$, mỗi giá trị của $x - 1$ cho đúng một cặp. Hãy đếm lại.",
+   "Bạn đã tính thêm số không phải ước của $5$ (như $0$ hay $\\pm 2$). $5$ chỉ có $4$ ước nguyên là $-5; -1; 1; 5$, mỗi ước của $x - 1$ cho đúng một cặp.",
    "Bạn đã đếm mỗi cặp hai lần. Chọn $x - 1$ xong thì $y + 2 = 5 : (x - 1)$ đã xác định, nên mỗi ước chỉ cho một cặp.",
    null
   ],
@@ -284,7 +284,7 @@
   ],
   "q-g7c5-t004": [
    "$3$ cm là nửa $AB$, khoảng cách từ trung điểm đến $A$. Điểm trên trung trực cách đều $A$ và $B$.",
-   "Điểm nằm trên đường trung trực của đoạn thẳng thì cách đều hai đầu mút, nên $MB = MA$, không phải $4$ cm.",
+   "$4$ cm là khoảng cách từ $M$ đến trung điểm của $AB$, không phải $MB$. Điểm nằm trên đường trung trực của đoạn thẳng thì cách đều hai đầu mút nên $MB = MA$.",
    "$6$ cm là độ dài $AB$. Điểm trên trung trực cách đều hai đầu mút nên $MB = MA$.",
    null
   ],
@@ -308,7 +308,7 @@
   ],
   "q-g8c1-t002": [
    "Bạn đã nhân hệ số với số mũ $2$ của $x$. Hãy đọc hệ số trực tiếp từ hằng đẳng thức $(a+b)^3$.",
-   "Thử lại: các hệ số của khai triển $(a+b)^3$ chỉ là $1, 3, 3, 1$, không có $12$. Theo $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, hãy tìm hạng tử ứng với $a^2b$.",
+   "Có thể bạn đã nhân hệ số $3$ với $2^2 = 4$, nhầm số mũ thành thừa số. Hệ số chỉ là số đứng trước $a^2b$ trong $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$.",
    null,
    "Bạn đã bình phương số $3$. Các hệ số của hằng đẳng thức lập phương lần lượt là $1, 3, 3, 1$."
   ],
@@ -356,7 +356,7 @@
   ],
   "q-g8c4-t001": [
    null,
-   "Thử lại: $\\frac{3}{2} \\neq \\frac{4,5}{4}$. Theo định lý Thalès, $\\frac{AM}{MB} = \\frac{AN}{NC}$.",
+   "Nếu $NC = 4$ cm thì $\\frac{AN}{NC} = \\frac{4,5}{4}$, không bằng $\\frac{AM}{MB} = \\frac{3}{2}$. Hãy lập tỉ lệ thức $\\frac{AM}{MB} = \\frac{AN}{NC}$ rồi tính $NC$.",
    "Bạn đã cho $NC = MB$. Hai đoạn chỉ tỉ lệ, không bằng nhau: $\\frac{AM}{MB} = \\frac{AN}{NC}$.",
    "Bạn đã lấy $AN - AM$. Hãy lập tỉ lệ thức $\\frac{AM}{MB} = \\frac{AN}{NC}$ theo định lý Thalès."
   ],
@@ -368,8 +368,8 @@
   ],
   "q-g8c4-t005": [
    "Bạn đã tính diện tích tam giác $ABC$. Tứ giác $ABDC$ là hình chữ nhật, diện tích gấp đôi tam giác đó.",
-   "Tứ giác $ABDC$ là hình chữ nhật có hai cạnh kề $AB = 6$ cm, $AC = 8$ cm; hãy nhân lại hai cạnh này.",
-   "Số này không bằng tích hai cạnh kề $6$ cm và $8$ cm. Hãy xác định lại $ABDC$ là hình gì.",
+   "Bạn đã lấy $AB \\cdot AB = 6^2$. Hình chữ nhật $ABDC$ có hai cạnh kề khác nhau là $AB = 6$ cm và $AC = 8$ cm.",
+   "Bạn đã nhân $AM = 5$ cm (nửa cạnh huyền $BC = 10$ cm) với $AC = 8$ cm. Diện tích hình chữ nhật $ABDC$ là tích hai cạnh kề $AB \\cdot AC$.",
    null
   ],
   "q-g8c4-t006": [
@@ -382,7 +382,7 @@
    "Không có cơ sở để lấy $\\frac{1}{5}$ diện tích tam giác $ABC$. Hãy chứng minh $I$ là trung điểm của $MC$ rồi so sánh $S_{IBC}$ với $S_{MBC}$.",
    null,
    "Đây là diện tích tam giác $NBC$ (vì $NC = \\frac{1}{3}AC$). Tam giác $IBC$ nhỏ hơn vì $I$ nằm giữa $B$ và $N$.",
-   "Kiểm tra: $I$ là trung điểm $MC$ nên $S_{IBC} = \\frac{1}{2}S_{MBC}$, và $S_{MBC} = \\frac{1}{2}S_{ABC}$."
+   "$18 = \\frac{3}{10} \\cdot 60$ không ứng với tỉ số nào trong hình. Vì $I$ là trung điểm $MC$ nên hãy tính $\\frac{1}{2}S_{MBC}$, với $S_{MBC} = \\frac{1}{2}S_{ABC}$."
   ],
   "q-g8c5-t001": [
    "$4$ cm là khoảng cách từ $O$ đến cạnh $AB$, không phải đến các đỉnh. $O$ là trung điểm cạnh huyền $BC$.",
@@ -441,7 +441,7 @@
   "q-g9c1-t003": [
    null,
    "Bạn mới tính $2 \\cdot 2 = 4$ mà quên trừ $y = 1$. Vế trái là $2x - y$.",
-   "Vế trái không bằng $2$. Thay $x = 2$, $y = 1$ vào $2x - y$ rồi tính lại.",
+   "Bạn đã tính $2 \\cdot (2 - 1) = 2$, tức là trừ trước rồi mới nhân. Phải nhân trước: $2 \\cdot 2 - 1$.",
    "Bạn đã cộng $y$ thay vì trừ: $2 \\cdot 2 + 1 = 5$. Vế trái là $2x - y$."
   ],
   "q-g9c1-t004": [
@@ -466,7 +466,7 @@
    null,
    "Bạn đã nhân $5$ với $2$. Bình phương hai vế: $x = 5 \\cdot 5$.",
    "Bạn chưa bình phương vế phải. $\\sqrt{5}$ không bằng $5$.",
-   "$\\sqrt{15}$ không bằng $5$. Hãy bình phương hai vế để tìm $x$."
+   "Thử lại: $\\sqrt{15} \\approx 3,87 \\ne 5$. Muốn bỏ dấu căn, hãy bình phương hai vế: $x = 5^2$."
   ],
   "q-g9c2-t003": [
    "Thử lại: $63 - 3 = 60$, mà $4^3 = 64$. Lập phương hai vế rồi chuyển $-3$ sang vế phải.",

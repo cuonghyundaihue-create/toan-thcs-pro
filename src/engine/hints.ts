@@ -15,6 +15,29 @@ function maskFinalResult(step: string): string {
   return "Xác định đúng phép biến đổi cốt lõi từ giả thiết đề bài và thực hiện tính toán cẩn thận từng bước.";
 }
 
+/** Các số trong một đoạn chữ, bỏ dấu (đọc cả kiểu 2,5). */
+function numbersIn(text: string): number[] {
+  return (text.replace(/(\d),(\d)/g, "$1.$2").match(/\d+(\.\d+)?/g) ?? []).map(Number);
+}
+
+/**
+ * Đoạn chữ có lộ đáp số của câu không: chứa đáp số dạng số (mà đề chưa có sẵn số đó),
+ * hoặc chứa nguyên văn phương án đúng / đáp án hiển thị.
+ */
+export function revealsAnswer(text: string, question: Question): boolean {
+  const v = question.expectedNumeric;
+  if (v !== undefined && Number.isFinite(v)) {
+    const same = (n: number) => Math.abs(n - Math.abs(v)) < 1e-9;
+    if (!numbersIn(question.prompt).some(same) && numbersIn(text).some(same)) return true;
+  }
+  const answer =
+    question.type === "mcq" && question.options && question.correctOptionIndex !== undefined
+      ? question.options[question.correctOptionIndex]
+      : question.finalAnswerDisplay;
+  const core = (answer ?? "").replace(/\$/g, "").trim();
+  return core.length >= 3 && text.replace(/\$/g, "").includes(core);
+}
+
 /**
  * Tạo hệ thống Gợi ý từng bước tương tác 3 tầng (Progressive Hints):
  * - Tầng 1: Định hướng & công thức cốt lõi (giữ 90% XP)
@@ -23,9 +46,11 @@ function maskFinalResult(step: string): string {
  */
 export function buildProgressiveHints(question: Question, chapter?: Chapter): ProgressiveHint[] {
   // Tier 1: Core formula / approach
+  // Bỏ công thức nào chứa sẵn đáp số của câu, để Tầng 1 không lộ kết quả (v1.0.13).
+  const formulas = chapter ? chapter.keyFormulas.filter((f) => !revealsAnswer(`${f.name} ${f.latex}`, question)) : [];
   const formulaNote =
-    chapter && chapter.keyFormulas.length > 0
-      ? `Công thức trọng tâm của chương "${chapter.title}": ${chapter.keyFormulas
+    chapter && formulas.length > 0
+      ? `Công thức trọng tâm của chương "${chapter.title}": ${formulas
           .slice(0, 2)
           .map((f) => `${f.name} ($${f.latex}$)`)
           .join("; ")}.`

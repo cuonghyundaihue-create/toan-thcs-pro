@@ -95,4 +95,27 @@ describe("v1.0.13 — Gợi ý tầng 1 riêng cho câu gốc", () => {
       expect(tiers[0].content.startsWith(HINTS[q.id]), q.id).toBe(true);
     }
   });
+
+  it("toàn bộ nội dung Tầng 1 hiện trong app (gợi ý + công thức chương) không lộ đáp số", () => {
+    for (const q of CORE) {
+      const content = buildProgressiveHints(q, getChapterById(q.chapterId))[0].content;
+      const answer = (q.type === "mcq" ? q.options![q.correctOptionIndex!] : q.finalAnswerDisplay).replace(/\$/g, "").trim();
+      if (answer.length >= 3) expect(content.replace(/\$/g, "").includes(answer), `${q.id}: ${content}`).toBe(false);
+      if (q.expectedNumeric !== undefined) {
+        const v = Math.abs(q.expectedNumeric);
+        const inPrompt = numbersIn(q.prompt).some((n) => Math.abs(Math.abs(n) - v) < 1e-9);
+        const leaks = numbersIn(content).some((n) => Math.abs(Math.abs(n) - v) < 1e-9);
+        if (!inPrompt) expect(leaks, `${q.id}: ${content}`).toBe(false);
+      }
+    }
+    // Hai câu bị lộ ở bản trước vì công thức chương nêu sẵn đáp số.
+    const leaked = (id: string) => buildProgressiveHints(CORE.find((q) => q.id === id)!, getChapterById(CORE.find((q) => q.id === id)!.chapterId))[0].content;
+    expect(leaked("q-g7c4-1")).not.toContain("180");
+    expect(leaked("q-g9c4-2")).not.toMatch(/= ?1\b/);
+  });
+
+  it("công thức chương vẫn hiện ở Tầng 1 khi không chứa đáp số", () => {
+    const shown = CORE.filter((q) => buildProgressiveHints(q, getChapterById(q.chapterId))[0].content.includes("Công thức trọng tâm"));
+    expect(shown.length).toBeGreaterThan(60);
+  });
 });
