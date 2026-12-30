@@ -271,8 +271,9 @@ function GraphView({ fig }: { fig: GraphFigure }) {
         const cy = py + n[1] * sgn * off;
         const half = tw / 2;
         // khoảng cách từ khung chữ tới trục tung, trục hoành (nơi ghi số)
-        const dAxisY = Math.max(0, Math.abs(cx - X(0)) - half);
-        const dAxisX = Math.max(0, Math.abs(cy - Y(0)) - 7);
+        // vùng ghi số: bên trái trục tung, bên dưới trục hoành
+        const dAxisY = Math.max(0, X(0) - 18 - (cx + half), cx - half - (X(0) + 2));
+        const dAxisX = Math.max(0, Y(0) - 2 - (cy + 7), cy - 7 - (Y(0) + 16));
         let near = Math.min(28, fig.sketch ? 28 : Math.min(dAxisY + 6, dAxisX + 6));
         for (const other of curves) for (const [vx, vy] of other.vis) near = Math.min(near, Math.max(Math.abs(vx - cx) - half, Math.abs(vy - cy) - 7) + 6);
         for (const t of placedLabels) near = Math.min(near, Math.max(Math.abs(t.x - cx) - (t.w + tw) / 2, Math.abs(t.y - cy) - 14));
