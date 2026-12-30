@@ -44,7 +44,7 @@
   ],
   "q-g6c2-t010": [
    "Bạn chỉ xét các ước dương $1$ và $5$. Ước nguyên của $5$ còn có $-1$ và $-5$.",
-   "Bạn đã tính thêm số không phải ước của $5$ (như $0$ hay $\\pm 2$). $5$ chỉ có $4$ ước nguyên là $-5; -1; 1; 5$, mỗi ước của $x - 1$ cho đúng một cặp.",
+   "Bạn đã đếm thừa hai cặp. $5$ chỉ có $4$ ước nguyên là $-5; -1; 1; 5$, và mỗi giá trị của $x - 1$ cho đúng một cặp $(x; y)$.",
    "Bạn đã đếm mỗi cặp hai lần. Chọn $x - 1$ xong thì $y + 2 = 5 : (x - 1)$ đã xác định, nên mỗi ước chỉ cho một cặp.",
    null
   ],
