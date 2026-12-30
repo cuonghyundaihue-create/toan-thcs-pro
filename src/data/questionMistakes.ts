@@ -3,6 +3,8 @@
  * Trắc nghiệm: lý do cho mỗi phương án sai, theo đúng thứ tự phương án (null = phương án đúng).
  * Điền đáp số: [đáp số sai, lý do].
  */
+import bankMistakes from "./bankMistakes.json";
+
 const t = String.raw;
 
 export const OPTION_MISTAKES: Record<string, (string | null)[]> = {
@@ -90,3 +92,7 @@ export const NUMBER_MISTAKES: Record<string, [number, string][]> = {
   "q-g9c5-2": [[85, t`Hai góc đối của tứ giác nội tiếp bù nhau, không bằng nhau.`], [5, t`Hai góc đối bù nhau: $180^\circ - 85^\circ$, không phải $90^\circ - 85^\circ$.`], [275, t`Hai góc đối có tổng $180^\circ$, không phải $360^\circ$.`]],
   "q-g9c5-4": [[5, t`Độ dài đường tròn là $2\pi R$, bạn quên nhân $2$.`], [25, t`$\pi R^2$ là diện tích. Độ dài đường tròn là $2\pi R$.`]]
 };
+
+/** Lỗi hay mắc cho các câu kho bổ sung trong src/data/bank (từ v1.0.13), cùng quy ước với hai bảng trên. */
+export const BANK_OPTION_MISTAKES = bankMistakes.option as Record<string, (string | null)[]>;
+export const BANK_NUMBER_MISTAKES = bankMistakes.number as unknown as Record<string, [number, string][]>;

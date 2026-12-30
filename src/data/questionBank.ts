@@ -1,6 +1,10 @@
 import { CommonMistake, Difficulty, Grade, Question, QuestionType, RubricCriterion } from "../types";
 import { getChapterById } from "./curriculum";
-import { NUMBER_MISTAKES, OPTION_MISTAKES } from "./questionMistakes";
+import { BANK_NUMBER_MISTAKES, BANK_OPTION_MISTAKES, NUMBER_MISTAKES, OPTION_MISTAKES } from "./questionMistakes";
+import questionHints from "./questionHints.json";
+
+/** Gợi ý tầng 1 riêng cho từng câu gốc (từ v1.0.13). Câu kho bổ sung có gợi ý ngay trong tệp của chương. */
+const CORE_HINTS = questionHints as Record<string, string>;
 
 interface RawQ {
   id: string;
@@ -977,10 +981,11 @@ const BANK_QUESTIONS: RawQ[] = Object.entries(import.meta.glob<RawQ[]>("./bank/*
   .flatMap(([, list]) => list);
 
 function commonMistakesOf(raw: RawQ): CommonMistake[] | undefined {
-  if (raw.options && OPTION_MISTAKES[raw.id]) {
-    return OPTION_MISTAKES[raw.id].flatMap((why, i) => (why ? [{ option: raw.options![i], why }] : []));
+  const optionNotes = OPTION_MISTAKES[raw.id] ?? BANK_OPTION_MISTAKES[raw.id];
+  if (raw.options && optionNotes) {
+    return optionNotes.flatMap((why, i) => (why ? [{ option: raw.options![i], why }] : []));
   }
-  return NUMBER_MISTAKES[raw.id]?.map(([value, why]) => ({ value, option: String(value), why }));
+  return (NUMBER_MISTAKES[raw.id] ?? BANK_NUMBER_MISTAKES[raw.id])?.map(([value, why]) => ({ value, option: String(value), why }));
 }
 
 export const CURATED_QUESTIONS: Question[] = [...RAW_QUESTIONS, ...BANK_QUESTIONS].map((raw) => {
@@ -997,7 +1002,7 @@ export const CURATED_QUESTIONS: Question[] = [...RAW_QUESTIONS, ...BANK_QUESTION
     correctOptionIndex: raw.correct,
     acceptedAnswers: raw.ans,
     expectedNumeric: raw.num,
-    hint: raw.hint || "Đọc kỹ giả thiết, viết ra công thức liên quan trong chương này trước khi thay số.",
+    hint: raw.hint || CORE_HINTS[raw.id] || "Đọc kỹ giả thiết, viết ra công thức liên quan trong chương này trước khi thay số.",
     solutionSteps: raw.steps,
     finalAnswerDisplay: raw.ansDisplay,
     rubric: raw.rubric,
