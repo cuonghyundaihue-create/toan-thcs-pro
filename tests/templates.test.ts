@@ -1,7 +1,7 @@
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { CURRICULUM_CHAPTERS } from "../src/data/curriculum";
-import { generateQuestion } from "../src/engine/generator";
+import { generateQuestion, templatesOf } from "../src/engine/generator";
 import { gradeQuestion } from "../src/engine/grader";
 import { shuffleOptions } from "../src/engine/daily";
 import { Difficulty } from "../src/types";
@@ -274,7 +274,8 @@ function roots(p: string): number[] {
 }
 const numbers = (prompt: string) =>
   (prompt.replace(/\{,\}/g, ".").replace(/_\d/g, "").match(/(?<![\d)}x] ?)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?/g) || []).map(Number);
-const shape = (prompt: string) => prompt.replace(/[-+]? ?\d+/g, "#");
+/** Bỏ số liệu, giữ số mũ viết liền sau dấu ^ (x^2 khác x^3 là hai dạng khác nhau). */
+const shape = (prompt: string) => prompt.replace(/(?<!\^)[-+]? ?\d+/g, "#");
 
 const LEVELS: Difficulty[] = [1, 2, 3, 4];
 const ROUNDS = 150;
@@ -310,8 +311,9 @@ describe("Bài sinh tự động: 20 chương, 4 mức", () => {
 
   it("bốn mức trong một chương là bốn dạng khác nhau", () => {
     for (const ch of CURRICULUM_CHAPTERS) {
-      const shapes = LEVELS.map((d) => shape(generateQuestion(ch.grade, ch.id, d).prompt));
-      expect(new Set(shapes).size, ch.id).toBe(4);
+      // Xét mọi dạng của mọi mức (không chọn ngẫu nhiên), để kết quả không phụ thuộc lượt chạy.
+      const byLevel = LEVELS.map((d) => new Set(templatesOf(ch.id, d).map((_, f) => shape(generateQuestion(ch.grade, ch.id, d, "mcq", f).prompt))));
+      byLevel.forEach((a, i) => byLevel.slice(i + 1).forEach((b) => expect([...a].filter((x) => b.has(x)), ch.id).toEqual([])));
     }
   });
 });
