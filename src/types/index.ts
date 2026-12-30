@@ -84,6 +84,7 @@ export interface GeoFigure {
   circles?: { c: string; r: number; on?: string[] }[];
   hide?: string[]; // điểm không ghi tên
   noScale?: boolean; // hình không theo tỉ lệ (chỉ minh họa vị trí)
+  shade?: boolean; // tô đậm các đa giác (phần được tô của hình)
 }
 
 export interface GraphFigure {
@@ -92,6 +93,7 @@ export interface GraphFigure {
   y: [number, number];
   fns: { q?: number; a?: number; b?: number; label?: string }[]; // y = q·x² + a·x + b
   pts?: { x: number; y: number; label: string; guide?: boolean }[];
+  sketch?: boolean; // phác đồ thị: không lưới, không ghi số trên trục (khi đọc số trên lưới sẽ lộ đáp số)
 }
 
 export interface BarsFigure {

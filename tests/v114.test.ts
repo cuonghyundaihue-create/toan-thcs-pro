@@ -105,7 +105,7 @@ describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
     }
   });
 
-  it("đồ thị: điểm nằm trong khung; điểm đặt trên đường vẽ thì đúng tọa độ", () => {
+  it("đồ thị: điểm nằm trong khung và nằm đúng trên đường vẽ", () => {
     for (const q of FIG.filter((x) => x.figure!.k === "graph")) {
       const f = q.figure!;
       if (f.k !== "graph") continue;
@@ -113,9 +113,33 @@ describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
       expect(f.y[0], q.id).toBeLessThan(f.y[1]);
       for (const p of f.pts ?? []) {
         expect(p.x >= f.x[0] && p.x <= f.x[1] && p.y >= f.y[0] && p.y <= f.y[1], `${q.id} ${p.label}`).toBe(true);
+        expect(f.fns.some((fn) => Math.abs(fnValue(fn, p.x) - p.y) < 1e-9), `${q.id} ${p.label} không nằm trên đường nào`).toBe(true);
       }
-      expect(f.fns.every((fn) => Number.isFinite(fnValue(fn, 1))), q.id).toBe(true);
     }
+  });
+
+  it("đồ thị có lưới số không cho đọc ra đáp số từ tọa độ hay khoảng cách của các điểm vẽ", () => {
+    for (const q of FIG.filter((x) => x.figure!.k === "graph")) {
+      const f = q.figure!;
+      if (f.k !== "graph" || f.sketch) continue;
+      const ans = answerValue(q);
+      if (ans === null || has(numbersIn(q.prompt), ans)) continue;
+      const pts = f.pts ?? [];
+      const readable = pts.flatMap((p) => [p.x, p.y, ...pts.flatMap((r) => [p.x - r.x, p.y - r.y])]);
+      expect(has(readable, ans), q.id).toBe(false);
+    }
+    // Ba câu bị lộ ở lượt chấm đầu nay chỉ vẽ phác, không lưới, không số trên trục.
+    for (const id of ["q-g9c3-t104", "q-g9c3-t109", "q-g9c3-t113"]) {
+      const f = NEW.find((q) => q.id === id)!.figure!;
+      expect(f.k === "graph" && f.sketch, id).toBe(true);
+    }
+  });
+
+  it("đồ thị phác không vẽ lưới và số trên trục", () => {
+    const f = NEW.find((q) => q.id === "q-g9c3-t104")!.figure!;
+    const html = renderToStaticMarkup(React.createElement(QuestionFigure, { figure: f }));
+    expect(html).not.toContain(">8</text>");
+    expect(html).not.toContain('stroke="#e2e8f0"');
   });
 
   it("app vẽ được mọi hình: SVG có tên điểm, nhãn, không có số lỗi", () => {

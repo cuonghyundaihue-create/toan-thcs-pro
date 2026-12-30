@@ -622,7 +622,7 @@
    null,
    "Bạn đã coi cả hai lần đều là đi xuống. Đi lên ứng với cộng, đi xuống ứng với trừ: $4 - 7 + 2$.",
    "Bạn đã cộng cả số tầng đi xuống. Đi xuống $7$ tầng phải trừ $7$.",
-   "Bạn đã lấy số lớn trừ số nhỏ cho dễ tính, làm sai thứ tự và mất dấu. Hãy tính đúng $4 - 7 + 2$ từ trái sang phải."
+   "Bạn đã tính $7 - 4 - 2$, tức là đổi chỗ số bị trừ và số trừ nên kết quả bị đổi dấu. Hãy tính đúng $4 - 7 + 2$ từ trái sang phải."
   ],
   "q-g6c2-t109": [
    "Bạn quên số $0$. Số $0$ là bội của mọi số nguyên khác $0$.",
@@ -860,7 +860,7 @@
   ],
   "q-g7c1-t114": [
    "Bạn chỉ giữ lại số hạng cuối $\\frac{1}{50}$ mà quên số hạng đầu. Sau khi tách và rút gọn, còn lại $1 - \\frac{1}{50}$.",
-   "Bạn tách $\\frac{1}{n(n+1)}$ thành tổng $\\frac{1}{n} + \\frac{1}{n+1}$. Cách tách đúng là hiệu $\\frac{1}{n} - \\frac{1}{n+1}$.",
+   "Bạn đã viết nhầm dấu ở số hạng cuối, tính $1 + \\frac{1}{50}$. Sau khi tách $\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$ và triệt tiêu, còn lại $1 - \\frac{1}{50}$.",
    "Bạn dừng ở số hạng $\\frac{1}{49}$. Số hạng cuối là $\\frac{1}{49} - \\frac{1}{50}$ nên còn lại phân số có mẫu $50$.",
    null
   ],
@@ -1232,7 +1232,7 @@
   ],
   "q-g8c3-t111": [
    "Bạn coi hệ số góc là $m$. Hệ số góc của đường thẳng thứ nhất là $m - 1$.",
-   "Bạn giải $m - 1 = 2$ sai dấu. Chuyển $-1$ sang vế phải thành $+1$.",
+   "Bạn cho $m - 1$ bằng số đối của $2$, tức là giải $m - 1 = -2$. Hai đường thẳng song song khi hai hệ số góc bằng nhau: $m - 1 = 2$.",
    null,
    "Bạn cho hệ số góc $m - 1$ bằng tung độ gốc $3$. Hai đường thẳng song song khi hai hệ số góc bằng nhau."
   ],
@@ -1429,7 +1429,7 @@
    "Bạn đã khai căn bậc hai của $64$ rồi thêm dấu trừ. Căn bậc ba của $a$ là số có lập phương bằng $a$."
   ],
   "q-g9c2-t105": [
-   "Bạn đã đưa nhầm số $3$ ra ngoài. Viết $75 = 25 \\cdot 3$; số chính phương $25$ mới khai căn được và đưa ra ngoài.",
+   "Bạn đã tách $75 = 5 \\cdot 15$ rồi đưa $5$ ra ngoài mà không khai căn. Chỉ thừa số chính phương mới đưa ra ngoài được: $75 = 25 \\cdot 3$.",
    "Bạn đã đưa $25$ ra ngoài mà quên khai căn. Khi đưa ra ngoài dấu căn, $25$ trở thành $\\sqrt{25}$.",
    null,
    "Bạn đã tách $75 = 15 \\cdot 5$ rồi đưa $15$ ra ngoài, nhưng $15$ không phải số chính phương. Hãy tách thành tích có một thừa số chính phương."
@@ -2441,7 +2441,7 @@
   "q-g7c1-t115": [
    [
     3.0,
-    "Bạn đã cộng $1$ và $-4$ hoặc lấy $4 - 1$. Hai điểm $-1$ và $4$ trên trục số cách nhau $4 - (-1)$ đơn vị."
+    "Bạn đã lấy $4 - 1$, bỏ mất dấu trừ của $-1$. Hai điểm $-1$ và $4$ trên trục số cách nhau $4 - (-1)$ đơn vị."
    ],
    [
     0.0,
@@ -3098,8 +3098,8 @@
     "Bạn đã bỏ căn thành $x - 2 = 5$ và chỉ tìm được một nghiệm. Đúng là $|x - 2| = 5$, còn trường hợp $x - 2 = -5$."
    ],
    [
-    10.0,
-    "Bạn đã giải $x - 2 = -5$ sai dấu. Chuyển $-2$ sang vế phải thành $+2$: $x = -5 + 2$."
+    0.0,
+    "Bạn đã giải $x - 2 = -5$ sai dấu, được $x = -7$ nên tổng bằng $0$. Chuyển $-2$ sang vế phải thành $+2$: $x = -5 + 2$."
    ]
   ],
   "q-g9c2-t112": [

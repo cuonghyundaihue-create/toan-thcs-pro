@@ -75,7 +75,7 @@ function GeoView({ fig }: { fig: GeoFigure }) {
       const c = add(p, mul(d, 13));
       const towardOut = outLen > 1 ? (d[0] * out[0] + d[1] * out[1]) / outLen : 0;
       const inside = c[0] >= 6 && c[0] <= L.width - 6 && c[1] >= 10 && c[1] <= L.height - 2;
-      const sc = clearance(c) + towardOut * 4 + (inside ? 0 : -30) - (placed.some((q) => len(sub(q, c)) < 18) ? 20 : 0);
+      const sc = clearance(c) + towardOut * 4 - d[1] * 0.5 + (inside ? 0 : -30) - (placed.some((q) => len(sub(q, c)) < 24) ? 20 : 0);
       if (sc > score) { score = sc; best = c; }
     }
     void name;
@@ -90,14 +90,17 @@ function GeoView({ fig }: { fig: GeoFigure }) {
     const w = s[2].length * 7;
     let best: XY = add(mul(add(a, b), 0.5), mul(away(mul(add(a, b), 0.5), sub(b, a)), 13));
     let score = -Infinity;
-    for (const at of [0.5, 0.35, 0.65]) {
+    for (const at of [0.5, 0.35, 0.65, 0.8, 0.2]) {
       for (const sign of upward ? [-1] : [1, -1]) {
         const n: XY = upward ? mul(upward, -1) : mul([-dir[1], dir[0]], sign);
         const off = 8 + Math.abs(n[0]) * (w / 2) + Math.abs(n[1]) * 6;
         const c = add(add(a, mul(sub(b, a), at)), mul(n, off));
         const clear = Math.min(clearance(c), ...placed.map((p) => len(sub(c, p)) - 4));
         const inside = c[0] - w / 2 >= 0 && c[0] + w / 2 <= L.width && c[1] >= 10 && c[1] <= L.height - 2;
-        const sc = clear + (inside ? 0 : -40) - Math.abs(at - 0.5) * 8;
+        const mid = add(a, mul(sub(b, a), at));
+        const out = sub(mid, L.center);
+        const outward = len(out) > 1 ? (n[0] * out[0] + n[1] * out[1]) / Math.hypot(out[0], out[1]) : 0;
+        const sc = clear + (inside ? 0 : -40) - Math.abs(at - 0.5) * 8 + outward * 5;
         if (sc > score) { score = sc; best = c; }
       }
     }
@@ -108,7 +111,7 @@ function GeoView({ fig }: { fig: GeoFigure }) {
   return (
     <svg viewBox={`0 0 ${L.width} ${L.height}`} className="w-full h-auto" style={{ maxWidth: L.width }} role="img" aria-label="Hình vẽ của câu hỏi">
       {(fig.polys ?? []).map((pl, i) => (
-        <polygon key={`p${i}`} points={pl.map((n) => S(n).join(",")).join(" ")} fill={SOFT} stroke={LINE} strokeWidth={2.2} strokeLinejoin="round" />
+        <polygon key={`p${i}`} points={pl.map((n) => S(n).join(",")).join(" ")} fill={fig.shade ? "#a5b4fc" : SOFT} stroke={LINE} strokeWidth={2.2} strokeLinejoin="round" />
       ))}
       {(fig.circles ?? []).map((c, i) => {
         const o = S(c.c);
@@ -225,10 +228,62 @@ function GraphView({ fig }: { fig: GraphFigure }) {
   const Y = (y: number) => h - pad - (y - y0) * unit;
   const step = x1 - x0 > 14 ? 2 : 1;
   const ticksX: number[] = [];
-  for (let v = Math.ceil(x0); v <= x1; v += 1) if (v % step === 0) ticksX.push(v);
   const ticksY: number[] = [];
-  for (let v = Math.ceil(y0); v <= y1; v += 1) if (v % step === 0) ticksY.push(v);
+  if (!fig.sketch) {
+    for (let v = Math.ceil(x0); v <= x1; v += 1) if (v % step === 0) ticksX.push(v);
+    for (let v = Math.ceil(y0); v <= y1; v += 1) if (v % step === 0) ticksY.push(v);
+  }
   const colors = [LINE, "#059669", "#dc2626"];
+  const curves = fig.fns.map((f) => {
+    const parts: string[] = [];
+    let cur = "";
+    const vis: [number, number][] = [];
+    for (let k = 0; k <= 160; k++) {
+      const x = x0 + ((x1 - x0) * k) / 160;
+      const y = fnValue(f, x);
+      if (y < y0 - 1e-9 || y > y1 + 1e-9) {
+        if (cur) parts.push(cur);
+        cur = "";
+        continue;
+      }
+      cur += `${cur ? " L" : "M"} ${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+      vis.push([X(x), Y(y)]);
+    }
+    if (cur) parts.push(cur);
+    return { d: parts.join(" "), vis };
+  });
+  // Tên đồ thị: thử nhiều chỗ dọc theo đường, chọn chỗ xa trục (số trên trục), xa các đường khác và tên đã đặt.
+  const placedLabels: { x: number; y: number; w: number }[] = [];
+  const curveLabels = fig.fns.flatMap((f, i) => {
+    const vis = curves[i].vis;
+    if (!f.label || vis.length < 2) return [];
+    const tw = f.label.length * 6.6;
+    let best = { x: vis[vis.length - 1][0], y: vis[vis.length - 1][1], sc: -Infinity };
+    for (const at of [0.88, 0.75, 0.62, 0.5, 0.38, 0.25, 0.12]) {
+      const k = Math.max(1, Math.min(vis.length - 1, Math.floor(vis.length * at)));
+      const [px, py] = vis[k];
+      const [qx, qy] = vis[k - 1];
+      const l = Math.hypot(px - qx, py - qy) || 1;
+      const n: [number, number] = [-(py - qy) / l, (px - qx) / l];
+      for (const sgn of [1, -1]) {
+        const off = 10 + Math.abs(n[0]) * (tw / 2) + Math.abs(n[1]) * 6;
+        const cx = px + n[0] * sgn * off;
+        const cy = py + n[1] * sgn * off;
+        const half = tw / 2;
+        // khoảng cách từ khung chữ tới trục tung, trục hoành (nơi ghi số)
+        const dAxisY = Math.max(0, Math.abs(cx - X(0)) - half);
+        const dAxisX = Math.max(0, Math.abs(cy - Y(0)) - 7);
+        let near = Math.min(28, fig.sketch ? 28 : Math.min(dAxisY + 6, dAxisX + 6));
+        for (const other of curves) for (const [vx, vy] of other.vis) near = Math.min(near, Math.max(Math.abs(vx - cx) - half, Math.abs(vy - cy) - 7) + 6);
+        for (const t of placedLabels) near = Math.min(near, Math.max(Math.abs(t.x - cx) - (t.w + tw) / 2, Math.abs(t.y - cy) - 14));
+        const inside = cx - half >= 2 && cx + half <= w - 2 && cy >= 12 && cy <= h - 4;
+        const sc = near + (inside ? 0 : -50);
+        if (sc > best.sc) best = { x: cx, y: cy, sc };
+      }
+    }
+    placedLabels.push({ x: best.x, y: best.y, w: tw });
+    return [{ x: best.x, y: best.y + 4, text: f.label, i }];
+  });
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ maxWidth: w }} role="img" aria-label="Đồ thị của câu hỏi">
       {ticksX.map((v) => (
@@ -250,51 +305,14 @@ function GraphView({ fig }: { fig: GraphFigure }) {
       {ticksY.filter((v) => v !== 0).map((v) => (
         <text key={`ty${v}`} x={X(0) - 4} y={Y(v) + 3} textAnchor="end" fontSize={10} fill="#475569">{v}</text>
       ))}
-      {fig.fns.map((f, i) => {
-        const segs: string[] = [];
-        let cur = "";
-        const n = 160;
-        const vis: [number, number][] = [];
-        for (let k = 0; k <= n; k++) {
-          const x = x0 + ((x1 - x0) * k) / n;
-          const y = fnValue(f, x);
-          if (y < y0 - 1e-9 || y > y1 + 1e-9) {
-            if (cur) segs.push(cur);
-            cur = "";
-            continue;
-          }
-          cur += `${cur ? " L" : "M"} ${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
-          vis.push([X(x), Y(y)]);
-        }
-        if (cur) segs.push(cur);
-        return (
-          <g key={`f${i}`}>
-            <path d={segs.join(" ")} fill="none" stroke={colors[i % 3]} strokeWidth={2.4} />
-            {f.label && vis.length > 1 && (() => {
-              // Đặt tên đồ thị gần cuối đường, lệch sang phía trên, không đè lên đường.
-              const k = Math.max(1, Math.floor(vis.length * 0.85));
-              const [px, py] = vis[k];
-              const [qx, qy] = vis[k - 1];
-              let nx = -(py - qy);
-              let ny = px - qx;
-              const l = Math.hypot(nx, ny) || 1;
-              nx /= l;
-              ny /= l;
-              if (ny > 0) {
-                nx = -nx;
-                ny = -ny;
-              }
-              const tx = px + nx * 12;
-              const ty = py + ny * 12;
-              return (
-                <text x={Math.min(Math.max(tx, 4), w - 4)} y={Math.max(12, ty)} textAnchor={tx > w - 70 || nx < 0 ? "end" : "start"} fontSize={12} fontWeight={700} fill={colors[i % 3]} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
-                  {f.label}
-                </text>
-              );
-            })()}
-          </g>
-        );
-      })}
+      {curves.map((c, i) => (
+        <path key={`f${i}`} d={c.d} fill="none" stroke={colors[i % 3]} strokeWidth={2.4} />
+      ))}
+      {curveLabels.map((t, i) => (
+        <text key={`fl${i}`} x={t.x} y={t.y} textAnchor="middle" fontSize={12} fontWeight={700} fill={colors[t.i % 3]} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
+          {t.text}
+        </text>
+      ))}
       {(fig.pts ?? []).map((p, i) => (
         <g key={`p${i}`}>
           {p.guide && (
