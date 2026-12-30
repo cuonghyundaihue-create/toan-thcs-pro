@@ -13,6 +13,8 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 7. **Thẻ ghi nhớ chi tiết cho lớp 6, 8, 9.** Bổ sung ví dụ và lỗi hay mắc cho thẻ của các lớp này; cho phép in bảng ôn tập từ các thẻ chưa nhớ.
 8. **Dạng bài thứ ba cho mỗi mức**, kèm lời giải độc lập như `tests/templates2.test.ts`.
 
+9. **Thuật ngữ theo SGK 2018.** Đổi đồng loạt "định lý" thành "định lí", "Vi-ét" thành "Viète" (cả tên chương); viết lại khoảng 36 lý do sai còn chỉ "thử lại" để nêu chỗ nhầm; chụp ảnh màn phản hồi, gợi ý.
+
 ## Đã làm
 
 - **v1.0.13:** Lý do sai cho từng phương án của 90 câu trắc nghiệm kho bổ sung, lỗi hay mắc cho 44 câu điền đáp số; gợi ý tầng 1 riêng cho 120 câu gốc.
