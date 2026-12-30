@@ -119,5 +119,21 @@ export function checkGeoFigure(fig: GeoFigure): string[] {
   return errors;
 }
 
+/** Đoạn ghi số có điểm khác nằm bên trong (ví dụ AB chứa M): app ghi số trên đường kích thước để không đọc nhầm. */
+export function hasInteriorPoint(fig: GeoFigure, s: string[]): boolean {
+  const a = fig.pts[s[0]];
+  const b = fig.pts[s[1]];
+  if (!a || !b) return false;
+  const ab: FigPoint = [b[0] - a[0], b[1] - a[1]];
+  const L = Math.hypot(ab[0], ab[1]);
+  if (L === 0) return false;
+  return Object.entries(fig.pts).some(([name, p]) => {
+    if (name === s[0] || name === s[1]) return false;
+    const t = ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / (L * L);
+    const off = Math.abs((p[0] - a[0]) * ab[1] - (p[1] - a[1]) * ab[0]) / L;
+    return t > 0.02 && t < 0.98 && off < 0.01 * L;
+  });
+}
+
 /** Giá trị y của một hàm trên đồ thị: y = q·x² + a·x + b. */
 export const fnValue = (f: { q?: number; a?: number; b?: number }, x: number) => (f.q ?? 0) * x * x + (f.a ?? 0) * x + (f.b ?? 0);

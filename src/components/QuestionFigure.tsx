@@ -1,6 +1,6 @@
 import React from "react";
 import type { AxisFigure, BarsFigure, FigPoint, GeoFigure, GraphFigure, QuestionFigure as Fig } from "../types";
-import { fnValue, layoutGeo } from "../engine/figure";
+import { fnValue, hasInteriorPoint, layoutGeo } from "../engine/figure";
 
 /** Vẽ hình theo đúng số liệu của câu hỏi (từ v1.0.14). */
 
@@ -17,7 +17,8 @@ const len = (a: XY) => Math.hypot(a[0], a[1]) || 1;
 const norm = (a: XY): XY => mul(a, 1 / len(a));
 
 function GeoView({ fig }: { fig: GeoFigure }) {
-  const L = layoutGeo(fig);
+  const dimSegs = (fig.segs ?? []).filter((s) => s[2] && hasInteriorPoint(fig, s));
+  const L = layoutGeo(fig, 340, 230, dimSegs.length ? 52 : 34);
   const S = (name: string): XY => L.map(fig.pts[name] as FigPoint);
   const hide = new Set(fig.hide ?? []);
   const away = (mid: XY, dir: XY): XY => {
@@ -82,12 +83,55 @@ function GeoView({ fig }: { fig: GeoFigure }) {
     placed.push(best);
     return best;
   };
-  const segLabels = (fig.segs ?? []).flatMap((s) => {
-    if (!s[2]) return [];
+  // Đoạn có điểm khác nằm bên trong (ví dụ AB chứa M): ghi độ dài trên một đường kích thước song song,
+  // có vạch hai đầu, để không bị đọc nhầm là độ dài của một đoạn con.
+  const interiorOf = (s: string[]) => dimSegs.includes(s);
+  const dims: { a: XY; b: XY; n: XY; off: number; text: string }[] = [];
+  const named = new Set<string[]>();
+  for (const s of fig.segs ?? []) {
+    if (!s[2] || !interiorOf(s)) continue;
     const a = S(s[0]);
     const b = S(s[1]);
     const dir = norm(sub(b, a));
-    const w = s[2].length * 7;
+    const mid = mul(add(a, b), 0.5);
+    let n: XY = upward ? mul(upward, -1) : ([-dir[1], dir[0]] as XY);
+    if (!upward) {
+      const score = (m: XY) => clearance(add(mid, mul(m, 22))) + ((len(sub(mid, L.center)) > 1 ? (m[0] * (mid[0] - L.center[0]) + m[1] * (mid[1] - L.center[1])) / len(sub(mid, L.center)) : 0) * 5);
+      if (score(mul(n, -1)) > score(n)) n = mul(n, -1);
+    }
+    // các đường kích thước cùng nằm trên một đường thẳng, cùng phía thì xếp tầng
+    const same = dims.filter((d) => Math.abs(d.n[0] - n[0]) < 1e-6 && Math.abs(d.n[1] - n[1]) < 1e-6 && Math.abs((d.a[0] - a[0]) * dir[1] - (d.a[1] - a[1]) * dir[0]) < 2).length;
+    const off = 28 + same * 16;
+    // đường kích thước cắt qua nét khác (đường chéo bên trong hình): ghi kèm tên đoạn thay vì kẻ kích thước
+    if (clearance(add(mid, mul(n, off))) < 8 || clearance(add(a, mul(n, off))) < 3 || clearance(add(b, mul(n, off))) < 3) {
+      named.add(s);
+      continue;
+    }
+    dims.push({ a, b, n, off, text: s[2] });
+    placed.push(add(mid, mul(n, off)));
+  }
+  // Đoạn bị một nét khác cắt ngang ở giữa: ghi "OM = 6 cm" để không đọc nhầm sang đoạn kia.
+  const crosses = (a: XY, b: XY, c: XY, d: XY) => {
+    const cr = (p: XY, q: XY, r: XY) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const d1 = cr(a, b, c);
+    const d2 = cr(a, b, d);
+    const d3 = cr(c, d, a);
+    const d4 = cr(c, d, b);
+    return d1 * d2 < -1 && d3 * d4 < -1;
+  };
+  for (const s of fig.segs ?? []) {
+    if (!s[2] || dimSegs.includes(s)) continue;
+    const a = S(s[0]);
+    const b = S(s[1]);
+    if (allStrokes.some(([c, d]) => crosses(a, b, c, d))) named.add(s);
+  }
+  const segLabels = (fig.segs ?? []).flatMap((s) => {
+    if (!s[2] || (interiorOf(s) && !named.has(s))) return [];
+    const text = named.has(s) ? `${s[0]}${s[1]} = ${s[2]}` : s[2];
+    const a = S(s[0]);
+    const b = S(s[1]);
+    const dir = norm(sub(b, a));
+    const w = text.length * 7;
     let best: XY = add(mul(add(a, b), 0.5), mul(away(mul(add(a, b), 0.5), sub(b, a)), 13));
     let score = -Infinity;
     for (const at of [0.5, 0.35, 0.65, 0.8, 0.2]) {
@@ -95,7 +139,7 @@ function GeoView({ fig }: { fig: GeoFigure }) {
         const n: XY = upward ? mul(upward, -1) : mul([-dir[1], dir[0]], sign);
         const off = 8 + Math.abs(n[0]) * (w / 2) + Math.abs(n[1]) * 6;
         const c = add(add(a, mul(sub(b, a), at)), mul(n, off));
-        const clear = Math.min(clearance(c), ...placed.map((p) => len(sub(c, p)) - 4));
+        const clear = Math.min(clearance(c), ...placed.map((p) => Math.max(Math.abs(c[0] - p[0]) - w / 2, Math.abs(c[1] - p[1]) - 8)));
         const inside = c[0] - w / 2 >= 0 && c[0] + w / 2 <= L.width && c[1] >= 10 && c[1] <= L.height - 2;
         const mid = add(a, mul(sub(b, a), at));
         const out = sub(mid, L.center);
@@ -105,7 +149,7 @@ function GeoView({ fig }: { fig: GeoFigure }) {
       }
     }
     placed.push(best);
-    return [{ x: best[0], y: best[1], text: s[2] }];
+    return [{ x: best[0], y: best[1], text }];
   });
 
   return (
@@ -185,6 +229,22 @@ function GeoView({ fig }: { fig: GeoFigure }) {
                 {a[3]}
               </text>
             )}
+          </g>
+        );
+      })}
+      {dims.map((d, i) => {
+        const p = add(d.a, mul(d.n, d.off));
+        const q = add(d.b, mul(d.n, d.off));
+        const t = mul(add(p, q), 0.5);
+        return (
+          <g key={`dm${i}`}>
+            <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#64748b" strokeWidth={1.2} />
+            {[p, q].map((e, k) => (
+              <line key={k} x1={e[0] - d.n[0] * 5} y1={e[1] - d.n[1] * 5} x2={e[0] + d.n[0] * 5} y2={e[1] + d.n[1] * 5} stroke="#64748b" strokeWidth={1.2} />
+            ))}
+            <text x={t[0]} y={t[1] + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={LINE} paintOrder="stroke" stroke="#fff" strokeWidth={4}>
+              {d.text}
+            </text>
           </g>
         );
       })}

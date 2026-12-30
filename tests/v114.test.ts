@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CURATED_QUESTIONS } from "../src/data/questionBank";
 import { CURRICULUM_CHAPTERS } from "../src/data/curriculum";
 import { BANK_NUMBER_MISTAKES, BANK_OPTION_MISTAKES } from "../src/data/questionMistakes";
-import { checkGeoFigure, figureNumbers, fnValue, angleDeg, dist, labelNumber } from "../src/engine/figure";
+import { checkGeoFigure, figureNumbers, fnValue, angleDeg, dist, labelNumber, hasInteriorPoint } from "../src/engine/figure";
 import { QuestionFigure } from "../src/components/QuestionFigure";
 import type { GeoFigure } from "../src/types";
 
@@ -126,6 +126,17 @@ describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
       if (ans === null || has(numbersIn(q.prompt), ans)) continue;
       const pts = f.pts ?? [];
       const readable = pts.flatMap((p) => [p.x, p.y, ...pts.flatMap((r) => [p.x - r.x, p.y - r.y])]);
+      // đọc tung độ tại một hoành độ có trong đề, hoặc tọa độ giao điểm của hai đường vẽ trên lưới
+      for (const x of numbersIn(q.prompt)) for (const fn of f.fns) if (x >= f.x[0] && x <= f.x[1]) readable.push(fnValue(fn, x));
+      for (let i = 0; i < f.fns.length; i++)
+        for (let j = i + 1; j < f.fns.length; j++) {
+          const [g, h] = [f.fns[i], f.fns[j]];
+          const qa = (g.q ?? 0) - (h.q ?? 0);
+          const qb = (g.a ?? 0) - (h.a ?? 0);
+          const qc = (g.b ?? 0) - (h.b ?? 0);
+          const roots = qa === 0 ? (qb === 0 ? [] : [-qc / qb]) : qb * qb - 4 * qa * qc < 0 ? [] : [1, -1].map((sg) => (-qb + sg * Math.sqrt(qb * qb - 4 * qa * qc)) / (2 * qa));
+          for (const x of roots) readable.push(x, fnValue(g, x));
+        }
       expect(has(readable, ans), q.id).toBe(false);
     }
     // Ba câu bị lộ ở lượt chấm đầu nay chỉ vẽ phác, không lưới, không số trên trục.
@@ -140,6 +151,16 @@ describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
     const html = renderToStaticMarkup(React.createElement(QuestionFigure, { figure: f }));
     expect(html).not.toContain(">8</text>");
     expect(html).not.toContain('stroke="#e2e8f0"');
+  });
+
+  it("độ dài cả đoạn có điểm ở giữa ghi trên đường kích thước; đoạn bị cắt ngang ghi kèm tên", () => {
+    const fig = (id: string) => NEW.find((q) => q.id === id)!.figure as GeoFigure;
+    expect(hasInteriorPoint(fig("q-g6c4-t112"), ["O", "B", "10 cm"])).toBe(true);
+    expect(hasInteriorPoint(fig("q-g6c4-t112"), ["O", "A", "3 cm"])).toBe(false);
+    const dim = renderToStaticMarkup(React.createElement(QuestionFigure, { figure: fig("q-g6c4-t112") }));
+    expect(dim).toContain('stroke-width="1.2"');
+    const crossed = renderToStaticMarkup(React.createElement(QuestionFigure, { figure: fig("q-g9c5-t114") }));
+    expect(crossed).toContain("OM = 6 cm");
   });
 
   it("app vẽ được mọi hình: SVG có tên điểm, nhãn, không có số lỗi", () => {

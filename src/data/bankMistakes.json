@@ -1123,9 +1123,9 @@
    null
   ],
   "q-g8c1-t112": [
-   "Tích này khai triển ra $x^2 + 5x + 6$, sai dấu hạng tử giữa. Cần hai số có tích $6$ và tổng $-5$.",
+   "Tích này khai triển ra $x^2 + 5x + 6$, sai dấu hạng tử giữa. Viết dưới dạng $(x - a)(x - b)$ thì cần $a \\cdot b = 6$ và $a + b = 5$.",
    null,
-   "Hai số $1$ và $6$ có tích $6$ nhưng tổng là $7$. Cần hai số có tích $6$ và tổng $5$.",
+   "Hai số $1$ và $6$ có tích $6$ nhưng tổng là $7$, khai triển ra $x^2 - 7x + 6$. Cần hai số có tích $6$ và tổng $5$.",
    "Tích này khai triển ra $x^2 - 5x - 6$, sai dấu hệ số tự do. Hai số cần tìm có tích bằng $+6$."
   ],
   "q-g8c1-t115": [
