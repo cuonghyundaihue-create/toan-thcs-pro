@@ -151,6 +151,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Sparkles className="w-4 h-4 text-indigo-600" /> Có gì mới ở từng bản
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">
+            <strong>v1.0.14 (30/12/2026):</strong> Thêm <strong>300 câu biên soạn sẵn</strong>, mỗi chương 15 câu, đủ 4 mức; ba chương trước chưa có câu bổ sung (Thống kê lớp 6, Hệ thức lượng và Đường tròn lớp 9) nay đã có. <strong>155 câu có hình vẽ theo đúng số liệu của câu</strong>: hình học vẽ đúng tỉ lệ và số đo góc, đồ thị, biểu đồ cột, trục số. Mỗi câu có lời giải, gợi ý không lộ đáp số và chỉ ra vì sao sai. Giữ nguyên dữ liệu học cũ.</div>
+          <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.13 (30/12/2026):</strong> Khi chọn sai một câu trong <strong>134 câu kho bổ sung</strong>, app chỉ ra <strong>vì sao sai</strong> ngay ở phương án đã chọn (270 lý do cho 90 câu trắc nghiệm) và nhận ra lỗi hay gặp ở 44 câu điền đáp số. <strong>120 câu gốc</strong> có gợi ý Tầng 1 riêng cho từng câu, không lộ đáp số. Giữ nguyên dữ liệu học cũ.</div>
           <div className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-indigo-100/80">
             <strong>v1.0.12 (29/12/2026):</strong> Thêm <strong>Thẻ ghi nhớ</strong> vào mục Lộ trình và Tổng quan: 27 thẻ lớp 7, trong đó 22 thẻ ôn Cuối kỳ 1, cùng 36 thẻ công thức lớp 6, 8, 9. Học sinh tự trả lời trước khi xem đáp án; thẻ chưa nhớ được ưu tiên ôn lại. Tiến độ lưu riêng cho từng học sinh và giữ nguyên dữ liệu cũ.</div>

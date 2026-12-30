@@ -127,7 +127,7 @@ describe("v1.0.14 — Hình vẽ theo số liệu từng câu", () => {
       expect(html, q.id).not.toMatch(/NaN|Infinity|undefined/);
       const f = q.figure!;
       if (f.k === "geo") {
-        for (const name of Object.keys(f.pts)) if (!(f.hide ?? []).includes(name)) expect(html, `${q.id} ${name}`).toContain(`>${name}</text>`);
+        for (const name of Object.keys(f.pts)) if (!(f.hide ?? []).includes(name)) expect(html, `${q.id} ${name}`).toContain(`>${name.replace(/'/g, "&#x27;")}</text>`);
         for (const s of f.segs ?? []) if (s[2]) expect(html, `${q.id} ${s[2]}`).toContain(s[2]);
       }
       if (f.k === "bars") for (const l of f.labels) expect(html, q.id).toContain(l);

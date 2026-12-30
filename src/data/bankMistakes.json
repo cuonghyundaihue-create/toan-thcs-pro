@@ -865,10 +865,10 @@
    null
   ],
   "q-g7c2-t101": [
-   "Bạn đã lấy hoành độ chia tung độ. Từ $y = ax$ ta có $a = \\frac{y}{x}$, tung độ đứng trên.",
-   "Bạn đã lấy tung độ trừ hoành độ. Với $y = ax$, tung độ bằng $a$ nhân hoành độ nên phải chia.",
+   "Bạn đã lấy $x$ chia $y$. Từ $y = kx$ ta có $k = \\frac{y}{x}$, giá trị của $y$ đứng trên.",
+   "Bạn đã lấy $y$ trừ $x$. Vì $y = kx$ nên $y$ bằng $k$ nhân $x$, phải chia chứ không trừ.",
    null,
-   "Bạn đã nhân tung độ với hoành độ. Thay tọa độ của $A$ vào $y = ax$ rồi chia hai vế cho hoành độ."
+   "Bạn đã nhân $y$ với $x$. Thay cặp giá trị đã cho vào $y = kx$ rồi chia hai vế cho giá trị của $x$."
   ],
   "q-g7c2-t103": [
    null,
@@ -883,10 +883,10 @@
    null
   ],
   "q-g7c2-t105": [
-   "Bạn quên dấu trừ của hệ số: với $x = -2$ thì $y = -0,5 \\cdot (-2)$ là số dương. Hãy thay hoành độ vào công thức và giữ đúng dấu.",
-   "Bạn đã đổi vai trò của $x$ và $y$: với $x = 2$ thì $y = -0,5 \\cdot 2$. Luôn thay hoành độ (số đứng trước) vào công thức.",
+   "Bạn quên dấu trừ của hệ số tỉ lệ: với $x = -2$ thì $y = -0,5 \\cdot (-2)$ là số dương. Thay $x$ vào công thức và giữ đúng dấu.",
+   "Bạn đã đổi vai trò của $x$ và $y$: với $x = 2$ thì $y = -0,5 \\cdot 2$. Luôn thay giá trị của $x$ vào công thức để tính $y$.",
    null,
-   "Điểm này có hoành độ và tung độ cùng dấu, nhưng đồ thị $y = -0,5x$ chỉ đi qua góc phần tư thứ II và thứ IV."
+   "Hệ số tỉ lệ âm nên $x$ và $y$ luôn trái dấu (khi khác $0$); cặp này có $x$ và $y$ cùng dấu."
   ],
   "q-g7c2-t107": [
    null,
@@ -907,9 +907,9 @@
    "Bạn tính như thể $18$ người làm từ ngày đầu. Trong $4$ ngày đầu chỉ có $12$ người, nên chỉ tính lại phần việc còn lại."
   ],
   "q-g7c2-t112": [
-   "Bạn đã nhân tung độ với hệ số để tìm hoành độ. Từ $y = 2x$ ta có $x = \\frac{y}{2}$, phải chia cho hệ số.",
-   "Bạn đã cộng hai hoành độ. $M$ và $N$ nằm trên cùng một đường nằm ngang nên $MN$ bằng hiệu hai hoành độ.",
-   "Bạn lấy hoành độ nhỏ trừ hoành độ lớn nên ra số âm. Độ dài đoạn thẳng luôn dương, hãy lấy số lớn trừ số nhỏ.",
+   "Bạn đã nhân $4$ với hệ số $2$ để tìm thời gian của vòi thứ nhất. Từ $y = 2x$ ta có $x = \\frac{y}{2}$, phải chia cho $2$.",
+   "Bạn đã cộng thời gian của hai vòi. Câu hỏi là vòi thứ hai cần nhiều hơn bao nhiêu phút, nên lấy hiệu.",
+   "Bạn lấy thời gian của vòi thứ nhất trừ thời gian của vòi thứ hai nên ra số âm. Hỏi nhiều hơn bao nhiêu thì lấy số lớn trừ số nhỏ.",
    null
   ],
   "q-g7c2-t114": [
@@ -2475,11 +2475,11 @@
   "q-g7c2-t108": [
    [
     6.0,
-    "Bạn bỏ mất dấu trừ của hệ số $a$. Tung độ của $A$ âm nên $a$ âm, và tung độ của $B$ cũng âm."
+    "Bạn bỏ mất dấu trừ của hệ số tỉ lệ. Khi $x = 2$ thì $y$ âm nên $k$ âm, và khi $x = 4$ thì $y$ cũng âm."
    ],
    [
     -2.6666666666666665,
-    "Bạn tính $a$ bằng hoành độ chia tung độ. Từ $y = ax$ ta có $a = \\frac{y}{x}$."
+    "Bạn tính $k$ bằng $x$ chia $y$. Từ $y = kx$ ta có $k = \\frac{y}{x}$."
    ]
   ],
   "q-g7c2-t110": [

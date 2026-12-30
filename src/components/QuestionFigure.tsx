@@ -23,15 +23,92 @@ function GeoView({ fig }: { fig: GeoFigure }) {
   const away = (mid: XY, dir: XY): XY => {
     // pháp tuyến của đoạn, hướng ra xa tâm hình
     let n: XY = norm([-dir[1], dir[0]]);
+    if (upward) return mul(upward, -1);
     if ((mid[0] - L.center[0]) * n[0] + (mid[1] - L.center[1]) * n[1] < 0) n = mul(n, -1);
     return n;
   };
+  // Các điểm thẳng hàng (đoạn thẳng, tia): ghi tên điểm phía trên, nhãn độ dài phía dưới, không đè lên đường.
+  const screen = Object.keys(fig.pts).map(S);
+  let line: XY | null = null;
+  if (screen.length >= 2) {
+    let best = 0;
+    let ends: [XY, XY] = [screen[0], screen[1]];
+    for (const a of screen) for (const b of screen) if (len(sub(a, b)) > best) { best = len(sub(a, b)); ends = [a, b]; }
+    const dir = norm(sub(ends[1], ends[0]));
+    const off = Math.max(...screen.map((p) => Math.abs((p[0] - ends[0][0]) * -dir[1] + (p[1] - ends[0][1]) * dir[0])));
+    const circles = (fig.circles ?? []).length > 0;
+    if (off < 4 && !circles) line = dir;
+  }
+  const upward: XY | null = line ? (line[0] >= 0 ? ([line[1], -line[0]] as XY) : ([-line[1], line[0]] as XY)) : null;
   const far = (from: XY, through: XY): XY => add(through, mul(norm(sub(through, from)), Math.max(L.width, L.height) * 0.35));
+  // Nhãn độ dài: thử vài chỗ quanh đoạn, chọn chỗ xa các nét vẽ, tên điểm và nhãn đã đặt nhất.
+  const strokes: [XY, XY][] = [...(fig.segs ?? []), ...(fig.dashed ?? [])].map((s) => [S(s[0]), S(s[1])] as [XY, XY]);
+  const segDist = (p: XY, a: XY, b: XY) => {
+    const ab = sub(b, a);
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1]) / (ab[0] * ab[0] + ab[1] * ab[1] || 1)));
+    return len(sub(p, add(a, mul(ab, t))));
+  };
+  const placed: XY[] = Object.keys(fig.pts).map(S);
+  // Mọi nét vẽ (kể cả tia, đường thẳng kéo dài, cạnh đa giác) để đặt chữ tránh đè lên.
+  const allStrokes: [XY, XY][] = [
+    ...strokes,
+    ...(fig.polys ?? []).flatMap((pl) => pl.map((n, i) => [S(n), S(pl[(i + 1) % pl.length])] as [XY, XY])),
+    ...(fig.rays ?? []).map((r) => [S(r[0]), far(S(r[0]), S(r[1]))] as [XY, XY]),
+    ...(fig.lines ?? []).map((l) => [far(S(l[1]), S(l[0])), far(S(l[0]), S(l[1]))] as [XY, XY])
+  ];
+  const clearance = (c: XY) =>
+    Math.min(
+      40,
+      ...allStrokes.map(([p, q]) => segDist(c, p, q)),
+      ...(fig.circles ?? []).map((ci) => Math.abs(len(sub(c, S(ci.c))) - ci.r * L.unit))
+    );
+  // Tên điểm: thử 8 hướng quanh điểm, ưu tiên hướng ra xa tâm hình và xa nét vẽ.
+  const nameSpot = (name: string, p: XY): XY => {
+    if (upward) return add(p, mul(upward, 15));
+    const out = sub(p, L.center);
+    const outLen = Math.hypot(out[0], out[1]);
+    let best: XY = add(p, [0, -13]);
+    let score = -Infinity;
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4;
+      const d: XY = [Math.cos(a), Math.sin(a)];
+      const c = add(p, mul(d, 13));
+      const towardOut = outLen > 1 ? (d[0] * out[0] + d[1] * out[1]) / outLen : 0;
+      const inside = c[0] >= 6 && c[0] <= L.width - 6 && c[1] >= 10 && c[1] <= L.height - 2;
+      const sc = clearance(c) + towardOut * 4 + (inside ? 0 : -30) - (placed.some((q) => len(sub(q, c)) < 18) ? 20 : 0);
+      if (sc > score) { score = sc; best = c; }
+    }
+    void name;
+    placed.push(best);
+    return best;
+  };
+  const segLabels = (fig.segs ?? []).flatMap((s) => {
+    if (!s[2]) return [];
+    const a = S(s[0]);
+    const b = S(s[1]);
+    const dir = norm(sub(b, a));
+    const w = s[2].length * 7;
+    let best: XY = add(mul(add(a, b), 0.5), mul(away(mul(add(a, b), 0.5), sub(b, a)), 13));
+    let score = -Infinity;
+    for (const at of [0.5, 0.35, 0.65]) {
+      for (const sign of upward ? [-1] : [1, -1]) {
+        const n: XY = upward ? mul(upward, -1) : mul([-dir[1], dir[0]], sign);
+        const off = 8 + Math.abs(n[0]) * (w / 2) + Math.abs(n[1]) * 6;
+        const c = add(add(a, mul(sub(b, a), at)), mul(n, off));
+        const clear = Math.min(clearance(c), ...placed.map((p) => len(sub(c, p)) - 4));
+        const inside = c[0] - w / 2 >= 0 && c[0] + w / 2 <= L.width && c[1] >= 10 && c[1] <= L.height - 2;
+        const sc = clear + (inside ? 0 : -40) - Math.abs(at - 0.5) * 8;
+        if (sc > score) { score = sc; best = c; }
+      }
+    }
+    placed.push(best);
+    return [{ x: best[0], y: best[1], text: s[2] }];
+  });
 
   return (
-    <svg viewBox={`0 0 ${L.width} ${L.height}`} className="w-full h-auto" style={{ maxWidth: Math.max(L.width, 220) }} role="img" aria-label="Hình vẽ của câu hỏi">
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} className="w-full h-auto" style={{ maxWidth: L.width }} role="img" aria-label="Hình vẽ của câu hỏi">
       {(fig.polys ?? []).map((pl, i) => (
-        <polygon key={`p${i}`} points={pl.map((n) => S(n).join(",")).join(" ")} fill={SOFT} stroke="none" />
+        <polygon key={`p${i}`} points={pl.map((n) => S(n).join(",")).join(" ")} fill={SOFT} stroke={LINE} strokeWidth={2.2} strokeLinejoin="round" />
       ))}
       {(fig.circles ?? []).map((c, i) => {
         const o = S(c.c);
@@ -108,24 +185,15 @@ function GeoView({ fig }: { fig: GeoFigure }) {
           </g>
         );
       })}
-      {(fig.segs ?? []).map((s, i) => {
-        if (!s[2]) return null;
-        const a = S(s[0]);
-        const b = S(s[1]);
-        const mid = mul(add(a, b), 0.5);
-        const t = add(mid, mul(away(mid, sub(b, a)), 13));
-        return (
-          <text key={`sl${i}`} x={t[0]} y={t[1] + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={LINE} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
-            {s[2]}
-          </text>
-        );
-      })}
+      {segLabels.map((t, i) => (
+        <text key={`sl${i}`} x={t.x} y={t.y + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={LINE} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
+          {t.text}
+        </text>
+      ))}
       {Object.keys(fig.pts).map((name) => {
         if (hide.has(name)) return null;
         const p = S(name);
-        let d = sub(p, L.center);
-        if (len(d) < 1) d = [0, -1];
-        const t = add(p, mul(norm(d), 13));
+        const t = nameSpot(name, p);
         return (
           <g key={`n${name}`}>
             <circle cx={p[0]} cy={p[1]} r={2.8} fill={INK} />
@@ -162,7 +230,7 @@ function GraphView({ fig }: { fig: GraphFigure }) {
   for (let v = Math.ceil(y0); v <= y1; v += 1) if (v % step === 0) ticksY.push(v);
   const colors = [LINE, "#059669", "#dc2626"];
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ maxWidth: Math.max(w, 220) }} role="img" aria-label="Đồ thị của câu hỏi">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ maxWidth: w }} role="img" aria-label="Đồ thị của câu hỏi">
       {ticksX.map((v) => (
         <line key={`gx${v}`} x1={X(v)} y1={Y(y0)} x2={X(v)} y2={Y(y1)} stroke="#e2e8f0" strokeWidth={1} />
       ))}
@@ -186,7 +254,7 @@ function GraphView({ fig }: { fig: GraphFigure }) {
         const segs: string[] = [];
         let cur = "";
         const n = 160;
-        let last: [number, number] | null = null;
+        const vis: [number, number][] = [];
         for (let k = 0; k <= n; k++) {
           const x = x0 + ((x1 - x0) * k) / n;
           const y = fnValue(f, x);
@@ -196,17 +264,34 @@ function GraphView({ fig }: { fig: GraphFigure }) {
             continue;
           }
           cur += `${cur ? " L" : "M"} ${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
-          last = [X(x), Y(y)];
+          vis.push([X(x), Y(y)]);
         }
         if (cur) segs.push(cur);
         return (
           <g key={`f${i}`}>
             <path d={segs.join(" ")} fill="none" stroke={colors[i % 3]} strokeWidth={2.4} />
-            {f.label && last && (
-              <text x={Math.min(last[0], w - 4)} y={Math.max(12, last[1] - 8)} textAnchor="end" fontSize={12} fontWeight={700} fill={colors[i % 3]}>
-                {f.label}
-              </text>
-            )}
+            {f.label && vis.length > 1 && (() => {
+              // Đặt tên đồ thị gần cuối đường, lệch sang phía trên, không đè lên đường.
+              const k = Math.max(1, Math.floor(vis.length * 0.85));
+              const [px, py] = vis[k];
+              const [qx, qy] = vis[k - 1];
+              let nx = -(py - qy);
+              let ny = px - qx;
+              const l = Math.hypot(nx, ny) || 1;
+              nx /= l;
+              ny /= l;
+              if (ny > 0) {
+                nx = -nx;
+                ny = -ny;
+              }
+              const tx = px + nx * 12;
+              const ty = py + ny * 12;
+              return (
+                <text x={Math.min(Math.max(tx, 4), w - 4)} y={Math.max(12, ty)} textAnchor={tx > w - 70 || nx < 0 ? "end" : "start"} fontSize={12} fontWeight={700} fill={colors[i % 3]} paintOrder="stroke" stroke="#fff" strokeWidth={3}>
+                  {f.label}
+                </text>
+              );
+            })()}
           </g>
         );
       })}
@@ -228,10 +313,12 @@ function GraphView({ fig }: { fig: GraphFigure }) {
 
 function BarsView({ fig }: { fig: BarsFigure }) {
   const n = fig.values.length;
-  const W = Math.max(260, 70 + n * 52);
-  const H = 230;
+  const longest = Math.max(...fig.labels.map((l) => l.length), 1);
+  const slot = Math.max(52, longest * 7 + 12);
+  const W = Math.max(260, 50 + n * slot);
+  const H = 240;
   const left = 40;
-  const top = fig.title ? 34 : 18;
+  const top = fig.title ? 46 : 28;
   const bottom = 40;
   const maxV = Math.max(...fig.values, 1);
   const pow = Math.pow(10, Math.floor(Math.log10(maxV)));
@@ -255,7 +342,7 @@ function BarsView({ fig }: { fig: BarsFigure }) {
       ))}
       <line x1={left} y1={top - 6} x2={left} y2={Y(0)} stroke="#475569" strokeWidth={1.4} />
       <line x1={left} y1={Y(0)} x2={W - 8} y2={Y(0)} stroke="#475569" strokeWidth={1.4} />
-      {fig.unit && <text x={left + 4} y={top - 8} fontSize={10} fill="#475569">({fig.unit})</text>}
+      {fig.unit && <text x={left - 30} y={top - 12} fontSize={10} fill="#475569">({fig.unit})</text>}
       {fig.values.map((v, i) => {
         const cx = left + ((W - left - 8) * (i + 0.5)) / n;
         return (

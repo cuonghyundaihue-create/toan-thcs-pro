@@ -7,7 +7,7 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 
 1. **Bài học đầy đủ hơn.** Lớp 7 đã bổ sung ví dụ ở v1.0.11; các chương lớp 6, 8, 9 mới có 2 ví dụ mẫu; cần phủ hết các ý trong phần giới thiệu chương.
 3. **Bản đồ kiến thức nền.** Nối mỗi chương với chương cần biết trước; sai nhiều thì gợi ý ôn đúng chỗ hổng.
-4. **Hình vẽ khớp đề.** Các hình hiện là hình minh họa chung. Vẽ theo số liệu của từng câu, thêm hình góc kề bù, tứ giác, tiếp tuyến, tứ giác nội tiếp.
+4. **Hình vẽ khớp đề cho câu cũ.** 300 câu thêm ở v1.0.14 đã có hình theo số liệu (155 câu); 120 câu gốc, 134 câu kho cũ và các dạng bài sinh vẫn dùng 8 hình minh họa chung.
 5. **Máy đọc được đáp số dạng biểu thức** trong bài tự luận, để bớt phần học sinh tự đối chiếu.
 6. **Chỉ ra lỗi trong bài tự luận.** Gợi ý tầng 1 đã riêng cho từng câu (v1.0.13); bài tự luận, viết tay vẫn nhờ học sinh tự đối chiếu các ý.
 7. **Thẻ ghi nhớ chi tiết cho lớp 6, 8, 9.** Bổ sung ví dụ và lỗi hay mắc cho thẻ của các lớp này; cho phép in bảng ôn tập từ các thẻ chưa nhớ.
@@ -17,6 +17,7 @@ Chỉ học cách làm của app khác; không chép đề bài, lời giải ha
 
 ## Đã làm
 
+- **v1.0.14:** 300 câu biên soạn sẵn mới (15 câu mỗi chương, đủ 4 mức), 155 câu có hình vẽ theo đúng số liệu (đo lại trong test); đủ lời giải, gợi ý, lý do sai.
 - **v1.0.13:** Lý do sai cho từng phương án của 90 câu trắc nghiệm kho bổ sung, lỗi hay mắc cho 44 câu điền đáp số; gợi ý tầng 1 riêng cho 120 câu gốc.
 - **v1.0.12:** Thẻ ghi nhớ định nghĩa, công thức; 27 thẻ lớp 7 ưu tiên Cuối kỳ 1 và 36 thẻ công thức lớp 6, 8, 9.
 
