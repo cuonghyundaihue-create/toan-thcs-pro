@@ -46,6 +46,10 @@ npm run build        # Build Vite + Electron main/preload
 npm run build:win    # Đóng gói file cài đặt Windows NSIS (.exe + .blockmap + latest.yml)
 ```
 
+## Hai "thợ" (skill) của dự án
+- **Ponytail** (`.claude/skills/ponytail*`): gọi skill `ponytail` trước khi viết hoặc sửa mã, để làm gọn nhất mà vẫn đủ. Không được cắt bớt test, kiểm định hay quy tắc phát hành bên dưới. Chép nguyên từ `DietrichGebert/ponytail` bản 5.4.0 (MIT), không kèm hook.
+- **Lemo Opuscar** (`.claude/skills/lemo-opuscar`): làm phim hoạt hình giải Toán khi người dùng yêu cầu.
+
 ## Quy tắc bắt buộc khi phát hành bản mới
 1. **Giữ nguyên `appId` (`vn.toanthcs.pro`)** và cấu hình `publish` (`cuonghyundaihue-create/toan-thcs-pro`) trong `package.json` để các máy Windows đang cài bản cũ tự động cập nhật được.
 2. **Tăng `version`** trong `package.json` (ví dụ `1.0.1` → `1.0.2`), cập nhật `build.directories.output` (`releases/v1.0.2`) và cập nhật Changelog trong `src/pages/SettingsPage.tsx`.
